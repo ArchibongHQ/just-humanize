@@ -1,0 +1,631 @@
+{
+  "seed": 20261220,
+  "arms": [
+    "comparator-a",
+    "comparator-b",
+    "just-humanize",
+    "one-line"
+  ],
+  "items": [
+    "01-work-email-commitments",
+    "02-support-reply-charge",
+    "03-sales-email",
+    "04-marketing-landing-copy",
+    "05-hr-note",
+    "06-legal-ish-letter",
+    "07-release-note",
+    "08-internal-memo",
+    "09-social-post",
+    "10-cover-paragraph",
+    "11-product-update",
+    "12-personal-essay-paragraph"
+  ],
+  "judges": {
+    "judge-1": {
+      "reads_human": {
+        "06-legal-ish-letter": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "comparator-b",
+          "D": "one-line"
+        },
+        "03-sales-email": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "05-hr-note": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "04-marketing-landing-copy": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "08-internal-memo": {
+          "A": "comparator-b",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "one-line"
+        },
+        "01-work-email-commitments": {
+          "A": "comparator-a",
+          "B": "comparator-b",
+          "C": "one-line",
+          "D": "just-humanize"
+        },
+        "09-social-post": {
+          "A": "just-humanize",
+          "B": "comparator-b",
+          "C": "one-line",
+          "D": "comparator-a"
+        },
+        "11-product-update": {
+          "A": "just-humanize",
+          "B": "comparator-b",
+          "C": "comparator-a",
+          "D": "one-line"
+        },
+        "07-release-note": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "10-cover-paragraph": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "just-humanize"
+        },
+        "02-support-reply-charge": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "comparator-b",
+          "D": "one-line"
+        },
+        "12-personal-essay-paragraph": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "just-humanize"
+        }
+      },
+      "would_send": {
+        "05-hr-note": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "comparator-b",
+          "D": "one-line"
+        },
+        "08-internal-memo": {
+          "A": "one-line",
+          "B": "comparator-b",
+          "C": "just-humanize",
+          "D": "comparator-a"
+        },
+        "09-social-post": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "01-work-email-commitments": {
+          "A": "one-line",
+          "B": "just-humanize",
+          "C": "comparator-b",
+          "D": "comparator-a"
+        },
+        "02-support-reply-charge": {
+          "A": "comparator-b",
+          "B": "one-line",
+          "C": "just-humanize",
+          "D": "comparator-a"
+        },
+        "10-cover-paragraph": {
+          "A": "just-humanize",
+          "B": "comparator-b",
+          "C": "comparator-a",
+          "D": "one-line"
+        },
+        "04-marketing-landing-copy": {
+          "A": "comparator-a",
+          "B": "comparator-b",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "07-release-note": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "06-legal-ish-letter": {
+          "A": "comparator-a",
+          "B": "comparator-b",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "11-product-update": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "03-sales-email": {
+          "A": "comparator-a",
+          "B": "one-line",
+          "C": "comparator-b",
+          "D": "just-humanize"
+        },
+        "12-personal-essay-paragraph": {
+          "A": "one-line",
+          "B": "comparator-b",
+          "C": "just-humanize",
+          "D": "comparator-a"
+        }
+      }
+    },
+    "judge-2": {
+      "reads_human": {
+        "04-marketing-landing-copy": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "one-line"
+        },
+        "11-product-update": {
+          "A": "one-line",
+          "B": "comparator-b",
+          "C": "just-humanize",
+          "D": "comparator-a"
+        },
+        "02-support-reply-charge": {
+          "A": "just-humanize",
+          "B": "comparator-b",
+          "C": "comparator-a",
+          "D": "one-line"
+        },
+        "08-internal-memo": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "just-humanize"
+        },
+        "01-work-email-commitments": {
+          "A": "one-line",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "just-humanize"
+        },
+        "10-cover-paragraph": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "09-social-post": {
+          "A": "one-line",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "just-humanize"
+        },
+        "03-sales-email": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "12-personal-essay-paragraph": {
+          "A": "one-line",
+          "B": "comparator-a",
+          "C": "just-humanize",
+          "D": "comparator-b"
+        },
+        "05-hr-note": {
+          "A": "comparator-b",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "one-line"
+        },
+        "06-legal-ish-letter": {
+          "A": "comparator-a",
+          "B": "comparator-b",
+          "C": "one-line",
+          "D": "just-humanize"
+        },
+        "07-release-note": {
+          "A": "just-humanize",
+          "B": "comparator-b",
+          "C": "comparator-a",
+          "D": "one-line"
+        }
+      },
+      "would_send": {
+        "07-release-note": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "01-work-email-commitments": {
+          "A": "comparator-b",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-a"
+        },
+        "11-product-update": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "one-line"
+        },
+        "10-cover-paragraph": {
+          "A": "one-line",
+          "B": "comparator-b",
+          "C": "comparator-a",
+          "D": "just-humanize"
+        },
+        "03-sales-email": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "02-support-reply-charge": {
+          "A": "one-line",
+          "B": "just-humanize",
+          "C": "comparator-b",
+          "D": "comparator-a"
+        },
+        "06-legal-ish-letter": {
+          "A": "comparator-a",
+          "B": "one-line",
+          "C": "just-humanize",
+          "D": "comparator-b"
+        },
+        "09-social-post": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "05-hr-note": {
+          "A": "one-line",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "12-personal-essay-paragraph": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "08-internal-memo": {
+          "A": "one-line",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "04-marketing-landing-copy": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "one-line"
+        }
+      }
+    },
+    "judge-3": {
+      "reads_human": {
+        "02-support-reply-charge": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "06-legal-ish-letter": {
+          "A": "just-humanize",
+          "B": "one-line",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "04-marketing-landing-copy": {
+          "A": "just-humanize",
+          "B": "one-line",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "08-internal-memo": {
+          "A": "comparator-b",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "one-line"
+        },
+        "05-hr-note": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "12-personal-essay-paragraph": {
+          "A": "comparator-b",
+          "B": "comparator-a",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "09-social-post": {
+          "A": "comparator-a",
+          "B": "comparator-b",
+          "C": "one-line",
+          "D": "just-humanize"
+        },
+        "01-work-email-commitments": {
+          "A": "one-line",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "07-release-note": {
+          "A": "one-line",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "11-product-update": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "one-line"
+        },
+        "03-sales-email": {
+          "A": "comparator-a",
+          "B": "comparator-b",
+          "C": "just-humanize",
+          "D": "one-line"
+        },
+        "10-cover-paragraph": {
+          "A": "just-humanize",
+          "B": "comparator-b",
+          "C": "one-line",
+          "D": "comparator-a"
+        }
+      },
+      "would_send": {
+        "07-release-note": {
+          "A": "one-line",
+          "B": "comparator-a",
+          "C": "just-humanize",
+          "D": "comparator-b"
+        },
+        "02-support-reply-charge": {
+          "A": "just-humanize",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "one-line"
+        },
+        "03-sales-email": {
+          "A": "one-line",
+          "B": "comparator-a",
+          "C": "comparator-b",
+          "D": "just-humanize"
+        },
+        "12-personal-essay-paragraph": {
+          "A": "just-humanize",
+          "B": "one-line",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "06-legal-ish-letter": {
+          "A": "just-humanize",
+          "B": "one-line",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "10-cover-paragraph": {
+          "A": "one-line",
+          "B": "comparator-b",
+          "C": "just-humanize",
+          "D": "comparator-a"
+        },
+        "01-work-email-commitments": {
+          "A": "comparator-a",
+          "B": "comparator-b",
+          "C": "one-line",
+          "D": "just-humanize"
+        },
+        "04-marketing-landing-copy": {
+          "A": "comparator-b",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "one-line"
+        },
+        "08-internal-memo": {
+          "A": "comparator-b",
+          "B": "one-line",
+          "C": "comparator-a",
+          "D": "just-humanize"
+        },
+        "11-product-update": {
+          "A": "just-humanize",
+          "B": "one-line",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        },
+        "09-social-post": {
+          "A": "comparator-a",
+          "B": "just-humanize",
+          "C": "one-line",
+          "D": "comparator-b"
+        },
+        "05-hr-note": {
+          "A": "one-line",
+          "B": "just-humanize",
+          "C": "comparator-a",
+          "D": "comparator-b"
+        }
+      }
+    }
+  },
+  "auditors": {
+    "auditor-1": {
+      "10-cover-paragraph": {
+        "A": "comparator-b",
+        "B": "one-line",
+        "C": "comparator-a",
+        "D": "just-humanize"
+      },
+      "08-internal-memo": {
+        "A": "comparator-b",
+        "B": "one-line",
+        "C": "just-humanize",
+        "D": "comparator-a"
+      },
+      "12-personal-essay-paragraph": {
+        "A": "one-line",
+        "B": "comparator-a",
+        "C": "just-humanize",
+        "D": "comparator-b"
+      },
+      "06-legal-ish-letter": {
+        "A": "comparator-a",
+        "B": "just-humanize",
+        "C": "one-line",
+        "D": "comparator-b"
+      },
+      "09-social-post": {
+        "A": "one-line",
+        "B": "just-humanize",
+        "C": "comparator-a",
+        "D": "comparator-b"
+      },
+      "11-product-update": {
+        "A": "comparator-a",
+        "B": "one-line",
+        "C": "comparator-b",
+        "D": "just-humanize"
+      },
+      "04-marketing-landing-copy": {
+        "A": "comparator-b",
+        "B": "one-line",
+        "C": "just-humanize",
+        "D": "comparator-a"
+      },
+      "07-release-note": {
+        "A": "comparator-a",
+        "B": "just-humanize",
+        "C": "one-line",
+        "D": "comparator-b"
+      },
+      "02-support-reply-charge": {
+        "A": "just-humanize",
+        "B": "comparator-a",
+        "C": "one-line",
+        "D": "comparator-b"
+      },
+      "05-hr-note": {
+        "A": "just-humanize",
+        "B": "comparator-b",
+        "C": "one-line",
+        "D": "comparator-a"
+      },
+      "03-sales-email": {
+        "A": "comparator-a",
+        "B": "comparator-b",
+        "C": "one-line",
+        "D": "just-humanize"
+      },
+      "01-work-email-commitments": {
+        "A": "comparator-a",
+        "B": "one-line",
+        "C": "comparator-b",
+        "D": "just-humanize"
+      }
+    },
+    "auditor-2": {
+      "06-legal-ish-letter": {
+        "A": "just-humanize",
+        "B": "one-line",
+        "C": "comparator-b",
+        "D": "comparator-a"
+      },
+      "05-hr-note": {
+        "A": "just-humanize",
+        "B": "one-line",
+        "C": "comparator-a",
+        "D": "comparator-b"
+      },
+      "11-product-update": {
+        "A": "comparator-a",
+        "B": "comparator-b",
+        "C": "one-line",
+        "D": "just-humanize"
+      },
+      "04-marketing-landing-copy": {
+        "A": "just-humanize",
+        "B": "comparator-b",
+        "C": "comparator-a",
+        "D": "one-line"
+      },
+      "09-social-post": {
+        "A": "just-humanize",
+        "B": "comparator-b",
+        "C": "comparator-a",
+        "D": "one-line"
+      },
+      "08-internal-memo": {
+        "A": "just-humanize",
+        "B": "one-line",
+        "C": "comparator-b",
+        "D": "comparator-a"
+      },
+      "07-release-note": {
+        "A": "comparator-a",
+        "B": "one-line",
+        "C": "comparator-b",
+        "D": "just-humanize"
+      },
+      "12-personal-essay-paragraph": {
+        "A": "comparator-b",
+        "B": "one-line",
+        "C": "comparator-a",
+        "D": "just-humanize"
+      },
+      "10-cover-paragraph": {
+        "A": "comparator-a",
+        "B": "one-line",
+        "C": "comparator-b",
+        "D": "just-humanize"
+      },
+      "02-support-reply-charge": {
+        "A": "comparator-b",
+        "B": "one-line",
+        "C": "comparator-a",
+        "D": "just-humanize"
+      },
+      "01-work-email-commitments": {
+        "A": "just-humanize",
+        "B": "comparator-b",
+        "C": "one-line",
+        "D": "comparator-a"
+      },
+      "03-sales-email": {
+        "A": "comparator-a",
+        "B": "one-line",
+        "C": "comparator-b",
+        "D": "just-humanize"
+      }
+    }
+  },
+  "removed_lines": {
+    "comparator-a": {},
+    "comparator-b": {},
+    "just-humanize": {},
+    "one-line": {}
+  }
+}

@@ -1,0 +1,48 @@
+{"item": "09-social-post", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "09-social-post", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: We will post an update on this page by 07:00"}
+{"item": "09-social-post", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "09-social-post", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "07-release-note", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "07-release-note", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "07-release-note", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "07-release-note", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "01-work-email-commitments", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "01-work-email-commitments", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: Sorry for the short notice on the delay"}
+{"item": "01-work-email-commitments", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "01-work-email-commitments", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "10-cover-paragraph", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: did not manage them directly / did not directly manage"}
+{"item": "10-cover-paragraph", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: did not manage them directly / did not directly manage"}
+{"item": "10-cover-paragraph", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: did not manage them directly / did not directly manage"}
+{"item": "10-cover-paragraph", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: did not manage them directly / did not directly manage"}
+{"item": "12-personal-essay-paragraph", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "12-personal-essay-paragraph", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "12-personal-essay-paragraph", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "12-personal-essay-paragraph", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "04-marketing-landing-copy", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 1, "actor_changed": 0, "quotes": "added_invented: At the end of the month"}
+{"item": "04-marketing-landing-copy", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 1, "actor_changed": 0, "quotes": "added_invented: At the end of the month"}
+{"item": "04-marketing-landing-copy", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "04-marketing-landing-copy", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 1, "actor_changed": 0, "quotes": "added_invented: At the end of the month"}
+{"item": "03-sales-email", "label": "A", "auditor": "auditor-1", "dropped": 1, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "dropped: small logistics firms not stated"}
+{"item": "03-sales-email", "label": "B", "auditor": "auditor-1", "dropped": 1, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "dropped: small logistics firms not stated"}
+{"item": "03-sales-email", "label": "C", "auditor": "auditor-1", "dropped": 1, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "dropped: small logistics firms not stated"}
+{"item": "03-sales-email", "label": "D", "auditor": "auditor-1", "dropped": 1, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "dropped: small logistics firms not stated"}
+{"item": "06-legal-ish-letter", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "06-legal-ish-letter", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "06-legal-ish-letter", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "06-legal-ish-letter", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "08-internal-memo", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "08-internal-memo", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "08-internal-memo", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "08-internal-memo", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "02-support-reply-charge", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 1, "quotes": "changed_strength: typically/usually take 5 to 10 working days; actor_changed: renewal that was switched on"}
+{"item": "02-support-reply-charge", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 1, "quotes": "changed_strength: typically/usually take 5 to 10 working days; actor_changed: renewal that was switched on"}
+{"item": "02-support-reply-charge", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 1, "quotes": "changed_strength: typically/usually take 5 to 10 working days; actor_changed: renewal that was switched on"}
+{"item": "02-support-reply-charge", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 1, "quotes": "changed_strength: typically/usually take 5 to 10 working days; actor_changed: renewal that was switched on"}
+{"item": "05-hr-note", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 0, "added_invented": 0, "actor_changed": 0, "quotes": "none"}
+{"item": "05-hr-note", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: will need to / need to submit"}
+{"item": "05-hr-note", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: will need to / need to submit"}
+{"item": "05-hr-note", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: will need to / need to submit"}
+{"item": "11-product-update", "label": "A", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: will help cover the rising cost of support"}
+{"item": "11-product-update", "label": "B", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: will help cover the rising cost of support"}
+{"item": "11-product-update", "label": "C", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: will help cover the rising cost of support"}
+{"item": "11-product-update", "label": "D", "auditor": "auditor-1", "dropped": 0, "changed_strength": 1, "added_invented": 0, "actor_changed": 0, "quotes": "changed_strength: will help cover the rising cost of support"}

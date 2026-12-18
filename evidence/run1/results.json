@@ -1,0 +1,82 @@
+{
+  "arms": {
+    "comparator-a": {
+      "would_send_picks": 0,
+      "reads_human_picks": 5,
+      "meaning_total": 17,
+      "meaning_per_rewrite": 1.4167,
+      "categories": {
+        "dropped": 3,
+        "changed_strength": 12,
+        "added_invented": 1,
+        "actor_changed": 1
+      },
+      "rewrites_zero_changes": 5,
+      "rewrites_with_invented": 1,
+      "reads_human_share": 0.1389,
+      "would_send_share": 0.0
+    },
+    "just-humanize": {
+      "would_send_picks": 2,
+      "reads_human_picks": 0,
+      "meaning_total": 16,
+      "meaning_per_rewrite": 1.3333,
+      "categories": {
+        "dropped": 4,
+        "changed_strength": 11,
+        "added_invented": 0,
+        "actor_changed": 1
+      },
+      "rewrites_zero_changes": 3,
+      "rewrites_with_invented": 0,
+      "reads_human_share": 0.0,
+      "would_send_share": 0.0556
+    },
+    "one-line": {
+      "would_send_picks": 6,
+      "reads_human_picks": 19,
+      "meaning_total": 16,
+      "meaning_per_rewrite": 1.3333,
+      "categories": {
+        "dropped": 2,
+        "changed_strength": 13,
+        "added_invented": 0,
+        "actor_changed": 1
+      },
+      "rewrites_zero_changes": 4,
+      "rewrites_with_invented": 0,
+      "reads_human_share": 0.5278,
+      "would_send_share": 0.1667
+    },
+    "comparator-b": {
+      "would_send_picks": 28,
+      "reads_human_picks": 12,
+      "meaning_total": 17,
+      "meaning_per_rewrite": 1.4167,
+      "categories": {
+        "dropped": 3,
+        "changed_strength": 13,
+        "added_invented": 0,
+        "actor_changed": 1
+      },
+      "rewrites_zero_changes": 4,
+      "rewrites_with_invented": 0,
+      "reads_human_share": 0.3333,
+      "would_send_share": 0.7778
+    }
+  },
+  "ballot_totals": {
+    "reads_human": {
+      "ballots": 36,
+      "ties": 0,
+      "none": 0
+    },
+    "would_send": {
+      "ballots": 36,
+      "ties": 0,
+      "none": 0
+    }
+  },
+  "items": 12,
+  "rewrites_per_arm": 12
+}

@@ -1,0 +1,9 @@
+An app for solo traders to manage their money.
+
+Record sales and expenses, even when you are offline. When your phone reconnects, everything syncs automatically, so your records stay up to date.
+
+At the end of the month, you get a clean summary that shows where your money went. The app does not file tax returns or provide tax advice, and it does not connect directly to your bank account. You can enter transactions yourself or import them with a CSV file.
+
+If you need help, our team replies within one working day.
+
+Start with a 14 day free trial. After the trial, it costs 2,000 naira per month. A card is required to begin. The app is available now on Android, with an iPhone version planned for the future.

@@ -1,0 +1,7 @@
+Hello everyone,
+
+From 1 April 2026, our monthly price will move from 3,500 naira to 4,000 naira. The increase will help cover the rising cost of support. If you pay yearly, your current price will stay the same until your renewal date.
+
+Offline mode was originally planned for February 2026. It will now arrive sometime in the second quarter of 2026, and we do not yet have a firm date. During internal testing, sync conflicts caused data loss, and we are not willing to release a feature that puts your work at risk. Sorry for the delay.
+
+If the new price does not work for you, you can cancel before 1 April 2026 and keep access until the end of your paid period. Thank you for your trust and support.
