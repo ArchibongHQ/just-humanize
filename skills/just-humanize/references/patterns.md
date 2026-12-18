@@ -489,10 +489,10 @@ reveal. Write numeric ranges with "to". Keep hyphens and dashes inside
 quotations, code, commands, paths, URLs, and data.
 
 Before (example quote, dash characters shown on purpose): "The new
-timetable — published without warning — cuts the evening buses — and it
+timetable — published with no notice — cuts the evening buses — and it
 starts on Monday, with services every 20–25 minutes until then."
 
-After: "The new timetable was published without warning. It cuts the
+After: "The new timetable was published with no notice. It cuts the
 evening buses, starts on Monday, and runs every 20 to 25 minutes until
 then."
 
