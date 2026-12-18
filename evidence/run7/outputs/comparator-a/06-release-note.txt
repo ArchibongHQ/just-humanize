@@ -1,0 +1,13 @@
+# Version 5.1.0
+
+Version 5.1.0 was released on 9 March 2028.
+
+**Bulk invoice export:** You can now export invoices in bulk to hand records to your accountant. Each export can include up to 500 invoices. A larger export will be split, and the rest must be requested separately. Bulk export is available on the Team plan and above.
+
+**Due date fix:** Some due dates were showing one day early in certain time zones. That is fixed.
+
+**Known issue:** The iOS app sometimes closes when a large attachment is opened. That has not been fixed in this release. Work on it is under way, but we cannot name a fix date yet.
+
+**Action required:** Workspace admins must turn on bulk export in settings before anyone on the team can use it. Everyone else gets the due date fix without taking any action.
+
+Thanks for using the product and for sending in the reports that shape each release.

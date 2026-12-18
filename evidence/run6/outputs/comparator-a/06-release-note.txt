@@ -1,0 +1,9 @@
+# Version 3.8.2
+
+Version 3.8.2 was released on 24 September 2027.
+
+You can now capture receipts for expense claims while offline. Each device can queue up to 40 receipts offline. A 41st receipt will be blocked until you sync or delete a queued receipt. Offline capture is available on the Growth plan and above. Team admins must turn on offline capture in settings before anyone on the team can use it.
+
+We have also fixed the issue that rounded some currency amounts the wrong way. All other users do not need to take any action to receive the rounding fix.
+
+Known issue: PDF exports sometimes come out blank on some Android phones. That has not been fixed in this release. We are investigating, and we do not yet have a date for that fix.

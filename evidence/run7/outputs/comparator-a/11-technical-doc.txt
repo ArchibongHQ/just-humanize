@@ -1,0 +1,7 @@
+A bulk import file can contain at most 500 rows. Rows that pass validation are imported even if other rows in the same file fail.
+
+The same file may be submitted twice. Client software should use the import identifier to ignore a duplicate submission rather than processing it again. Imported rows are not guaranteed to be processed in file order, so design for that.
+
+A file above 10 megabytes is rejected. The system does not compress it.
+
+If you need a larger file, support may raise the 500 row limit after review, although a rise is not guaranteed. Only a workspace admin can delete a completed import. Other developers on the account cannot.
