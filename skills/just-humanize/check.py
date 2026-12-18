@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""Mechanical writing checker for Just-Humanize.
+
+Flags common AI writing tells with line numbers. It never rewrites text.
+A finding is a prompt to look, not a verdict on authorship.
+
+Standard library only. No network. No keys.
+"""
+
+import argparse
+import json
+import re
+import statistics
+import sys
+from collections import Counter
+
+PROFILES = ("strict", "work", "voice", "technical")
+
+# Thresholds per profile. Counts are minimum hits before a density check
+# fires, so one natural instance in a long text stays quiet.
+THRESHOLDS = {
+    "strict": {"semicolons": 2, "triads": 2, "exclamations": 2, "transitions": 1},
+    "work": {"semicolons": 3, "triads": 3, "exclamations": 3, "transitions": 2},
+    "voice": {"semicolons": 3, "triads": 4, "exclamations": 4, "transitions": 1},
+    "technical": {"semicolons": 4, "triads": 3, "exclamations": 2, "transitions": 1},
+}
+
+STOCK_WORDS = (
+    "delve tapestry intricate intricacies pivotal vibrant meticulous seamless "
+    "seamlessly unlock unlocks elevate elevates empower empowers streamline "
+    "streamlines supercharge revolutionize revolutionise revolutionizing "
+    "harness harnesses foster fosters underscore underscores illuminate "
+    "illuminates elucidate myriad plethora beacon symphony kaleidoscope "
+    "intertwine intertwined transcend transcends exemplify exemplifies "
+    "bolster bolsters underpin underpins commendable indelible poignant "
+    "unwavering tireless timeless utilize utilizes leveraging synergy "
+    "synergies cutting-edge game-changer game-changing ever-evolving "
+    "world-class best-in-class next-level"
+).split()
+
+STOCK_PHRASES = (
+    "in today's fast-paced world", "ever-changing landscape",
+    "shed light on", "stands as a testament", "a testament to",
+    "key takeaway", "paving the way", "look no further",
+    "navigate the complexities", "harness the power",
+    "thrilled to announce", "excited to announce",
+    "important to note", "worth noting", "at its core",
+    "when it comes to", "in the realm of", "plays a crucial role",
+    "plays a vital role", "rich tapestry", "delve into",
+    "in the world of", "stands out as", "a wide range of",
+    "it is important to", "it's important to",
+)
+
+FILLER_TRANSITIONS = (
+    "additionally", "furthermore", "moreover", "notably", "importantly",
+    "critically", "ultimately", "in fact", "lastly", "that said",
+    "needless to say", "in other words", "on the other hand",
+    "as a result", "in addition", "first and foremost",
+)
+
+PAUSE_AND_POINT = (
+    r"here'?s (?:the thing|what|why|how)",
+    r"let me (?:be clear|explain|break it down)",
+    r"let'?s (?:dive|break it down|unpack|explore)",
+    r"\bnotice how\b",
+    r"\bas you can see\b",
+    r"\blet that sink in\b",
+    r"\bthe bottom line is\b",
+    r"\bthink about it\b",
+    r"\bpause and consider\b",
+    r"^(?-i:[A-Z][A-Za-z ]{2,30}: [a-z])",
+)
+
+CONTRAST_STAGING = (
+    r"\bnot (?:just |only |merely )?[^.!?;]{1,60}?\bbut (?:also )?",
+    r"\bit'?s not [^.!?;]{1,60}?[,.;] it'?s\b",
+    r"\bisn'?t [^.!?;]{1,60}?[,.;] it'?s\b",
+    r"\bnot about [^.!?;]{1,60}?[,.;] (?:it'?s|but)\b",
+    r"\brather than [^.!?;]{1,60}?[,.;] (?:it|this|we)\b",
+)
+
+RESTATING_CLOSERS = (
+    "in conclusion", "to sum up", "in summary", "all in all",
+    "at the end of the day", "in the end", "this shows that",
+    "this demonstrates that", "this highlights", "this underscores",
+    "overall,", "taken together",
+)
+
+CHAT_RESIDUE = (
+    "as an ai", "as a language model", "i cannot browse",
+    "i can't browse", "my training data", "my knowledge cutoff",
+    "i hope this helps", "happy to help",
+    "great question", "certainly!", "here is a revised version",
+    "here's a revised version",
+    "let me know if you'd like me to", "let me know if you would like me to",
+    "feel free to ask", "is there anything else",
+    "i apologize for the confusion", "sorry for the confusion",
+    "as mentioned earlier", "in this response",
+)
+
+HEDGES = (
+    "arguably", "perhaps", "maybe", "possibly", "potentially", "somewhat",
+    "relatively", "fairly", "quite", "rather", "generally", "typically",
+    "usually", "might", "could", "seems", "appears", "likely", "probably",
+    "very", "really", "extremely", "highly", "truly", "incredibly",
+    "in some cases", "to some extent", "in many ways", "sort of",
+    "kind of", "more or less",
+)
+
+IMPERATIVES = frozenset(
+    "add check click configure create delete enter go install make open "
+    "press remove restart run save select set update use verify ensure "
+    "turn plug connect disconnect replace move copy paste type choose "
+    "confirm review send submit download upload enable disable".split()
+)
+
+EMOJI_RE = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]"
+)
+WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'-]*")
+
+
+def _blank(match):
+    return "".join("\n" if ch == "\n" else " " for ch in match.group(0))
+
+
+def mask(text, mask_quotes):
+    """Blank out code, URLs and link targets, keeping line positions.
+
+    Quoted spans are also blanked when mask_quotes is set, so vocabulary
+    checks judge the writer's words, not words being quoted or discussed.
+    """
+    out = re.sub(r"```.*?```|~~~.*?~~~", _blank, text, flags=re.S)
+    out = re.sub(r"(?m)^(?:    |\t).*$", _blank, out)
+    out = re.sub(r"`[^`\n]*`", _blank, out)
+    out = re.sub(r"https?://\S+|www\.\S+", _blank, out)
+    out = re.sub(r"\]\([^)]*\)", _blank, out)
+    if mask_quotes:
+        out = re.sub(r'"[^"\n]*"|\u201c[^\u201d\n]*\u201d', _blank, out)
+    return out
+
+
+def line_of(text, offset):
+    return text.count("\n", 0, offset) + 1
+
+
+def excerpt(text, offset, span=80):
+    start = text.rfind("\n", 0, offset) + 1
+    end = text.find("\n", offset)
+    if end < 0:
+        end = len(text)
+    line = text[start:end].strip()
+    return line[:span]
+
+
+def sentences(masked):
+    """Return (line, text, is_list_item) for each sentence-like unit."""
+    found = []
+    for match in re.finditer(r"[^.!?\n]+(?:\n(?!\s*\n)[^.!?\n]+)*[.!?]+"
+                             r"|[^.!?\n]+(?=\n\s*\n|\Z)", masked):
+        raw = match.group(0).strip()
+        if not raw or raw.startswith("#") or raw.startswith("|"):
+            continue
+        is_list = bool(re.match(r"(?:[-*+]|\d+[.)])\s", raw))
+        clean = re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", raw)
+        clean = clean.replace("\n", " ")
+        if len(WORD_RE.findall(clean)) >= 2:
+            found.append((line_of(masked, match.start()), clean, is_list))
+    return found
+
+
+def severity_for(check, profile):
+    if check == "chat-residue":
+        return "error"
+    if check == "banned-dash":
+        return "error" if profile in ("strict", "technical") else "warning"
+    if check == "sentence-length":
+        return "error" if profile == "technical" else "warning"
+    return "warning"
+
+
+def check_text(text, profile="strict"):
+    """Run every check. Return (findings, stats)."""
+    if profile not in PROFILES:
+        raise ValueError("unknown profile: %s" % profile)
+    limits = THRESHOLDS[profile]
+    structural = mask(text, mask_quotes=False)
+    vocab = mask(text, mask_quotes=True)
+    words = WORD_RE.findall(vocab)
+    word_count = max(len(words), 1)
+    sents = sentences(vocab)
+    findings = []
+
+    def add(check, line, message, at=None):
+        findings.append({
+            "check": check,
+            "severity": severity_for(check, profile),
+            "line": line,
+            "message": message,
+            "excerpt": excerpt(text, at) if at is not None else "",
+        })
+
+    def density(count):
+        return count * 100.0 / word_count
+
+    # Banned dash characters used as prose punctuation. An en dash between
+    # digits is a number range, not punctuation, so it is allowed.
+    dash_hits = Counter()
+    dash_at = {}
+    for match in re.finditer(r"\u2014|\u2013| -- ", structural):
+        token = match.group(0)
+        if token == "\u2013":
+            before = structural[match.start() - 1:match.start()]
+            after = structural[match.end():match.end() + 1]
+            if before.isdigit() and after.isdigit():
+                continue
+        line = line_of(structural, match.start())
+        dash_hits[line] += 1
+        dash_at.setdefault(line, match.start())
+    for line in sorted(dash_hits):
+        add("banned-dash", line,
+            "%d banned dash character(s) on this line; use a comma, colon, "
+            "full stop or brackets" % dash_hits[line], dash_at[line])
+
+    # Semicolon rerouting: density, not a single honest semicolon.
+    semis = [m.start() for m in re.finditer(r";", vocab)]
+    if len(semis) >= limits["semicolons"] and density(len(semis)) >= 0.8:
+        add("semicolon-density", line_of(vocab, semis[0]),
+            "%d semicolons (%.1f per 100 words); most are commas or full "
+            "stops in disguise" % (len(semis), density(len(semis))), semis[0])
+
+    # Stock AI vocabulary and phrases, outside quotes and code.
+    low = vocab.lower()
+    phrase_spans = []
+    for phrase in STOCK_PHRASES:
+        start = 0
+        while True:
+            at = low.find(phrase, start)
+            if at < 0:
+                break
+            phrase_spans.append((at, at + len(phrase)))
+            add("stock-vocabulary", line_of(vocab, at),
+                "stock phrase: %s" % phrase, at)
+            start = at + len(phrase)
+    for word in STOCK_WORDS:
+        for match in re.finditer(r"\b" + re.escape(word) + r"\b", low):
+            if any(start <= match.start() < end for start, end in phrase_spans):
+                continue
+            add("stock-vocabulary", line_of(vocab, match.start()),
+                "stock word: %s" % word, match.start())
+
+    # Filler transitions at sentence starts.
+    transition_hits = []
+    for line, sent, _ in sents:
+        first = sent.lower()
+        for phrase in FILLER_TRANSITIONS:
+            if first.startswith(phrase + ",") or first.startswith(phrase + " "):
+                transition_hits.append((line, phrase))
+                break
+    if len(transition_hits) >= limits["transitions"]:
+        for line, phrase in transition_hits:
+            add("filler-transition", line,
+                "sentence opens with filler transition: %s" % phrase)
+
+    # Pause-and-point lines, contrast staging, restating closers, residue.
+    for pattern in PAUSE_AND_POINT:
+        for match in re.finditer(pattern, vocab, flags=re.I | re.M):
+            add("pause-and-point", line_of(vocab, match.start()),
+                "pause-and-point staging: %s" % match.group(0).strip()[:50],
+                match.start())
+    for pattern in CONTRAST_STAGING:
+        for match in re.finditer(pattern, vocab, flags=re.I):
+            add("contrast-staging", line_of(vocab, match.start()),
+                "not-X-but-Y contrast staging: %s"
+                % " ".join(match.group(0).split())[:60], match.start())
+    for phrase in RESTATING_CLOSERS:
+        for match in re.finditer(r"(?im)(?:^|[.!?]\s+|\n)\s*"
+                                 + re.escape(phrase) + r"\b", vocab):
+            at = match.end() - len(phrase)
+            add("restating-closer", line_of(vocab, at),
+                "restating closer: %s" % phrase, at)
+    for phrase in CHAT_RESIDUE:
+        start = 0
+        while True:
+            at = low.find(phrase, start)
+            if at < 0:
+                break
+            add("chat-residue", line_of(vocab, at),
+                "chat residue left in the text: %s" % phrase, at)
+            start = at + len(phrase)
+
+    # Bold-label starts and decorative emoji headings (structure, so
+    # quotes are not masked here, but code still is).
+    for match in re.finditer(
+            r"(?m)(?:^|[.!?]\s+)[ \t]*(?:[-*+]\s*)?\*\*[^*\n]{1,60}?(?:\*\*[ \t]*[:.]|[:.][ \t]*\*\*)",
+            structural):
+        add("bold-label-start", line_of(structural, match.start()),
+            "line opens with a bold label; fold it into a plain sentence",
+            match.start())
+    for number, raw_line in enumerate(structural.split("\n"), start=1):
+        stripped = raw_line.strip()
+        is_heading = stripped.startswith("#")
+        starts_emoji = bool(EMOJI_RE.match(stripped))
+        if EMOJI_RE.search(raw_line) and (
+                is_heading or (starts_emoji and len(stripped.split()) <= 8
+                               and not stripped.endswith("."))):
+            add("emoji-heading", number,
+                "decorative emoji in a heading; drop it or keep it in body text")
+
+    # Sentence length: band uniformity everywhere, hard limits in technical.
+    lengths = [len(WORD_RE.findall(sent)) for _, sent, _ in sents]
+    if profile == "technical":
+        for (line, sent, is_list), length in zip(sents, lengths):
+            first = WORD_RE.findall(sent.lower())
+            instruction = is_list or (first and first[0] in IMPERATIVES)
+            limit = 20 if instruction else 25
+            if length > limit:
+                kind = "instruction" if instruction else "description"
+                add("sentence-length", line,
+                    "%s sentence is %d words; limit is %d"
+                    % (kind, length, limit))
+    else:
+        for (line, sent, _), length in zip(sents, lengths):
+            if length > 50:
+                add("sentence-length", line,
+                    "sentence is %d words; split it" % length)
+    if len(lengths) >= 6:
+        median = statistics.median(lengths)
+        in_band = sum(1 for n in lengths if abs(n - median) <= 5)
+        share = in_band / len(lengths)
+        if share >= 0.75 and statistics.pstdev(lengths) <= 4.0:
+            add("sentence-uniformity", sents[0][0],
+                "%d sentences, mean %.1f words, %.0f%% within 5 words of "
+                "the median; vary the rhythm"
+                % (len(lengths), statistics.mean(lengths), share * 100))
+
+    # Repeated sentence openers.
+    openers = []
+    for line, sent, _ in sents:
+        found_words = WORD_RE.findall(sent.lower())
+        if found_words:
+            openers.append((line, found_words[0]))
+    if len(openers) >= 5:
+        top_word, top_count = Counter(w for _, w in openers).most_common(1)[0]
+        consecutive = any(
+            openers[i][1] == openers[i + 1][1] == openers[i + 2][1]
+            for i in range(len(openers) - 2))
+        if (top_count >= 3 and top_count / len(openers) >= 0.4) or consecutive:
+            add("repeated-openers", openers[0][0],
+                "%d of %d sentences open with '%s'; vary the openings"
+                % (top_count, len(openers), top_word))
+
+    # Triad density: Oxford-style three-part lists, counted, not banned.
+    triads = [m.start() for m in re.finditer(
+        r"\b[\w-]+,\s+[\w-]+(?:\s+[\w-]+)?,\s+(?:and|or)\s+[\w-]+", vocab)]
+    if len(triads) >= limits["triads"] and (
+            density(len(triads)) >= 0.8 or len(triads) >= 6):
+        add("triad-density", line_of(vocab, triads[0]),
+            "%d three-part lists (%.1f per 100 words); keep the ones that "
+            "earn their place" % (len(triads), density(len(triads))), triads[0])
+
+    # Stacked qualifiers and hedges inside one sentence. A single hedge
+    # can carry a real commitment or caveat, so it is never flagged alone.
+    for line, sent, _ in sents:
+        sent_low = " " + sent.lower() + " "
+        hits = [h for h in HEDGES
+                if re.search(r"\b" + re.escape(h) + r"\b", sent_low)]
+        if len(hits) >= 2:
+            add("stacked-hedges", line,
+                "stacked qualifiers or hedges: %s" % ", ".join(hits))
+
+    # Exclamation overuse, by count and density.
+    bangs = [m.start() for m in re.finditer(r"!", structural)]
+    if len(bangs) >= limits["exclamations"] and (
+            density(len(bangs)) >= 0.5 or len(bangs) >= 5):
+        add("exclamation-overuse", line_of(structural, bangs[0]),
+            "%d exclamation marks (%.1f per 100 words)"
+            % (len(bangs), density(len(bangs))), bangs[0])
+
+    findings.sort(key=lambda f: (f["line"], f["check"], f["message"]))
+    stats = {
+        "words": len(words),
+        "sentences": len(sents),
+        "errors": sum(1 for f in findings if f["severity"] == "error"),
+        "warnings": sum(1 for f in findings if f["severity"] == "warning"),
+        "banned_dashes": sum(dash_hits.values()),
+    }
+    return findings, stats
+
+
+HELP_EPILOG = """\
+Profiles:
+  strict     banned dash characters are errors (zero-count gate) and
+             density thresholds are lowest. Default.
+  work       commitments-safe defaults: style findings are warnings,
+             one filler transition or one hedge is never flagged, and
+             only chat residue is an error, so a check never pressures
+             a writer to soften a date, price or promise.
+  voice      banned dash characters are warnings only, for writers
+             whose own voice uses them. Other checks still apply.
+  technical  banned dash characters are errors, plus sentence length
+             limits: instructions 20 words, descriptions 25 words.
+             A sentence counts as an instruction when it is a list
+             item or opens with an imperative verb.
+
+Exit codes: 0 clean, 1 warnings only, 2 errors (or an unreadable file).
+
+Limits, stated plainly:
+  Code blocks, inline code, URLs and link targets are ignored by every
+  check. Double-quoted spans are ignored by vocabulary checks, so a
+  quoted tell is not charged to the writer. Single quotes are not
+  treated as quotation, because apostrophes make them unreliable.
+  Density checks (semicolons, triads, exclamations) need repeat hits,
+  so one natural instance stays quiet. Triads are counted only in the
+  Oxford form (a, b, and c). Sentence splitting is mechanical and can
+  misread abbreviations. This checker flags patterns; it does not
+  detect authorship and it never rewrites text.
+"""
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="check.py",
+        description="Flag AI writing tells in prose, with line numbers.",
+        epilog=HELP_EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--profile", choices=PROFILES, default="strict",
+                        help="severity profile (default: strict)")
+    parser.add_argument("--json", action="store_true",
+                        help="print a machine-readable JSON report")
+    parser.add_argument("files", nargs="*", metavar="file",
+                        help="files to check; use - or no file for stdin")
+    args = parser.parse_args(argv)
+
+    names = args.files or ["-"]
+    results = []
+    worst = 0
+    for name in names:
+        try:
+            if name == "-":
+                text = sys.stdin.read()
+            else:
+                with open(name, encoding="utf-8") as handle:
+                    text = handle.read()
+        except OSError as exc:
+            results.append({"file": name, "error": str(exc),
+                            "findings": [], "summary": {}})
+            worst = 2
+            continue
+        findings, stats = check_text(text, args.profile)
+        results.append({"file": name, "findings": findings, "summary": stats})
+        if stats["errors"]:
+            worst = max(worst, 2)
+        elif stats["warnings"]:
+            worst = max(worst, 1)
+
+    totals = {
+        "errors": sum(r["summary"].get("errors", 0) for r in results),
+        "warnings": sum(r["summary"].get("warnings", 0) for r in results),
+        "files": len(results),
+    }
+    if args.json:
+        print(json.dumps({"profile": args.profile, "files": results,
+                          "summary": totals}, indent=2))
+    else:
+        for result in results:
+            if "error" in result:
+                print("%s: error: %s" % (result["file"], result["error"]),
+                      file=sys.stderr)
+                continue
+            for finding in result["findings"]:
+                print("%s:%d: %s [%s] %s" % (
+                    result["file"], finding["line"], finding["severity"],
+                    finding["check"], finding["message"]))
+            stats = result["summary"]
+            print("%s: %d error(s), %d warning(s), %d words, %d sentences"
+                  % (result["file"], stats["errors"], stats["warnings"],
+                     stats["words"], stats["sentences"]))
+        if totals["errors"] == 0 and totals["warnings"] == 0 and worst == 0:
+            print("clean: no findings under the %s profile" % args.profile)
+    return worst
+
+
+if __name__ == "__main__":
+    sys.exit(main())
