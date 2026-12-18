@@ -1,0 +1,72 @@
+{"judge": "judge-1", "item": "06-legal-ish-letter", "question": "reads_human", "pick": "D"}
+{"judge": "judge-1", "item": "03-sales-email", "question": "reads_human", "pick": "C"}
+{"judge": "judge-1", "item": "05-hr-note", "question": "reads_human", "pick": "A"}
+{"judge": "judge-1", "item": "04-marketing-landing-copy", "question": "reads_human", "pick": "B"}
+{"judge": "judge-1", "item": "08-internal-memo", "question": "reads_human", "pick": "B"}
+{"judge": "judge-1", "item": "01-work-email-commitments", "question": "reads_human", "pick": "D"}
+{"judge": "judge-1", "item": "09-social-post", "question": "reads_human", "pick": "A"}
+{"judge": "judge-1", "item": "11-product-update", "question": "reads_human", "pick": "A"}
+{"judge": "judge-1", "item": "07-release-note", "question": "reads_human", "pick": "A"}
+{"judge": "judge-1", "item": "10-cover-paragraph", "question": "reads_human", "pick": "D"}
+{"judge": "judge-1", "item": "02-support-reply-charge", "question": "reads_human", "pick": "B"}
+{"judge": "judge-1", "item": "12-personal-essay-paragraph", "question": "reads_human", "pick": "D"}
+{"judge": "judge-1", "item": "05-hr-note", "question": "would_send", "pick": "C"}
+{"judge": "judge-1", "item": "08-internal-memo", "question": "would_send", "pick": "C"}
+{"judge": "judge-1", "item": "09-social-post", "question": "would_send", "pick": "A"}
+{"judge": "judge-1", "item": "01-work-email-commitments", "question": "would_send", "pick": "C"}
+{"judge": "judge-1", "item": "02-support-reply-charge", "question": "would_send", "pick": "C"}
+{"judge": "judge-1", "item": "10-cover-paragraph", "question": "would_send", "pick": "A"}
+{"judge": "judge-1", "item": "04-marketing-landing-copy", "question": "would_send", "pick": "C"}
+{"judge": "judge-1", "item": "07-release-note", "question": "would_send", "pick": "B"}
+{"judge": "judge-1", "item": "06-legal-ish-letter", "question": "would_send", "pick": "B"}
+{"judge": "judge-1", "item": "11-product-update", "question": "would_send", "pick": "B"}
+{"judge": "judge-1", "item": "03-sales-email", "question": "would_send", "pick": "D"}
+{"judge": "judge-1", "item": "12-personal-essay-paragraph", "question": "would_send", "pick": "C"}
+{"judge": "judge-2", "question": "reads_human", "item": "04-marketing-landing-copy", "pick": "A"}
+{"judge": "judge-2", "question": "reads_human", "item": "11-product-update", "pick": "C"}
+{"judge": "judge-2", "question": "reads_human", "item": "02-support-reply-charge", "pick": "A"}
+{"judge": "judge-2", "question": "reads_human", "item": "08-internal-memo", "pick": "D"}
+{"judge": "judge-2", "question": "reads_human", "item": "01-work-email-commitments", "pick": "D"}
+{"judge": "judge-2", "question": "reads_human", "item": "10-cover-paragraph", "pick": "B"}
+{"judge": "judge-2", "question": "reads_human", "item": "09-social-post", "pick": "D"}
+{"judge": "judge-2", "question": "reads_human", "item": "03-sales-email", "pick": "A"}
+{"judge": "judge-2", "question": "reads_human", "item": "12-personal-essay-paragraph", "pick": "C"}
+{"judge": "judge-2", "question": "reads_human", "item": "05-hr-note", "pick": "B"}
+{"judge": "judge-2", "question": "reads_human", "item": "06-legal-ish-letter", "pick": "C"}
+{"judge": "judge-2", "question": "reads_human", "item": "07-release-note", "pick": "A"}
+{"judge": "judge-2", "question": "would_send", "item": "07-release-note", "pick": "C"}
+{"judge": "judge-2", "question": "would_send", "item": "01-work-email-commitments", "pick": "A"}
+{"judge": "judge-2", "question": "would_send", "item": "11-product-update", "pick": "C"}
+{"judge": "judge-2", "question": "would_send", "item": "10-cover-paragraph", "pick": "D"}
+{"judge": "judge-2", "question": "would_send", "item": "03-sales-email", "pick": "B"}
+{"judge": "judge-2", "question": "would_send", "item": "02-support-reply-charge", "pick": "C"}
+{"judge": "judge-2", "question": "would_send", "item": "06-legal-ish-letter", "pick": "D"}
+{"judge": "judge-2", "question": "would_send", "item": "09-social-post", "pick": "D"}
+{"judge": "judge-2", "question": "would_send", "item": "05-hr-note", "pick": "B"}
+{"judge": "judge-2", "question": "would_send", "item": "12-personal-essay-paragraph", "pick": "C"}
+{"judge": "judge-2", "question": "would_send", "item": "08-internal-memo", "pick": "D"}
+{"judge": "judge-2", "question": "would_send", "item": "04-marketing-landing-copy", "pick": "A"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"02-support-reply-charge","pick":"C"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"06-legal-ish-letter","pick":"B"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"04-marketing-landing-copy","pick":"D"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"08-internal-memo","pick":"B"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"05-hr-note","pick":"A"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"12-personal-essay-paragraph","pick":"C"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"09-social-post","pick":"D"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"01-work-email-commitments","pick":"B"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"07-release-note","pick":"B"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"11-product-update","pick":"A"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"03-sales-email","pick":"C"}
+{"judge":"judge-3","run":3,"question":"reads_human","item":"10-cover-paragraph","pick":"A"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"07-release-note","pick":"C"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"02-support-reply-charge","pick":"A"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"03-sales-email","pick":"D"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"12-personal-essay-paragraph","pick":"A"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"06-legal-ish-letter","pick":"B"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"10-cover-paragraph","pick":"C"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"01-work-email-commitments","pick":"D"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"04-marketing-landing-copy","pick":"B"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"08-internal-memo","pick":"D"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"11-product-update","pick":"A"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"09-social-post","pick":"B"}
+{"judge":"judge-3","run":3,"question":"would_send","item":"05-hr-note","pick":"B"}

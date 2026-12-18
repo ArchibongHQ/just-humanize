@@ -1,0 +1,50 @@
+{
+  "01-work-email-commitments": {
+    "genre": "work email with commitments",
+    "corpus_sha256": "0a3ab9e7d72941a34adba864e999ce0f6dc0b8c8d1858a769d2dc9fc886405b5"
+  },
+  "02-support-reply-charge": {
+    "genre": "support reply disputing a charge",
+    "corpus_sha256": "bdd2d2d9a6dfb4bbbb9385646e047d592a6641fa0926df87cbeaaa6540b07fcc"
+  },
+  "03-sales-email": {
+    "genre": "sales email",
+    "corpus_sha256": "ad24c70668c3165f7bd2fee940385cfb497e2ad7fccc2be252c0a79636cfdfec"
+  },
+  "04-marketing-landing-copy": {
+    "genre": "marketing landing copy",
+    "corpus_sha256": "4de5158a004ef6822a035662b41ab41f4ae608b81ae4ff6cbb1aa393a8f9f5e6"
+  },
+  "05-hr-note": {
+    "genre": "HR note",
+    "corpus_sha256": "6451420332510f1506638aa1f68696c0a75a74fc9de6e81ae7719eb742372e7d"
+  },
+  "06-legal-ish-letter": {
+    "genre": "legal-ish letter, not a contract",
+    "corpus_sha256": "81374b34bf51cb3109c2b6b76c956c51c14d89a15676bbc9f6fca562c7379ede"
+  },
+  "07-release-note": {
+    "genre": "release note",
+    "corpus_sha256": "f2d4b6812a86ba6047918c73957efd45431118d66ae1fb9add46ea792edcbdb4"
+  },
+  "08-internal-memo": {
+    "genre": "internal memo",
+    "corpus_sha256": "7c6af21d26e75898bc56297069db620a49d7d616e39d35f30ebf7857467a8f48"
+  },
+  "09-social-post": {
+    "genre": "social post",
+    "corpus_sha256": "82fd80034147f86c3492463a7a7e3d45dfe6e9f63c6811755fa07cfd25aa5024"
+  },
+  "10-cover-paragraph": {
+    "genre": "job application cover paragraph",
+    "corpus_sha256": "ffb44323ff1753c7609f9526079e0516c6db54186a80b706cb47c5479743c6e4"
+  },
+  "11-product-update": {
+    "genre": "product update",
+    "corpus_sha256": "3b7855ff60981fc2ecadd3521678b9b21da019b67a2f10e4c42bb16aa4347891"
+  },
+  "12-personal-essay-paragraph": {
+    "genre": "personal essay paragraph",
+    "corpus_sha256": "cdf1d1352d0bf2811d420be346c6b20d109891bea867376732374f8cd924c2ed"
+  }
+}

@@ -1,0 +1,15 @@
+Version 2.4.0 is now available, released on 15 January 2026. This update is meant to give teams of every size a faster, smarter and smoother experience, and it builds on the work we've been doing on innovation and quality across the platform.
+
+Bulk export
+You can now export up to 5,000 rows at a time, which should make large reporting tasks quicker and easier than before. Exports above 5,000 rows will still fail, so larger exports will need to be split into smaller batches for the time being.
+
+Login fix
+We've resolved the login issue that was affecting Safari users, so signing in should now be smoother and more reliable.
+
+Known issue
+Please note that the separate issue where PDF invoices sometimes display the wrong date hasn't been fixed in this release. Our team is actively investigating it, and we appreciate your patience while we work towards a resolution.
+
+Action required
+Admins must restart the background worker after upgrading. All other users don't need to take any action. The old export button remains available for now, and it will be removed on 1 March 2026.
+
+Thank you for sticking with us.

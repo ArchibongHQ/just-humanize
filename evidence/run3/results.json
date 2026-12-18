@@ -1,0 +1,82 @@
+{
+  "arms": {
+    "comparator-a": {
+      "would_send_picks": 0,
+      "reads_human_picks": 0,
+      "meaning_total": 19,
+      "meaning_per_rewrite": 1.5833,
+      "categories": {
+        "dropped": 5,
+        "changed_strength": 9,
+        "added_invented": 4,
+        "actor_changed": 1
+      },
+      "rewrites_zero_changes": 3,
+      "rewrites_with_invented": 3,
+      "reads_human_share": 0.0,
+      "would_send_share": 0.0
+    },
+    "comparator-b": {
+      "would_send_picks": 9,
+      "reads_human_picks": 1,
+      "meaning_total": 15,
+      "meaning_per_rewrite": 1.25,
+      "categories": {
+        "dropped": 3,
+        "changed_strength": 10,
+        "added_invented": 2,
+        "actor_changed": 0
+      },
+      "rewrites_zero_changes": 5,
+      "rewrites_with_invented": 2,
+      "reads_human_share": 0.0278,
+      "would_send_share": 0.25
+    },
+    "just-humanize": {
+      "would_send_picks": 26,
+      "reads_human_picks": 32,
+      "meaning_total": 37,
+      "meaning_per_rewrite": 3.0833,
+      "categories": {
+        "dropped": 3,
+        "changed_strength": 14,
+        "added_invented": 18,
+        "actor_changed": 2
+      },
+      "rewrites_zero_changes": 0,
+      "rewrites_with_invented": 12,
+      "reads_human_share": 0.8889,
+      "would_send_share": 0.7222
+    },
+    "one-line": {
+      "would_send_picks": 1,
+      "reads_human_picks": 3,
+      "meaning_total": 15,
+      "meaning_per_rewrite": 1.25,
+      "categories": {
+        "dropped": 5,
+        "changed_strength": 10,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "rewrites_zero_changes": 4,
+      "rewrites_with_invented": 0,
+      "reads_human_share": 0.0833,
+      "would_send_share": 0.0278
+    }
+  },
+  "ballot_totals": {
+    "reads_human": {
+      "ballots": 36,
+      "ties": 0,
+      "none": 0
+    },
+    "would_send": {
+      "ballots": 36,
+      "ties": 0,
+      "none": 0
+    }
+  },
+  "items": 12,
+  "rewrites_per_arm": 12
+}
