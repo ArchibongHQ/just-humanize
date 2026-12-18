@@ -4,8 +4,9 @@ description: |
   Rewrite, review, or draft writing so it reads like the writer wrote it for
   one reader, without changing facts, commitments, certainty, or voice. Use
   for work email, support replies, sales and marketing copy, HR and legal
-  letters, release notes, docs, landing pages, social posts, personal essays,
-  chat text, and job applications. Modes: rewrite, review only, interview,
+  letters, official writing, release notes, docs, landing pages, social
+  posts, personal essays, chat text, job applications, and resumes and
+  CVs. Modes: rewrite, review only, interview,
   notes or voice memo to draft, brief to draft, file edit, and embedded use
   inside another task. Strict fact mode is the default: no fact is ever
   added. A lock card comes before the edit and a lock check after it.
@@ -111,8 +112,10 @@ words, with sources that then join the lock card.
 - Contractions are the default in person genres: email, support,
   sales, social, apology, cover letters, and letters to a named
   person, including HR. The counted self-check sets the floor. Few or
-  none in legal, technical, and policy text, where plain verbs and
-  short sentences carry the sound. A sample without them is followed.
+  none in legal, official, resume, technical, and policy text where
+  the form requires it. Plain verbs and short sentences carry the
+  sound there, and casual register is never demanded as proof.
+  A sample without them is followed.
   A contraction never upgrades a modal: we'll is not we can, warmed up.
 - Register moves one step plainer. If the draft is formal, the rewrite
   is one step plainer than the draft, never the same register dressed
@@ -243,12 +246,14 @@ any opinion. Ask for them, or lift them from the writer's own words.
 Never supply a polished opener or closer the writer did not make, and
 leave gaps marked rather than filling them with stock lines.
 
-Cover letters run on a proof bank. Before drafting, list the writer's
-true proof: what they did, at what scale, with what result, each item
-checkable in an interview. Pick the two or three items this role
-needs, add one reason for this employer that only this writer could
-give, then run the company swap test on every paragraph. No proof
-bank item, no claim. Detail: `references/genres.md`.
+Cover letters and resumes run on one shared proof bank. Before
+drafting, list the writer's true proof: what they did, at what scale,
+with what result, each item checkable in an interview. Pick the two or
+three items this role needs for a letter, add one reason for this
+employer that only this writer could give, then run the company swap
+test on every paragraph. For a resume, every bullet, skill, and summary
+claim traces to the same bank, and country and document type are asked
+first. No proof bank item, no claim. Detail: `references/genres.md`.
 
 ## Profiles
 

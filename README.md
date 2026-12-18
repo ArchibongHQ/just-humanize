@@ -39,7 +39,7 @@ Last verified: 18 December 2026, against v0.1.0.
 
 | Area | State | Notes |
 | --- | --- | --- |
-| Skill text and references | Shipped in v0.1.0 | Seven modes, 38 patterns, 11 genre packs, four profiles |
+| Skill text and references | Shipped in v0.1.0 | Seven modes, 38 patterns, 13 genre packs, four profiles |
 | Mechanical checker | Shipped in v0.1.0 | `check.py`, standard library only, unit tests in `tests/` |
 | Evidence runs | Blind judging results published | 12-item corpus, four arms, blind judging. See [Evidence and limits](#evidence-and-limits) |
 | Install paths | Documented below | Each path names its verification step. Report a path that fails as an issue |
@@ -343,6 +343,7 @@ python3 skills/just-humanize/check.py --help
 - Bold-label starts repeated across a passage.
 - Semicolon density, triad density, and exclamation count. Density checks need repeat hits, so one natural instance stays quiet.
 - Repeated sentence openers and a uniform sentence length band.
+- Genre flags, warn only in every profile: ceremonial email openers, vague subject lines where a Subject line is present, repeated sorries, wind-up official openers, a salutation and close that do not pair, a bare numeric date that reads two ways across borders, duty-label resume bullets, repeated bullet opening verbs in one list, and trait stacks in a summary. Form varies by country and house style, so the writer decides. No detector, readability, or keyword match score is produced.
 - In the technical profile, sentence length limits: instructions at 20 words, descriptions at 25 words. A sentence counts as an instruction when it is a list item or opens with an imperative verb.
 
 ### Checker profiles
@@ -350,7 +351,7 @@ python3 skills/just-humanize/check.py --help
 | Profile | Dash rule | Severity shape | Pick it for |
 | --- | --- | --- | --- |
 | `strict` (opt-in) | Banned dashes are errors. Zero is the gate | Density thresholds at their lowest | Only where a zero-count dash rule is your own house style, named by you |
-| `work` (default) | No dash ban. Density warns | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue is an error | Work email, support replies, HR and legal letters, job applications. A check must never pressure a writer to soften a date, price, or promise to pass |
+| `work` (default) | No dash ban. Density warns | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue is an error | Work email, support replies, HR and legal letters, official writing, job applications, resumes and CVs. A check must never pressure a writer to soften a date, price, or promise to pass |
 | `voice` | No dash ban. Density warns, sample rate guides | Other checks still apply | Personal essays and informal text where the writer's own sample sets the register |
 | `technical` | No dash ban. Density warns | Sentence length limits on top of the shared checks | Docs, release notes, and technical prose |
 
@@ -584,6 +585,7 @@ Two rules hold across all packs. Normal genre furniture is not a tell: lists bel
 | Support reply | Say what happened, what it means for the reader, and what happens next | First lines: what happened, what happens next | Work | The actor behind a fault, amounts, dates, and the reader's own product words |
 | Sales and marketing | Help a defined reader see a concrete outcome and take one next step | The concrete outcome, early | Work | Offer terms: price, limits, conditions, deadlines |
 | HR and legal letters | State a decision and its effect so the reader knows where they stand | The decision and its effect, plainly, early | Work | Names, dates, amounts, notice periods, conditions, and quoted policy or law |
+| Official writing | State a decision, instruction, or ask in the form the system expects | Decision or ask in the first paragraph | Work | Reference, subject, dates, amounts, obligation strength, and the form itself |
 | Release notes | Say what changed, who it affects, and what to do | What changed, who it affects, what to do | Technical | Version numbers, dates, feature names, breaking changes, and caveats |
 | Docs and technical prose | Help the reader do a task or settle a fact, fast | The task or fact the reader came for | Technical | Code, commands, paths, values, and link targets, exactly |
 | Landing page | One defined reader, one outcome, one action, understood in seconds | The outcome and how it happens, above the fold | Work | Proof that is real, offer terms, and what the product does not do |
@@ -591,6 +593,7 @@ Two rules hold across all packs. Normal genre furniture is not a tell: lists bel
 | Personal essay | A person thinking on the page, in their own order | Where the story earns it, often late | Voice when a sample exists, else work | Odd details, mixed feelings, doubt, asides, and self-corrections |
 | Chat and informal text | A fast, clear message between people who share context | The answer or the ask, at once | Voice when a sample exists, else work | The writer's register. Leave text that is already human alone |
 | Job application writing | Show fit for one named role, with proof the writer can stand behind | The fit for this role, with proof | Work | Job titles, employers, dates, qualifications, and verbs of ownership |
+| Resume and CV | Show fit for one named role as dated proof a stranger can scan | Proof in the first third of page one | Work | Titles, employers, dates, qualifications, ownership verbs, and country norms |
 
 Pack traps worth naming here, because they cost people real money or real trust:
 
@@ -601,6 +604,8 @@ Pack traps worth naming here, because they cost people real money or real trust:
 - Release notes: marketing register, inflated significance for small fixes, and grouping that hides a removal.
 - Landing page: proof blocks filled with invented users, results, or quotes. Proof is real or absent. An empty proof block is cut and the gap is named in the reply.
 - Job application writing: certainty drift from "helped" to "led", or from "contributed" to "owned". The fact audit checks verbs of ownership here with special care.
+- Official writing: blended conventions from several countries, and invented furniture. A reference number the source never gave is a fact fault, not a style fault. Formal, careful English is a human register and is never punished for being formal.
+- Resume and CV: invented metrics, trait lists with no proof under them, and polish that makes the writer sound like every other applicant. Sameness is the penalty. Specific true detail is the counter.
 
 ## Profiles
 
@@ -987,7 +992,7 @@ just-humanize/
       check.py               Mechanical checker, standard library only
       references/
         patterns.md          38 patterns, each with before, after, keep case
-        genres.md            11 genre packs
+        genres.md            13 genre packs
         tells.md             Word and phrase lists for the mechanical sweep
   tests/
     test_check.py            Checker unit tests

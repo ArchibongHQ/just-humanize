@@ -28,6 +28,7 @@ stop at the edge of the source.
 | Support reply | First lines: what happened, what happens next | Work |
 | Sales and marketing | The concrete outcome, early | Work |
 | HR and legal letters | The decision and its effect, plainly, early | Work |
+| Official writing | Decision, instruction, or ask in the first paragraph | Work |
 | Release notes | What changed, who it affects, what to do | Technical |
 | Docs and technical prose | The task or fact the reader came for | Technical |
 | Landing page | The outcome and how it happens, above the fold | Work |
@@ -35,29 +36,61 @@ stop at the edge of the source.
 | Personal essay | Where the story earns it, often late | Voice when a sample exists, else work |
 | Chat and informal text | The answer or the ask, at once | Voice when a sample exists, else work |
 | Job application writing | The fit for this role, with proof | Work |
+| Resume and CV | Fit for this role as proof in the first third of page one | Work |
 
 ## Work email
 
 Job: get a decision, an answer, or an action from a busy reader who may
 only read the first three lines.
 
-- Lead with the decision, answer, or ask. Then the support, then the
-  detail. Background the reader already has is cut, not replayed.
-- One email, one main ask. Name who owns it and by when. If there are
-  several asks, number them so the reader can answer by number.
+- Subject names topic and action, frontloaded, with a date where a reply
+  date matters, because phone inboxes cut the tail. "Quick question",
+  "Update", and "Hello" are not subjects. Never fake Re, Fwd, or urgency
+  the body cannot prove. Internal labels such as ACTION or DECISION
+  only where team norm already uses them, and the label must match.
+- Lead with the decision, answer, or ask. The first body line is the
+  preview line, so spend it on the point, not ceremony. Background the
+  reader already has is cut, not replayed.
+- Length is a guardrail, not a law: warm work mail often lands near 50
+  to 125 words, cold mail under 100 where the job allows, support as
+  long as the steps need. Under about 25 words to a stranger needs
+  shared context or it reads curt. Long mail earns length with structure.
+- One email, one main ask, made cheap to answer: a default to approve,
+  a yes or no question, or numbered asks the reader can answer by
+  number. Name who owns it and by when.
 - Commitments are exact: who promised what, by when, under what
   condition. The fact ledger matters most here, because email wording is
   where promises are made by accident.
-- Cold email: a reason for choosing this person that only the source could supply,
-  plus a single ask. Skip "I hope this email finds you well" and skip
-  praise of their company that anyone could have written.
+- Cold email owes relevance proof: one checked fact about this reader,
+  tied to why now, from the source only, then a single small ask with an
+  easy no. Swap test: if a name swap makes it fit a hundred readers, cut
+  it or ask for the true detail. Skip "I hope this email finds you
+  well" and praise anyone could have written. Internal mail instead owes
+  decision, owner, and date. Support owes status, repair, update time.
+- Sign-off decays as a thread warms. First contact keeps name and needed
+  role or contact. A warm thread may shrink to a name or nothing,
+  matching the other party. Thanks is sized to the ask and stays real:
+  "thanks in advance" fits small clear asks only, never as pressure.
+- Tone lands flatter and colder than meant. State intent in plain
+  words, cut sarcasm and jokes that need voice, and do not fix tone with
+  exclamation marks. Make warmth the source already has legible. Never
+  add warmth, thanks, or sorry the source does not make.
+- Thread discipline: same topic, same thread. New topic, new thread.
+  Trim quotes to the point answered and keep qualifiers inside quotes.
+  Follow list or team quoting norm where that is the genre.
+- A PS, where the source has one, is one true specific line. No new ask,
+  no hidden date, charge, or condition, no repeated pitch. If it
+  matters, it belongs in the body.
 - Protect: the writer's relationship with the reader. Warmth the
   source already has stays once, plainly, toward the same object. A
   real thank-you names what the person did. No thank-you is invented
   because email usually has one.
-- Traps: the staged opener, the restating closer, hedge stacks around a
-  clear request, and the chat-residue sign-off. A plain sign-off with the
-  writer's name is normal and stays.
+- Traps, as a cluster, one sign proves nothing: ceremonial opener,
+  compliment with no detail, adjective stack, triads, even paragraphs,
+  hedge stack around a clear ask, mirror close such as "do not hesitate
+  to contact me" with no contact detail, sign-off mismatched to the
+  thread, and swap test failure. A plain sign-off with the writer's
+  name is normal and stays.
 
 ## Support reply
 
@@ -79,11 +112,25 @@ happens next, in that order.
   flag the gap instead of promising one.
 - Steps the reader must follow are a short numbered list, one action per
   step, in the order they will do them.
+- Keep ticket, order, or account identity in the subject and first
+  lines where the source gives it. Do not rename the thread mid repair.
+- Apology order where the source apologises: responsibility, repair,
+  brief explanation, regret once, in one clear sorry near the top.
+  Asking forgiveness is optional and weakest. No source apology means
+  no apology added, and thanks for patience never becomes sorry.
+- Repeated sorry or thanks is a thread health signal, not a style fix.
+  Fix status, owner, and update time first, then let one sorry stand.
+- Saved wording may carry stable steps and policy facts. The first line
+  names this reader's exact problem. The last line names the next step
+  and update time from the source.
+- Positive wording frames the fix without hiding a no, a charge, a
+  limit, a fault actor, or a date gap.
 - Protect: the reader's working vocabulary. Use the product names and
   error words they see on screen, so they can match your reply to their
   screen.
 - Traps: stock empathy formulas, marketing words in an apology, telling
-  the reader how to feel, and closing offers nobody will honour.
+  the reader how to feel, closing offers nobody will honour, and the
+  email tell cluster above: ceremony, even paragraphs, mirror close.
 
 ## Sales and marketing
 
@@ -129,6 +176,80 @@ where they stand, with wording that holds up later.
   flag it for the writer in your reply. Do not quietly fix law by style.
 - This pack edits language. It does not give legal advice and does not
   certify that a letter is lawful or fair.
+- For form, salutation, and reference discipline, follow the official
+  writing pack below. Where a letter is both, official form governs the
+  furniture and this pack governs decision, grounds, and obligation.
+
+## Official writing
+
+Job: state a decision, instruction, or ask so a reader can file it,
+answer it, and act on it, in the form their system expects. Letters,
+memos, circulars, office memoranda, notices, reports, and minutes.
+Contractions follow house style: many official systems use few or none,
+some public guides use them. Never add or strip them to sound human,
+and never demand casual register in this genre.
+
+- Form first. Name the form before drafting. Each form sets person,
+  salutation, close, and furniture. Do not blend forms or countries in
+  one document. House style and local law win over this pack.
+- Furniture exact. Subject, reference, date, addressee, the date and
+  reference of the letter answered, copy list, and enclosures come from
+  the source, copied exactly and named in the body where they matter.
+  A missing reference is flagged as a gap, never invented. A subject
+  states the matter in plain words and never restates the genre.
+- Decision first. First paragraph: decision, instruction, or ask, who
+  it affects, from when, and what the reader must do. Reasons, law, and
+  background follow at the level the source gives them.
+- Named actor. Every duty, decision, and promise has a named owner: a
+  person, an office, or "we" where the form allows it. Passive voice
+  stays only where the actor is unknown, irrelevant, or deliberately
+  not named. Third person forms stay third person.
+- Sentence discipline. Average 15 to 20 words, split over 25, one idea
+  per sentence, subject and verb close. Short paragraphs, one topic
+  each. Numbered paragraphs in long circulars and reports where replies
+  will cite them.
+- Verbs over nominalisations, terms of art kept. Free the verb where a
+  weak verb props up an ion or ment noun. Keep a defined term or term
+  of art, define it once for a lay reader, then use it unchanged. No
+  synonym cycling, because two words may read as two things.
+- Obligation words exact. Must, must not, may, should, need, and
+  subject to stay at source strength. Quoted law and policy are never
+  restyled: a shall in a quote stays shall.
+- Dates and amounts in one system. Full date with the month in words
+  where borders may be crossed, no bare numeric date there, figures
+  for money and measures, amount in words and figures where the form
+  requires both. Copy every date, amount, and reference character for
+  character. Flag a mismatch between words and figures. Never fix it
+  by guessing which one is right, and never convert a format unasked.
+- Matched salutation and close, by country and form. In systems that
+  pair them, a named person takes "Yours sincerely" and an unnamed
+  "Dear Sir or Madam" takes "Yours faithfully". Other systems pair
+  differently, and circulars and memoranda may take neither. Find a
+  name before an unnamed greeting where the system allows it. "To whom
+  it may concern" belongs on a general reference, not a letter.
+- Courtesy with content. Acknowledge the letter answered by date and
+  reference. Thank or apologise only where the source does, for the
+  named thing, once, at full strength. Keep the convention, cut the
+  padding inside it: wind-up openers and empty closers go. End with
+  next step, owner, date, and how to reply, quoting the reference.
+- Report shape. Summary or recommendation first for a decision report,
+  then background, findings, options where the source gives them,
+  recommendation, actions with owners and dates. Findings and opinion
+  stay in separate sentences. A finding with no source is flagged.
+- Register fairness. Formal, careful, even English is a complete human
+  register, above all for writers in a second language. Do not add
+  idiom, slang, contractions, or errors to prove a person wrote it. Do
+  not treat "furthermore", "in conclusion", or few contractions as
+  tells on their own here. Act on clusters, and on emptiness.
+- Protect: reference, subject, dates, amounts, obligation strength,
+  defined terms, and the form itself.
+- Traps: blended conventions from several countries, a subject that
+  restates the genre, transition stacks in a short letter, hedge stacks
+  around a clear duty, abstract triads with no act named, a closer that
+  offers help nobody can use, and invented furniture. That last one is
+  a fact fault, not a style fault, and it is the most serious. Swap
+  test: swap name, reference, and subject. If the body still reads
+  perfectly, the body says nothing.
 
 ## Release notes
 
@@ -294,3 +415,81 @@ in an interview.
   of virtues, and certainty drift from "helped" to "led" or from
   "contributed" to "owned". The fact audit checks verbs of ownership
   here with special care.
+
+## Resume and CV
+
+Job: show fit for one named role as dated proof a stranger can scan in
+under a minute and a parser can read without scrambling. Sibling to job
+application writing above. Both packs share one proof bank.
+
+- Ask first: country, sector, document type, and any length or file
+  rule in the posting. Resume, CV, academic CV, and standard form
+  documents follow different norms, and the employer's instruction
+  beats every norm here. Photo and personal details such as date of
+  birth, marital status, and nationality are in, out, or optional by
+  destination market. Never export one market's rule to another, and
+  flag the choice to the writer.
+- Build the proof bank before drafting, as the letter pack does. Every
+  bullet, skill, and summary claim traces to an item the writer can
+  defend in interview. Numbers come from the writer only.
+- Bullets carry the document: verb, scope, result. Three to five per
+  relevant role, fewer for old or unrelated roles, one to two lines
+  each, ordered by relevance to this posting. The verb names the
+  writer's real share: led only where they led, contributed only with
+  their part named. Present tense for current work, past for past work,
+  pronouns usually omitted where the market does that.
+- Numbers are the writer's own, with a baseline where they have one.
+  Where no result number exists, scope stands in: team size, caseload,
+  sites, volume, frequency, budget band where allowed, or a named
+  deliverable. A percentage with no baseline is a flag, not a proof.
+  Confidential figures become percentages or bands. Never estimate a
+  result the writer does not know.
+- Summary is optional and earned: two to four lines, role in the
+  employer's words, years or stage, domain, one or two proven results.
+  An objective survives only where the writer has no record in the
+  field yet, and then it carries the closest true proof, not a wish.
+  Cut any summary line that fits a stranger unchanged.
+- Skills are plain grouped words: tools, methods, languages with level,
+  certifications with issuer and year. No bars, stars, or self scores.
+  Every skill that matters for the role also appears inside a bullet
+  that shows it used. A skill with no bullet under it is an orphan
+  claim, flagged for proof or cut. Trait words are shown by evidence,
+  not listed.
+- Keywords mirror the posting where true: the employer's term for work
+  the writer truly did, full term and acronym once, placed in the
+  summary, the skills list, and one result bullet. Never stuffed,
+  hidden, repeated for density, or claimed without proof. No match
+  score is chased: a vendor score is a simulation, not an employer
+  result, and echoing the posting feeds sameness.
+- Length follows experience, market, and document type, in that order:
+  one page early career in short resume markets, two pages as the
+  standard ceiling in most CV markets and for experienced hires, longer
+  only where sector or posting names it, no fixed limit for an academic
+  CV. Relevance decides. Cut old roles before shrinking type.
+- Format for parser and person together: single column, standard
+  headings, contact details in the body, real selectable text,
+  consistent Month Year dates, common font, no tables or text boxes
+  carrying content, file type as asked. Run the plain text test on the
+  exact file to be sent: order, headings, titles, and dates survive.
+- Gaps get honest dates and, where long, a plain labelled entry in the
+  same shape as a job: career break, parental leave, family care,
+  further education, or the true work done, with what was kept current
+  and readiness now. No private detail is owed. Dates are never
+  stretched or merged, and hiding dates behind years worked is never
+  the default recommendation.
+- Sameness is the penalty readers apply, whoever wrote the text.
+  Specific true detail is the counter: named tools where used, scope a
+  stranger can picture, one detail per role only this writer could
+  write. Swap test: swap the name at the top, and any bullet that still
+  fits a stranger is rewritten from the proof bank or cut. Detection
+  claims about resumes are belief, not measurement: short formulaic
+  text defeats detectors, and no authorship score is promised here.
+- Protect: titles, employers, dates, qualifications, and ownership
+  verbs exactly as the proof bank states them. Referee details only
+  with consent and where the market expects them.
+- Traps: invented metrics, adjective summaries, trait lists, inflated
+  verbs such as spearheaded for ran, team results claimed as solo,
+  posting text echoed as experience, functional format hiding history,
+  and polish that makes the writer sound like every other applicant.
+  Terse fragments without pronouns are normal genre grammar here, not
+  a tell, and chatty or error seeded text is never the fix.
