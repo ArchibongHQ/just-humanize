@@ -45,22 +45,31 @@ class DashTests(unittest.TestCase):
         self.assertEqual(len(dash), 1)
         self.assertEqual(dash[0]["severity"], "error")
 
-    def test_em_dash_is_warning_in_voice(self):
-        found = findings("The plan %s agreed last week %s starts Monday." % (EM, EM),
-                         "voice")
-        dash = [f for f in found if f["check"] == "banned-dash"]
-        self.assertEqual(dash[0]["severity"], "warning")
+    def test_single_dash_pair_quiet_outside_strict(self):
+        # The dash ban is opt-in through strict. Other profiles only
+        # warn when dashes carry clause after clause.
+        for profile in ("work", "voice", "technical"):
+            self.assertNotIn(
+                "banned-dash",
+                checks("The plan %s agreed last week %s starts Monday."
+                       % (EM, EM), profile), profile)
 
-    def test_em_dash_is_warning_in_work(self):
-        found = findings("The plan %s agreed last week %s starts Monday." % (EM, EM),
-                         "work")
-        dash = [f for f in found if f["check"] == "banned-dash"]
-        self.assertEqual(dash[0]["severity"], "warning")
+    def test_dash_density_warns_outside_strict(self):
+        text = " ".join(
+            "Clause %d %s joined by a dash %s keeps going." % (n, EM, EM)
+            for n in range(4))
+        for profile in ("work", "voice", "technical"):
+            found = findings(text, profile)
+            dash = [f for f in found if f["check"] == "banned-dash"]
+            self.assertTrue(dash, profile)
+            self.assertTrue(all(f["severity"] == "warning" for f in dash))
 
     def test_en_dash_prose_flagged_but_number_range_allowed(self):
         self.assertIn("banned-dash",
                       checks("The result %s a surprise %s held." % (EN, EN)))
-        self.assertNotIn("banned-dash", checks("Pages 10%s20 cover setup." % EN))
+        self.assertIn("banned-dash", checks("Pages 10%s20 cover setup." % EN))
+        self.assertNotIn("banned-dash",
+                         checks("Pages 10%s20 cover setup." % EN, "work"))
 
     def test_double_hyphen_flagged(self):
         self.assertIn("banned-dash", checks("The plan -- agreed last week -- starts Monday."))
@@ -351,8 +360,8 @@ class CliTests(unittest.TestCase):
         self.assertIn("clean", result.stdout)
 
     def test_exit_one_warnings_only(self):
-        result = run_cli(["--profile", "voice", "-"],
-                         stdin="The plan %s agreed %s starts Monday." % (EM, EM))
+        result = run_cli(["--profile", "strict", "-"],
+                         stdin="We will delve into the report tomorrow.")
         self.assertEqual(result.returncode, 1, result.stdout)
 
     def test_exit_two_errors(self):
@@ -368,7 +377,7 @@ class CliTests(unittest.TestCase):
         result = run_cli(["--json", str(FIXTURES / "tell-heavy.md")])
         self.assertEqual(result.returncode, 2)
         report = json.loads(result.stdout)
-        self.assertEqual(report["profile"], "strict")
+        self.assertEqual(report["profile"], "work")
         self.assertEqual(report["summary"]["files"], 1)
         self.assertGreater(report["summary"]["errors"], 0)
         first = report["files"][0]["findings"][0]
@@ -401,6 +410,54 @@ class CliTests(unittest.TestCase):
     def test_bad_profile_rejected_by_cli(self):
         result = run_cli(["--profile", "nope", "-"], stdin="Hello.")
         self.assertNotEqual(result.returncode, 0)
+
+
+class UserAgnosticTests(unittest.TestCase):
+    def test_default_profile_is_work_not_strict(self):
+        self.assertEqual(check.DEFAULT_PROFILE, "work")
+        found, _ = check.check_text(
+            "The plan %s agreed last week %s starts Monday." % (EM, EM))
+        self.assertNotIn("banned-dash", [f["check"] for f in found])
+
+    def test_varied_currencies_pass_unflagged_equally(self):
+        amounts = ["$1,840", "\u20ac1.840", "\u00a31,840", "\u00a5184,000",
+                   "\u20b918,400", "\u20a6184,000", "R 1,840",
+                   "1,840 dollars", "1,840 euros", "1,840 pounds",
+                   "184,000 yen", "18,400 rupees", "1,840 rand",
+                   "1,840 cedis", "1,840 shillings"]
+        for amount in amounts:
+            text = "The total is %s, payable on delivery on Tuesday." % amount
+            self.assertEqual(findings(text, "work"), [], amount)
+
+    def test_varied_date_and_time_formats_pass_unflagged(self):
+        # The checker does no date parsing, so no format is guessed at
+        # or charged. Ambiguous numeric dates pass through untouched.
+        stamps = ["2026-01-13", "13/01/2026", "01/13/2026", "13.01.2026",
+                  "13 January 2026", "January 13, 2026", "13 Jan 2026",
+                  "17:00 UTC", "17:00 CET", "5pm EST", "17:00 JST",
+                  "17:00 IST", "5.00 pm"]
+        for stamp in stamps:
+            text = "We will send the draft by %s on Tuesday." % stamp
+            self.assertEqual(findings(text, "work"), [], stamp)
+
+    def test_formulaic_writing_never_errors_in_default(self):
+        # Fairness guard in code: correct, formulaic patterns that
+        # writers in a second language often use are warnings at most
+        # in the default profile, never errors.
+        text = ("Additionally, I am writing to express my keen interest "
+                "in the role. Furthermore, I would be grateful for the "
+                "opportunity to discuss my application. Moreover, I "
+                "remain available at your convenience.")
+        found = findings(text, "work")
+        self.assertTrue(found)
+        self.assertTrue(all(f["severity"] == "warning" for f in found))
+
+    def test_both_spelling_variants_flagged_equally(self):
+        for word in ("revolutionize", "revolutionise", "utilize",
+                     "utilise"):
+            self.assertIn("stock-vocabulary",
+                          checks("We will %s the process." % word, "work"),
+                          word)
 
 
 if __name__ == "__main__":
