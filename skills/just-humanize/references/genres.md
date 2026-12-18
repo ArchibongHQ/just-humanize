@@ -268,9 +268,25 @@ in an interview.
 - Tailoring means choosing and ordering true material for this reader,
   and using the role's own words where the writer genuinely matches
   them. It never means claiming experience the writer does not have.
+- Build a proof bank before drafting: the writer's true items, each
+  with what they did, at what scale, and with what result, all
+  checkable in an interview. Choose the two or three items this role
+  needs. A trait claim with no proof bank item under it is cut or
+  turned into an interview question, never dressed up.
+- One reason for this employer, in the writer's own terms, tied to
+  something specific the source supplies. Then the company swap test:
+  swap in another employer's name and read again. Any paragraph that
+  still works unchanged is interchangeable. Cut it, or ask the writer
+  for the detail that makes it theirs. Never invent that detail.
+- Do not restate the resume line by line, and do not echo the advert
+  back as if it were experience. The letter adds what the resume
+  cannot: why this role, why this employer, and the proof that fits.
 - Cover letters and statements stay within any length limit the writer
-  or the posting sets. When space is tight, cut general praise first and
-  keep the proof.
+  or the posting sets. With no limit set, about 200 to 350 words is
+  the working range. When space is tight, cut general praise first and
+  keep the proof. Paragraph lengths follow each paragraph's job, so a
+  short opening or closing paragraph beside longer proof paragraphs is
+  normal, not a fault to even out.
 - Protect: job titles, employers, dates, and qualifications, copied
   exactly. The writer's own voice matters more than polish. A letter
   that sounds like everyone else helps no one.
