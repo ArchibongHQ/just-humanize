@@ -821,6 +821,15 @@ tool. The complete record for every run, with method, corpus, raw
 outputs, ballots, and audit records, is in the
 [evidence folder](evidence/) for anyone who wants to recount it.
 
+One individual result from a later round is worth showing as exactly
+that. On 18 December 2026, in a blind test on three new items (an
+official letter, a work email, and resume sections), all three judges
+picked the Just-Humanize resume rewrite as the one they would send:
+3 of 3 on that item. Individual result, small sample, one item on one
+day. The other two items went to other arms, and the full table,
+ballots, and meaning audits, including a resume failure every arm
+shared, are in [`evidence/genres2/RESULTS.md`](evidence/genres2/RESULTS.md).
+
 ### Detector platform results
 
 On 18 December 2026, ten frozen texts were submitted to free AI
