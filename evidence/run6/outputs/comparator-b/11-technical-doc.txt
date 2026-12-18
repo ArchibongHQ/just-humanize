@@ -1,0 +1,5 @@
+Your endpoint must return a 2xx response within 10 seconds. If it does not, we retry after 1 minute, 5 minutes, and 30 minutes, and then we stop.
+
+The same event may be delivered more than once, so use the event identifier to ignore duplicates rather than processing them again. Events are not guaranteed to arrive in order, so design for that. A payload above 256 kilobytes is rejected and is not truncated.
+
+If you need a longer window, support may extend the 10 second timeout after review, although an extension is not guaranteed. Only the workspace owner can rotate the signing secret. Other developers on the account cannot make that change.
