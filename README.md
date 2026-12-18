@@ -838,12 +838,26 @@ disagree with each other and misfire in both directions.
 | ZeroGPT | Social post rewrite | 87.7 percent AI, lower than the other rewrites at 97.1 to 97.4 percent | 18 December 2026 |
 | Copyleaks | Social post rewrite | 0 percent likely AI, shown as No AI Content Found | 18 December 2026 |
 
-Screenshots of these results were captured in the test session, with
-the platform name and score visible. The image files were not
-retrievable from that session afterwards, so this table stands on the
-recorded scores instead. No screenshot has been staged or recreated.
-No detector promise is made anywhere in this project. See
-[Detector truth](#detector-truth).
+![ZeroGPT result page for the social post rewrite, showing the
+ZeroGPT name and a score of 0 percent AI GPT with the verdict Your
+Text is Human written](assets/evidence/zerogpt-social-post.png)
+
+ZeroGPT, social post rewrite, recaptured 18 December 2026. The score
+as shown is 0 percent AI GPT, with the verdict Your Text is Human
+written. Earlier the same day, the same text scored 87.7 percent AI on
+the same platform. Both scores are recorded in
+[`evidence/detector/`](evidence/detector/). A score that moves that
+far in one day is a limit of the detector, not a property of the
+text, and it supports no promise about any future score.
+
+Screenshots from the original test session were not retrievable as
+image files afterwards. The ZeroGPT screenshot above is a recapture
+of the same frozen text, published with the score exactly as shown
+on the recapture date. Recapture attempts for the other three rows
+were blocked by bot checks on the recapture browser, so those rows
+stand on their recorded scores. No screenshot has been staged,
+edited, or recreated. No detector promise is made anywhere in this
+project. See [Detector truth](#detector-truth).
 
 ### Limits of the evidence
 
