@@ -103,6 +103,29 @@ META_OPENINGS = (
     r"(?im)^[ \t]*i am writing (?:with an update|about|in relation to)\b",
 )
 
+# Stock enthusiasm openers, mostly cover letters. Enthusiasm attached to
+# a specific reason later in the piece is the writer's call; the formula
+# at the top says nothing a swap of company name would change.
+ENTHUSIASM_OPENERS = (
+    r"(?im)^[ \t]*i(?: am|'m) (?:thrilled|excited|delighted|eager) to "
+    r"(?:apply|express|submit)\b",
+    r"(?im)^[ \t]*i was (?:thrilled|excited|delighted) to "
+    r"(?:see|find|come across)\b",
+    r"(?im)^[ \t]*i am writing to express my "
+    r"(?:keen|strong|great|genuine) interest\b",
+    r"(?im)^[ \t]*it is with (?:great )?(?:enthusiasm|excitement) that\b",
+)
+
+# Trait claims. One trait is a claim the writer owns; a cluster with no
+# number or example in the same paragraph is praise with nothing under it.
+TRAIT_WORDS = (
+    "dedicated passionate hardworking hard-working detail-oriented "
+    "organised organized motivated dynamic proactive diligent reliable "
+    "enthusiastic committed driven versatile resourceful conscientious "
+    "results-driven team-player self-starter go-getter"
+).split()
+EVIDENCE_MARKERS = ("for example", "for instance", "such as")
+
 CHAT_RESIDUE = (
     "as an ai", "as a language model", "i cannot browse",
     "i can't browse", "my training data", "my knowledge cutoff",
@@ -416,6 +439,53 @@ def check_text(text, profile="strict"):
         add("exclamation-overuse", line_of(structural, bangs[0]),
             "%d exclamation marks (%.1f per 100 words)"
             % (len(bangs), density(len(bangs))), bangs[0])
+
+    # Stock enthusiasm opener at a paragraph start.
+    for pattern in ENTHUSIASM_OPENERS:
+        for match in re.finditer(pattern, vocab):
+            add("stock-enthusiasm-opener", line_of(vocab, match.start()),
+                "stock enthusiasm opener: %s; open with the fit or the "
+                "proof instead" % " ".join(match.group(0).split())[:60],
+                match.start())
+
+    # Trait cluster with no number or example in the same paragraph.
+    for para in re.split(r"\n\s*\n", vocab):
+        para_low = para.lower()
+        if re.search(r"\d", para) or any(m in para_low
+                                         for m in EVIDENCE_MARKERS):
+            continue
+        for line, sent, _ in sentences(para):
+            sent_low = sent.lower()
+            traits = [t for t in TRAIT_WORDS
+                      if re.search(r"\b" + re.escape(t) + r"\b", sent_low)]
+            if len(traits) >= 3:
+                at = vocab.find(sent[:40])
+                add("trait-without-evidence",
+                    line_of(vocab, at) if at >= 0 else 1,
+                    "trait cluster with no number or example nearby: %s; "
+                    "show the proof or cut the claim" % ", ".join(traits),
+                    at if at >= 0 else None)
+
+    # Paragraph length uniformity: four or more full paragraphs landing
+    # at near the same length reads as rhythm by rule. Short greetings,
+    # sign-offs, headings and lists are not counted.
+    para_lengths = []
+    for para in re.split(r"\n\s*\n", vocab):
+        stripped = para.strip()
+        if not stripped or stripped.startswith(("#", "|", "-", "*", "+")):
+            continue
+        count = len(WORD_RE.findall(stripped))
+        if count >= 8:
+            para_lengths.append(count)
+    if len(para_lengths) >= 4:
+        mean = statistics.mean(para_lengths)
+        spread = max(para_lengths) - min(para_lengths)
+        if statistics.pstdev(para_lengths) / mean <= 0.12 and \
+                spread <= max(6, 0.25 * mean):
+            add("paragraph-uniformity", 1,
+                "%d paragraphs all land near %d words; let paragraph "
+                "length follow the job each one does"
+                % (len(para_lengths), round(mean)))
 
     findings.sort(key=lambda f: (f["line"], f["check"], f["message"]))
     stats = {
