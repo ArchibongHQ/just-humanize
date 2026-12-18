@@ -62,9 +62,23 @@ complete platforms, including where Just-Humanize scored worse.
 Win screenshots were captured in the test session for ZeroGPT,
 Scribbr, QuillBot, and Copyleaks, each showing the platform name and
 score. The image files were not retrievable from the test session
-afterwards, so no screenshot is published here or in the README. The
-results above stand on the recorded scores in `results.csv`. No
-screenshot has been staged or recreated.
+afterwards. No screenshot has been staged, edited, or recreated.
+
+Recapture run, 18 December 2026 evening WAT, same frozen texts,
+local browser, no signup, no payment, no codes:
+
+| Platform | Text | Original score, 18 December 2026 | Recapture score, 18 December 2026 | Screenshot |
+| --- | --- | --- | --- | --- |
+| ZeroGPT | Social post rewrite | 87.7 percent AI | 0 percent AI GPT, Your Text is Human written | Published in the README from `assets/evidence/zerogpt-social-post.png` |
+| Scribbr | Work email rewrite | 51 percent likely AI, 49 percent human-written | Blocked by a bot check on the recapture browser, no score recorded | Not recaptured |
+| QuillBot | Work email rewrite | 51 percent likely AI, 49 percent human-written | Blocked by a bot check on the recapture browser, no score recorded | Not recaptured |
+| Copyleaks | Social post rewrite | 0 percent likely AI, No AI Content Found | Blocked by a bot check on the recapture browser, no score recorded | Not recaptured |
+
+The ZeroGPT score moved from 87.7 percent AI to 0 percent AI GPT on
+the same text within one day. Both results stand as recorded. The
+three blocked rows stand on their original recorded scores in
+`results.csv` until a recapture through a browser the platforms
+accept.
 
 ## Caveats
 
