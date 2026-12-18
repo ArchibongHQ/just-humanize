@@ -595,5 +595,75 @@ class GenreRound2Tests(unittest.TestCase):
         self.assert_warns(text, "repeated-bullet-verbs")
 
 
+class EmailPackRound1Tests(unittest.TestCase):
+    """Email shape flags. All warn only, scoped so other genres stay put."""
+
+    def assert_warns(self, text, name):
+        found = [f for f in findings(text, "work") if f["check"] == name]
+        self.assertTrue(found, name)
+        self.assertTrue(all(f["severity"] == "warning" for f in found))
+
+    def test_subject_line_does_not_replace_word_count(self):
+        text = ("Subject: June roster approval\n\n"
+                "Hi Ana, the roster is ready for Friday.")
+        _, stats = check.check_text(text, "work")
+        self.assertEqual(stats["words"], 12)
+
+    def test_stock_closer_triad_flagged(self):
+        for closer in (
+                "Thank you for your understanding, patience, and partnership.",
+                "Thanks for your patience, understanding and continued partnership.",
+                "Thank you for your partnership, patience, and understanding."):
+            text = ("Subject: Hall booking moves to 21 March\n\n"
+                    "Hi Ana, the class moves to 21 March. " + closer)
+            self.assert_warns(text, "stock-closer-triad")
+
+    def test_two_stock_thanks_nouns_quiet(self):
+        text = ("Subject: Hall booking moves to 21 March\n\n"
+                "Hi Ana, the class moves to 21 March. "
+                "Thanks for your patience and understanding.")
+        self.assertNotIn("stock-closer-triad", checks(text, "work"))
+
+    def test_intensified_apology_opener_flagged(self):
+        for opener in ("I'm really sorry, but the class moves to 21 March.",
+                       "We are so sorry the refund is late.",
+                       "I sincerely apologise for the delay."):
+            text = ("Subject: Class moves to 21 March\n\nHi Ana,\n\n"
+                    + opener + " The fee carries over.")
+            self.assert_warns(text, "intensified-apology-opener")
+
+    def test_plain_sorry_and_later_sorry_quiet(self):
+        plain = ("Subject: Class moves to 21 March\n\nHi Ana,\n\n"
+                 "Sorry, the class moves to 21 March. The fee carries over.")
+        later = ("Subject: Class moves to 21 March\n\nHi Ana,\n\n"
+                 "The class moves to 21 March. I'm really sorry about "
+                 "the short notice.")
+        for text in (plain, later):
+            self.assertNotIn("intensified-apology-opener",
+                             checks(text, "work"), text)
+
+    def test_subject_over_nine_words_flagged(self):
+        text = ("Subject: Please approve the June roster for the "
+                "Accra clinic team today\n\nHi Ana, the roster is ready.")
+        self.assert_warns(text, "long-subject")
+
+    def test_subject_at_nine_words_quiet(self):
+        text = ("Subject: June roster for Accra clinic, approval by "
+                "Friday please\n\nHi Ana, the roster is ready.")
+        self.assertNotIn("long-subject", checks(text, "work"))
+
+    def test_long_sentence_flagged_only_in_email_shape(self):
+        sentence = " ".join(["word%d" % n for n in range(29)]) + "."
+        email = "Subject: Roster approval by Friday\n\nHi Ana, " + sentence
+        self.assert_warns(email, "email-sentence-length")
+        self.assertNotIn("email-sentence-length",
+                         checks("Hi Ana, " + sentence, "work"))
+
+    def test_sentence_at_thirty_words_quiet_in_email(self):
+        sentence = " ".join(["word%d" % n for n in range(28)]) + "."
+        text = "Subject: Roster approval by Friday\n\nHi Ana, " + sentence
+        self.assertNotIn("email-sentence-length", checks(text, "work"))
+
+
 if __name__ == "__main__":
     unittest.main()

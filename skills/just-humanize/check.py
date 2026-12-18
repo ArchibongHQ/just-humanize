@@ -536,17 +536,71 @@ def check_text(text, profile=DEFAULT_PROFILE):
                 "the decision or fact first"
                 % " ".join(match.group(0).split())[-60:], match.start())
 
-    # Vague subject, only where a Subject line is present. A specific
-    # subject names topic and action; genre words alone name neither.
+    # Vague or long subject, only where a Subject line is present. A
+    # specific subject names topic and action near seven words, so the
+    # whole ask survives a phone inbox. Subject words stay in their own
+    # variable: reusing the body word list here once made the summary
+    # report the subject count as the document count.
+    has_subject = False
     for match in re.finditer(r"(?im)^[ \t]*subject:[ \t]*(.+)$", vocab):
+        has_subject = True
         subject = match.group(1).strip().strip(".").lower()
-        words = WORD_RE.findall(subject)
-        if subject in VAGUE_SUBJECTS or len(words) <= 1 or any(
+        subject_words = WORD_RE.findall(subject)
+        if subject in VAGUE_SUBJECTS or len(subject_words) <= 1 or any(
                 phrase in subject for phrase in VAGUE_SUBJECT_PHRASES):
             add("vague-subject", line_of(vocab, match.start()),
                 "subject names no topic or action: %s; frontload both, "
                 "with a date where a reply date matters"
                 % match.group(1).strip()[:60], match.start())
+        if len(subject_words) > 9:
+            add("long-subject", line_of(vocab, match.start()),
+                "subject is %d words; aim near seven, topic and action "
+                "frontloaded, short date where a reply date matters"
+                % len(subject_words), match.start())
+
+    # Stock closer triad: thanks for understanding, patience, and
+    # partnership in one breath is counted stock warmth, not a warm
+    # move toward one named thing. Two of the nouns can still be real.
+    for match in re.finditer(r"thank(?:s| you) for\b[^.!?\n]*", low):
+        span = match.group(0)
+        if all(noun in span for noun in
+               ("understanding", "patience", "partnership")):
+            add("stock-closer-triad", line_of(vocab, match.start()),
+                "stock closer thanks the reader for understanding, "
+                "patience, and partnership at once; keep one thanks "
+                "for one named thing, or cut it", match.start())
+
+    # Intensified apology in the first body sentence. Plain sorry at
+    # source strength carries it; really, so, or sincerely stacked on
+    # the opener reads as ceremony before the decision lands. A sorry
+    # later in the piece is the writer's placement and stays quiet.
+    body_units = [
+        (line, sent) for line, sent, _ in sents
+        if not re.match(r"(?i)subject:", sent)
+        and not re.match(r"(?i)(?:hi|hello|dear)\b[^.!?]{0,40},?$", sent)]
+    if body_units:
+        line, first = body_units[0]
+        if re.search(
+                r"\b(?:really|so|very|truly|deeply|terribly|extremely|"
+                r"sincerely)\s+(?:sorry|apolog\w+)\b"
+                r"|\bapolog\w+\s+sincerely\b", first.lower()):
+            add("intensified-apology-opener", line,
+                "first line stacks an intensifier on the apology; "
+                "lead with the decision where it can lead, and keep "
+                "one plain sorry at source strength")
+
+    # Long sentences in email shape, meaning a Subject line is present.
+    # The pack splits over about 25 words; the checker warns past 30 so
+    # ordinary long sentences in essays and letters stay quiet.
+    if has_subject:
+        for line, sent, _ in sents:
+            if re.match(r"(?i)subject:", sent):
+                continue
+            length = len(WORD_RE.findall(sent))
+            if length > 30:
+                add("email-sentence-length", line,
+                    "email sentence is %d words; split it near 25, "
+                    "one fact per sentence" % length)
 
     # Repeated sorry. One clear apology where the source apologises is
     # enough; a stack usually means status and repair are missing.
