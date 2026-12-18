@@ -22,13 +22,15 @@ How to read this file, for people and for scripts:
 
 ## Banned characters by profile
 
-- `U+2014` em dash: banned in strict, work, and technical profiles. Zero
-  is the gate. In the voice profile, allowed only at or below the rate in
-  the writer's sample.
-- `U+2013` en dash: banned in strict, work, and technical profiles,
-  including in numeric ranges, which are written with "to". Inside direct
-  quotations, code, and data, characters are copied exactly in every
-  profile.
+- `U+2014` em dash: banned only in the opt-in strict profile, where
+  zero is the gate. In work, voice, and technical it is ordinary
+  punctuation. Only density is guidance there: dashes carrying clause
+  after clause earn a warning, and in voice the sample rate is the
+  guide, matched and never exceeded.
+- `U+2013` en dash: banned only in strict, including in numeric
+  ranges, which strict writes with "to". Other profiles keep the
+  writer's own range style. Inside direct quotations, code, and data,
+  characters are copied exactly in every profile.
 
 ## Stock AI vocabulary
 

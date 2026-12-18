@@ -26,14 +26,14 @@ stop at the edge of the source.
 |---|---|---|
 | Work email | First lines: decision, answer, or ask | Work |
 | Support reply | First lines: what happened, what happens next | Work |
-| Sales and marketing | The concrete outcome, early | Strict |
+| Sales and marketing | The concrete outcome, early | Work |
 | HR and legal letters | The decision and its effect, plainly, early | Work |
 | Release notes | What changed, who it affects, what to do | Technical |
 | Docs and technical prose | The task or fact the reader came for | Technical |
-| Landing page | The outcome and how it happens, above the fold | Strict |
-| Social post | Line one is the most concrete thing | Strict |
-| Personal essay | Where the story earns it, often late | Voice when a sample exists, else strict |
-| Chat and informal text | The answer or the ask, at once | Voice when a sample exists, else strict |
+| Landing page | The outcome and how it happens, above the fold | Work |
+| Social post | Line one is the most concrete thing | Work |
+| Personal essay | Where the story earns it, often late | Voice when a sample exists, else work |
+| Chat and informal text | The answer or the ask, at once | Voice when a sample exists, else work |
 | Job application writing | The fit for this role, with proof | Work |
 
 ## Work email

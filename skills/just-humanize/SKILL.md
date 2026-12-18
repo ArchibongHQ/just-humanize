@@ -252,13 +252,19 @@ bank item, no claim. Detail: `references/genres.md`.
 
 ## Profiles
 
-Strict is the default: no em dash and no en dash anywhere in the output,
-zero is the gate, ranges written with to. Work profile: same dash ban,
-answer first. Technical: same dash ban, short sentences, terms kept.
-Voice: the sample sets dash use and register, matched, never exceeded,
-and never relaxes strict fact mode. In strict, work, and technical, a
-sample never overrides the dash ban. Quotations are copied exactly in
-every profile. Hyphens stay in compound words, code, paths, and URLs.
+Work is the default profile: answer first, commitments exact, and no
+dash ban. Dashes are ordinary punctuation there. Only density is
+guidance: when dashes carry clause after clause, name some of the
+links instead. Technical: short sentences, terms kept, same dash
+guidance. Voice: the sample sets dash use and register, matched,
+never exceeded. Strict is opt-in, named by the writer: no em dash and
+no en dash anywhere in the output, zero is the gate, ranges written
+with to. Never apply strict unless the writer asks for it or their
+house style states it. Strict fact mode is separate and stays the
+default in every profile, because keeping facts is the product, not
+a style rule. Quotations are copied exactly in every profile, and
+amounts, dates, times, and time zones keep the writer's own currency
+and format. Hyphens stay in compound words, code, paths, and URLs.
 
 ## Voice anchors: three before and after pairs
 
@@ -268,43 +274,46 @@ carry into real text, and no line here is copied into a rewrite. In
 each pair every date, number, modal, and warm move survives once, at
 the same strength.
 
-Bad news email, draft. "Dear Mrs Okafor, I am writing to advise you
+Bad news email, draft. "Dear Mrs Garcia, I am writing to advise you
 that your Saturday class on 14 March cannot go ahead, as the hall will
-be closed for repairs. Please be advised that your fee of 40 pounds
+be closed for repairs. Please be advised that your fee of 40 euros
 will be carried to the next class on 21 March, and you do not need to
 pay again. I sincerely apologise for this change. Please reply to this
 email if the new date does not work for you. Kind regards, Ana"
 
-Bad news email, rewrite. "Hi Mrs Okafor, I'm really sorry, but your
+Bad news email, rewrite. "Hi Mrs Garcia, I'm really sorry, but your
 Saturday class on 14 March can't go ahead because the hall will be
-closed for repairs. Your fee of 40 pounds will be carried over to the
+closed for repairs. Your fee of 40 euros will be carried over to the
 next class on 21 March, so you don't need to pay again. If that date
 doesn't work for you, reply to this email. Kind regards, Ana"
 
-Support reply, draft. "Dear Tom, thank you for contacting us in
+Support reply, draft. "Dear Kenji, thank you for contacting us in
 relation to your password reset. I am writing to confirm that the
-reset link cannot be used after 30 minutes. Please request a new link
-from the sign-in page, and do not share it with anyone. If the new
-link does not arrive within 10 minutes, please check your spam folder
-before you contact us again. Kind regards, Priya"
+reset link cannot be used after 30 minutes, and that your payment of
+25 dollars will not be charged again. Please request a new link from
+the sign-in page, and do not share it with anyone. If the new link
+does not arrive within 10 minutes, please check your spam folder
+before you contact us again. Kind regards, Marta"
 
-Support reply, rewrite. "Hi Tom, thanks for getting in touch about
-your reset link, which can't be used after 30 minutes. So request a
-new one from the sign-in page, and please don't share it with anyone.
-If it doesn't arrive within 10 minutes, check your spam folder first,
-then contact us again if it's still not there. Kind regards, Priya"
+Support reply, rewrite. "Hi Kenji, thanks for getting in touch about
+your reset link, which can't be used after 30 minutes. You won't be
+charged the 25 dollars again. So request a new one from the sign-in
+page, and please don't share it with anyone. If it doesn't arrive
+within 10 minutes, check your spam folder first, then contact us
+again if it's still not there. Kind regards, Marta"
 
-Social post, draft. "We are pleased to announce that our bakery will
-open on Sundays from 5 April. Customers will be able to buy bread from
-9am until 1pm. We cannot accept card payments on Sundays at this
-time, and cash will be required. Please be advised that the Saturday
-hours will not change. We hope you will visit us on the first Sunday."
+Social post, draft. "We are pleased to announce that our bakery in
+Pune will open on Sundays from 5 April. Customers will be able to buy
+bread from 9am until 1pm, and a loaf will cost 120 rupees. We cannot
+accept card payments on Sundays at this time, and cash will be
+required. Please be advised that the Saturday hours will not change.
+We hope you will visit us on the first Sunday."
 
-Social post, rewrite. "We're pleased to say we'll open on Sundays
-from 5 April, and you'll be able to buy bread from 9am to 1pm. We
-can't take card payments on Sundays yet, so it's cash only for now.
-Saturday hours won't change, and we hope you'll visit us on the
-first Sunday."
+Social post, rewrite. "We're pleased to say our Pune bakery will open
+on Sundays from 5 April, and you'll be able to buy bread from 9am to
+1pm. A loaf is 120 rupees. We can't take card payments on Sundays
+yet, so it's cash only for now. Saturday hours won't change, and we
+hope you'll visit us on the first Sunday."
 
 ## Worked shape examples
 

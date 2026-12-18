@@ -1,0 +1,13 @@
+platform,text_id,text,percent_likely_ai,status,note,run_date_wat
+Scribbr,T1,baseline email,51,completed,,2026-12-18 20:06-20:10
+Scribbr,T2,updated email,100,completed,,2026-12-18 20:06-20:10
+Scribbr,T3,baseline social,14,completed,,2026-12-18 20:06-20:10
+Scribbr,T4,updated social,0,completed,,2026-12-18 20:06-20:10
+Scribbr,T5,cover original,63,completed,,2026-12-18 20:06-20:10
+Scribbr,T6,cover Just-Humanize,0,completed,tied best with T8,2026-12-18 20:06-20:10
+Scribbr,T7,cover comparator-a,9,completed,,2026-12-18 20:06-20:10
+Scribbr,T8,cover comparator-b,0,completed,tied best with T6,2026-12-18 20:06-20:10
+Scribbr,T9,cover one-line,50,completed,,2026-12-18 20:06-20:10
+Copyleaks,T1,baseline email,,blocked,Cloudflare verify human on T1; rest not attempted,2026-12-18
+Trinka,,,,blocked,0 of 10 sessions remaining,2026-12-18
+QuillBot,,,,blocked,no free scans left,2026-12-18

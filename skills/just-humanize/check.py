@@ -14,7 +14,13 @@ import statistics
 import sys
 from collections import Counter
 
-PROFILES = ("strict", "work", "voice", "technical")
+PROFILES = ("work", "voice", "technical", "strict")
+
+# Work is the default. Strict is opt-in: it is the only profile that
+# bans dash characters outright. No profile assumes a country,
+# currency, date order, or time zone, and the checker does no date
+# or currency parsing at all, so every format passes through alike.
+DEFAULT_PROFILE = "work"
 
 # Thresholds per profile. Counts are minimum hits before a density check
 # fires, so one natural instance in a long text stays quiet.
@@ -35,7 +41,8 @@ STOCK_WORDS = (
     "bolster bolsters underpin underpins commendable indelible poignant "
     "unwavering tireless timeless utilize utilizes leveraging synergy "
     "synergies cutting-edge game-changer game-changing ever-evolving "
-    "world-class best-in-class next-level"
+    "world-class best-in-class next-level utilise utilises "
+    "organise organises optimise optimises maximise maximises"
 ).split()
 
 STOCK_PHRASES = (
@@ -210,16 +217,23 @@ def sentences(masked):
 
 
 def severity_for(check, profile):
+    # Fairness guard, enforced here and not only in prose: correct,
+    # formulaic writing, including patterns common for writers in a
+    # second language, is a warning at most. Only chat residue, the
+    # opt-in strict dash ban, and technical sentence limits error.
     if check == "chat-residue":
         return "error"
     if check == "banned-dash":
-        return "error" if profile in ("strict", "technical") else "warning"
+        # Only the opt-in strict profile bans dashes. Everywhere else
+        # dash density is guidance, never an error, so a writer whose
+        # house style or language uses dashes is not failed for it.
+        return "error" if profile == "strict" else "warning"
     if check == "sentence-length":
         return "error" if profile == "technical" else "warning"
     return "warning"
 
 
-def check_text(text, profile="strict"):
+def check_text(text, profile=DEFAULT_PROFILE):
     """Run every check. Return (findings, stats)."""
     if profile not in PROFILES:
         raise ValueError("unknown profile: %s" % profile)
@@ -243,8 +257,10 @@ def check_text(text, profile="strict"):
     def density(count):
         return count * 100.0 / word_count
 
-    # Banned dash characters used as prose punctuation. An en dash between
-    # digits is a number range, not punctuation, so it is allowed.
+    # Dash characters used as prose punctuation. Strict bans them all,
+    # including en dash ranges, which strict writes with "to". Other
+    # profiles allow ordinary use and warn only on density: three or
+    # more dashes, or at least one per 100 words.
     dash_hits = Counter()
     dash_at = {}
     for match in re.finditer(r"\u2014|\u2013| -- ", structural):
@@ -252,15 +268,24 @@ def check_text(text, profile="strict"):
         if token == "\u2013":
             before = structural[match.start() - 1:match.start()]
             after = structural[match.end():match.end() + 1]
-            if before.isdigit() and after.isdigit():
+            if profile != "strict" and before.isdigit() and after.isdigit():
                 continue
         line = line_of(structural, match.start())
         dash_hits[line] += 1
         dash_at.setdefault(line, match.start())
-    for line in sorted(dash_hits):
-        add("banned-dash", line,
-            "%d banned dash character(s) on this line; use a comma, colon, "
-            "full stop or brackets" % dash_hits[line], dash_at[line])
+    total_dashes = sum(dash_hits.values())
+    if profile == "strict" or (total_dashes >= 3 and
+            (density(total_dashes) >= 1.0 or total_dashes >= 6)):
+        for line in sorted(dash_hits):
+            if profile == "strict":
+                message = ("%d banned dash character(s) on this line; the "
+                           "strict profile bans them, so use a comma, colon, "
+                           "full stop or brackets" % dash_hits[line])
+            else:
+                message = ("%d dash character(s) on this line; dashes are "
+                           "carrying clause after clause, so name some of "
+                           "the links instead" % dash_hits[line])
+            add("banned-dash", line, message, dash_at[line])
 
     # Semicolon rerouting: density, not a single honest semicolon.
     semis = [m.start() for m in re.finditer(r";", vocab)]
@@ -500,18 +525,22 @@ def check_text(text, profile="strict"):
 
 HELP_EPILOG = """\
 Profiles:
-  strict     banned dash characters are errors (zero-count gate) and
-             density thresholds are lowest. Default.
-  work       commitments-safe defaults: style findings are warnings,
+  work       Default. Commitments-safe: style findings are warnings,
              one filler transition or one hedge is never flagged, and
              only chat residue is an error, so a check never pressures
-             a writer to soften a date, price or promise.
-  voice      banned dash characters are warnings only, for writers
-             whose own voice uses them. Other checks still apply.
-  technical  banned dash characters are errors, plus sentence length
-             limits: instructions 20 words, descriptions 25 words.
-             A sentence counts as an instruction when it is a list
-             item or opens with an imperative verb.
+             a writer to soften a date, price or promise. Dashes warn
+             only when they carry clause after clause.
+  voice      For writers whose own sample sets the register. Dash
+             density warns; ordinary dash use is quiet. Other checks
+             still apply.
+  technical  Sentence length limits: instructions 20 words,
+             descriptions 25 words. A sentence counts as an
+             instruction when it is a list item or opens with an
+             imperative verb. Dash density warns.
+  strict     Opt-in. Banned dash characters are errors (zero-count
+             gate, ranges written with "to") and density thresholds
+             are lowest. Pick it only where a zero-count rule is
+             your own house style.
 
 Exit codes: 0 clean, 1 warnings only, 2 errors (or an unreadable file).
 
@@ -534,8 +563,10 @@ def main(argv=None):
         description="Flag AI writing tells in prose, with line numbers.",
         epilog=HELP_EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--profile", choices=PROFILES, default="strict",
-                        help="severity profile (default: strict)")
+    parser.add_argument("--profile", choices=PROFILES,
+                        default=DEFAULT_PROFILE,
+                        help="severity profile (default: work; strict is "
+                             "the opt-in dash ban)")
     parser.add_argument("--json", action="store_true",
                         help="print a machine-readable JSON report")
     parser.add_argument("files", nargs="*", metavar="file",
