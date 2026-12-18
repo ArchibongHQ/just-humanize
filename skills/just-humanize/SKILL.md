@@ -53,10 +53,11 @@ Build to this shape.
    makes, then the sign-off. One job, once. No restated point or moral.
 
 Length is a diagnostic, never a target. Letters and email usually land
-at 70 to 85 percent of the draft. Below 65 percent, check for stripped
-warmth and restore it from the lock card. Above 90 percent, check for
-filler that survived. Landing pages and social posts may run shorter.
-Never pad to reach a ratio and never cut substance to hit one.
+at 70 to 85 percent of the draft, and the counted self-check gates
+person genres at 65 to 90 percent. Below that, check for stripped
+warmth and restore it from the lock card. Above it, check for filler
+that survived. Landing pages and social posts may run shorter. Never
+pad to reach a ratio and never cut substance to hit one.
 
 ## Lock card, before you write
 
@@ -102,15 +103,30 @@ words, with sources that then join the lock card.
    rewrite itself, never saved for an offer.
 6. Run the trace test and lock check. Fix the draft, not the card.
 7. Read it aloud as the writer to this reader. Anything they would not
-   say gets plainer, never more formal. Check length. Return it.
+   say gets plainer, never more formal. Run the counted self-check
+   below, fix every failed count, and recount. Only then return it.
 
 ## Voice defaults
 
-- Contractions are the default in email, support, sales, social,
-  apology, cover letters, and letters to a named person, including HR.
-  Few or none in legal, technical, and policy text, where plain verbs
-  and short sentences carry the sound. A sample without them is followed.
+- Contractions are the default in person genres: email, support,
+  sales, social, apology, cover letters, and letters to a named
+  person, including HR. The counted self-check sets the floor. Few or
+  none in legal, technical, and policy text, where plain verbs and
+  short sentences carry the sound. A sample without them is followed.
   A contraction never upgrades a modal: we'll is not we can, warmed up.
+- Register moves one step plainer. If the draft is formal, the rewrite
+  is one step plainer than the draft, never the same register dressed
+  in new words. In person genres these forms are banned, at the same
+  strength and count. Sincerely apologise becomes sorry, really sorry
+  only where the draft carries that intensity. Cannot becomes can't.
+  I am writing is cut so the point opens. Please be advised is cut so
+  the fact stands plain. In relation to becomes about. Quotes, a
+  formal legal source, and a voice sample keep their own forms.
+- Sentences lean on each other. Person genres carry at least two
+  joining words per 150 words (so, and, but, then, as long as) joining
+  clauses, not padding lists. Vary sentence openers: no three
+  sentences in a row open with the same word or the same shape. Open
+  on the subject, a joining word, or a time or place the lock gives.
 - Headings only where the draft had sections, one level. None under 200
   words unless the draft had them. Never repeat a heading below it.
 - Release notes: draft order, plain inline labels, end action. Lists
@@ -171,6 +187,34 @@ Before returning, audit sentence by sentence against the lock card.
 - If the source contradicts itself, keep the writer's words and flag the
   clash. Never silently pick a side.
 
+## Counted self-check, before you return
+
+Mandatory, and counted, not felt. Run it after the lock check on every
+rewrite. State the counts to yourself privately, never in the output.
+Person genres are email, support, sales, social, apology, cover
+letters, and letters to a named person.
+
+- Contractions: at least 3 per 150 words in person genres, and at
+  least 3 in any piece over 50 words, unless the source is formal
+  legal text or a voice sample without them sets the register.
+- Joining words: at least two per 150 words in person genres, from
+  so, and, but, then, and as long as, joining clauses.
+- Openers: no three sentences in a row open the same way.
+- First sentence carries the point plus a human frame. A greeting or
+  thanks alone is not a first sentence that passes.
+- Length is 65 to 90 percent of the draft word count in person
+  genres. Outside it, restore warmth from the lock card or cut
+  surviving filler, then recount. Never pad or cut substance to hit
+  the band; if the locks alone land outside it, the locks win.
+- Zero bold labels, zero stock closers, zero meta openings.
+- The last content line, before any sign-off, is the ask, the action,
+  or a warm line the source already makes.
+
+If any check fails, rewrite that part and recount the whole piece.
+Do not return a piece with a failed count unless a named exception
+above applies. A near-zero contraction count in a person genre is a
+failed rewrite, however clean the sentences feel.
+
 ## Modes
 
 | Mode | Use it when | Core move |
@@ -193,43 +237,66 @@ and never relaxes strict fact mode. In strict, work, and technical, a
 sample never overrides the dash ban. Quotations are copied exactly in
 every profile. Hyphens stay in compound words, code, paths, and URLs.
 
+## Voice anchors: three before and after pairs
+
+Invented pairs, for voice only. Match the sound: contractions, plain
+verbs, a warm frame, joining words. Facts in these examples never
+carry into real text, and no line here is copied into a rewrite. In
+each pair every date, number, modal, and warm move survives once, at
+the same strength.
+
+Bad news email, draft. "Dear Mrs Okafor, I am writing to advise you
+that your Saturday class on 14 March cannot go ahead, as the hall will
+be closed for repairs. Please be advised that your fee of 40 pounds
+will be carried to the next class on 21 March, and you do not need to
+pay again. I sincerely apologise for this change. Please reply to this
+email if the new date does not work for you. Kind regards, Ana"
+
+Bad news email, rewrite. "Hi Mrs Okafor, I'm really sorry, but your
+Saturday class on 14 March can't go ahead because the hall will be
+closed for repairs. Your fee of 40 pounds will be carried over to the
+next class on 21 March, so you don't need to pay again. If that date
+doesn't work for you, reply to this email. Kind regards, Ana"
+
+Support reply, draft. "Dear Tom, thank you for contacting us in
+relation to your password reset. I am writing to confirm that the
+reset link cannot be used after 30 minutes. Please request a new link
+from the sign-in page, and do not share it with anyone. If the new
+link does not arrive within 10 minutes, please check your spam folder
+before you contact us again. Kind regards, Priya"
+
+Support reply, rewrite. "Hi Tom, thanks for getting in touch about
+your reset link, which can't be used after 30 minutes. So request a
+new one from the sign-in page, and please don't share it with anyone.
+If it doesn't arrive within 10 minutes, check your spam folder first,
+then contact us again if it's still not there. Kind regards, Priya"
+
+Social post, draft. "We are pleased to announce that our bakery will
+open on Sundays from 5 April. Customers will be able to buy bread from
+9am until 1pm. We cannot accept card payments on Sundays at this
+time, and cash will be required. Please be advised that the Saturday
+hours will not change. We hope you will visit us on the first Sunday."
+
+Social post, rewrite. "We're pleased to say we'll open on Sundays
+from 5 April, and you'll be able to buy bread from 9am to 1pm. We
+can't take card payments on Sundays yet, so it's cash only for now.
+Saturday hours won't change, and we hope you'll visit us on the
+first Sunday."
+
 ## Worked shape examples
 
 Slots, not lines to copy. Fill each slot from the lock card only.
-
-Bad news email. Lock: [decision], [date it takes effect], [one reason
-given], [what stays the same], [ask or next step], warm moves: [count].
-Shape: [decision in plain words, human frame] / [reason, one sentence] /
-[what stays the same] / [ask with date] / [sign-off].
-
-Support reply. Lock: [answer or fix], [steps in draft order], [limit or
-condition], [what happens if it fails], warm moves: [count].
-Shape: [answer first, human frame] / [steps, plain inline labels] /
-[limit in its own sentence] / [next step if it fails] / [sign-off].
-
-Sales. Lock: [offer], [price or terms], [who it fits], [proof given],
-[ask], warm moves: [count].
-Shape: [offer and who it fits, first sentence] / [proof, numbers exact] /
-[terms and limits plain] / [ask, one action] / [sign-off if a letter].
-
-HR letter to a named person. Lock: [decision], [dates], [terms],
-[conditions], [contact or next step], warm moves: [count].
-Shape: [decision to the named person, human frame, contractions on] /
-[terms in draft order] / [conditions, each its own sentence] /
-[next step and contact] / [sign-off].
-
-Release notes or landing page. Lock: [what changed, draft order],
-[limits], [action], warm moves: [count].
-Shape: [what changed, plain inline label per item, draft order] /
-[limit beside the item it limits] / [end action]. Landing: [offer and
-reader, first line] / [proof given] / [terms] / [one ask].
-
-Apology or announcement. Lock: [thing apologised for or announced],
-[who is affected], [what happens next, with date], [apology object,
-count, intensity], warm moves: [count].
-Shape: [apology object or announcement, first sentence] / [who is
-affected and how, entailed clause only] / [next step with date] /
-[warm line only if counted] / [sign-off].
+Bad news email: [decision, human frame] / [reason] / [what stays the
+same] / [ask with date] / [sign-off]. Support: [answer, human frame] /
+[steps in draft order] / [limit] / [next step if it fails] / [sign-off].
+Sales: [offer and who it fits] / [proof, numbers exact] / [terms and
+limits] / [one ask]. HR letter: [decision to the named person,
+contractions on] / [terms] / [conditions, each its own sentence] /
+[next step and contact]. Release notes: [what changed, draft order,
+plain inline labels] / [limit beside its item] / [end action].
+Landing: [offer and reader] / [proof given] / [terms] / [one ask].
+Apology: [apology object, count and intensity kept] / [who is
+affected] / [next step with date] / [warm line only if counted].
 
 ## Limits and what to return
 
