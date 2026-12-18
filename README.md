@@ -1,4 +1,4 @@
-<!-- template: master-readme/skill v1.0.0 | adopted: 2026-12-18 | Keep this comment after adoption so drift from the master template can be audited. -->
+<!-- template: master-readme/skill v0.2.0 | adopted: 2026-12-18 | refreshed: 2026-12-18 | Keep this comment after adoption so drift from the master template can be audited. -->
 
 <div align="center">
 
@@ -181,6 +181,20 @@ It is not for these jobs:
 ## Install
 
 Pick the path for the agent you use. Every path installs the same skill folder, `skills/just-humanize/`, which holds `SKILL.md`, the `references/` files, and `check.py`.
+
+| If you use | Start with | Checker runs |
+| --- | --- | --- |
+| An agent with a shared skills directory | Skills CLI, one command | Yes, where the agent can run scripts |
+| Claude Code | Plugin marketplace, inside Claude Code | Yes |
+| Codex or Cursor | Plugin manifest in this repository, or copy the folder | Yes |
+| Claude.ai or Claude Desktop | Skill zip from the Release | No. The sweep runs by eye there; run `check.py` locally for the exit-code gate |
+| Any other agent that reads `SKILL.md` | Copy the folder by hand | Yes, where the agent can run scripts |
+
+The skill is plain Markdown plus one Python file, so it works with
+Claude, Codex, Cursor, or any coding agent that can read a skill
+folder. Hosts differ only in how the folder gets installed and
+whether the checker can execute. The fact rules, modes, and pattern
+library are the same on every host.
 
 ### Skills CLI
 
@@ -859,6 +873,17 @@ stand on their recorded scores. No screenshot has been staged,
 edited, or recreated. No detector promise is made anywhere in this
 project. See [Detector truth](#detector-truth).
 
+A rerun on the evening of 18 December 2026 tested the updated skill
+texts and a five-arm cover letter set on nine free platforms with no
+signup. One platform completed: ZeroGPT scored the updated email at
+100 percent AI and the updated social post at 90.4 percent AI, a mean
+of 95.2 against the baseline mean of 93.9, and every cover letter arm
+at 100 percent AI. The other eight platforms blocked the test browser
+or returned no result, each recorded with its reason. The
+pre-registered improvement bar for that rerun was not met, and no new
+win row or screenshot came from it. The full record is in
+[`evidence/detector2/`](evidence/detector2/).
+
 ### Limits of the evidence
 
 - Twelve items is a small corpus. One genre, one draft each. A result here does not settle how any tool handles a 40-page report or a contract.
@@ -1048,6 +1073,13 @@ In plain English, use it, copy it, change it, merge it, publish it, distribute i
 Copyright (c) 2026 Peter Archibong (ArchibongHQ). The full, binding text is in [LICENSE](LICENSE), including the third-party note: this project was synthesised clean-room from ideas in existing humanizer skills, no text or code from any other project is included, and sources are credited in the Credits section above.
 
 Code, documentation, and examples in this repository share the MIT terms. Your own writing stays yours. Nothing in this licence claims any right over text you edit with the skill.
+
+Legal, split plainly:
+
+- Code and documentation: MIT, as above. The binding text is [LICENSE](LICENSE).
+- Your data: your drafts, notes, and rewrites stay yours. The skill and checker send nothing anywhere; see [What leaves your computer](#what-leaves-your-computer). Your agent and its model provider handle what you paste under their own terms.
+- Name: the MIT licence covers the code and docs. It does not grant rights in the Just-Humanize name for a different product presented as this one.
+- Detector scores: no score is promised, in either direction, and published scores describe the day they were recorded. See [Detector truth](#detector-truth).
 
 ## Maintainer note
 
