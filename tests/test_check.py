@@ -1,0 +1,338 @@
+"""Tests for the Just-Humanize checker. Run from the build root:
+
+    python3 -m unittest discover -s tests -v
+"""
+
+import importlib.util
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CHECK = ROOT / "skills" / "just-humanize" / "check.py"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+spec = importlib.util.spec_from_file_location("check", CHECK)
+check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check)
+
+EM = "\u2014"
+EN = "\u2013"
+ROCKET = "\U0001F680"
+
+
+def findings(text, profile="strict"):
+    found, _ = check.check_text(text, profile)
+    return found
+
+
+def checks(text, profile="strict"):
+    return [f["check"] for f in findings(text, profile)]
+
+
+def run_cli(args, stdin=""):
+    return subprocess.run(
+        [sys.executable, str(CHECK)] + args,
+        input=stdin, capture_output=True, text=True, timeout=30)
+
+
+class DashTests(unittest.TestCase):
+    def test_em_dash_is_error_in_strict(self):
+        found = findings("The plan %s which we agreed %s starts Monday." % (EM, EM))
+        dash = [f for f in found if f["check"] == "banned-dash"]
+        self.assertEqual(len(dash), 1)
+        self.assertEqual(dash[0]["severity"], "error")
+
+    def test_em_dash_is_warning_in_voice(self):
+        found = findings("The plan %s agreed last week %s starts Monday." % (EM, EM),
+                         "voice")
+        dash = [f for f in found if f["check"] == "banned-dash"]
+        self.assertEqual(dash[0]["severity"], "warning")
+
+    def test_em_dash_is_warning_in_work(self):
+        found = findings("The plan %s agreed last week %s starts Monday." % (EM, EM),
+                         "work")
+        dash = [f for f in found if f["check"] == "banned-dash"]
+        self.assertEqual(dash[0]["severity"], "warning")
+
+    def test_en_dash_prose_flagged_but_number_range_allowed(self):
+        self.assertIn("banned-dash",
+                      checks("The result %s a surprise %s held." % (EN, EN)))
+        self.assertNotIn("banned-dash", checks("Pages 10%s20 cover setup." % EN))
+
+    def test_double_hyphen_flagged(self):
+        self.assertIn("banned-dash", checks("The plan -- agreed last week -- starts Monday."))
+
+    def test_dash_in_code_block_ignored(self):
+        text = "Run the tool now.\n\n```\necho a %s b\n```\n" % EM
+        self.assertNotIn("banned-dash", checks(text))
+
+    def test_dash_in_inline_code_ignored(self):
+        self.assertNotIn("banned-dash", checks("Use `a %s b` in the sample." % EM))
+
+    def test_dash_line_number(self):
+        found = findings("First line is fine.\nSecond line %s is not.\n" % EM)
+        dash = [f for f in found if f["check"] == "banned-dash"]
+        self.assertEqual(dash[0]["line"], 2)
+
+
+class DensityTests(unittest.TestCase):
+    def test_semicolon_density_flagged(self):
+        text = ("The train was late; the platform was cold; the coffee "
+                "was weak; nobody complained.")
+        self.assertIn("semicolon-density", checks(text))
+
+    def test_single_semicolon_quiet(self):
+        text = ("The train was late; we waited on the platform and watched "
+                "the rain run down the windows of the small station cafe.")
+        self.assertNotIn("semicolon-density", checks(text))
+
+    def test_triad_density_flagged(self):
+        text = ("It is fast, simple, and clear. It feels calm, bright, and "
+                "human. Teams want speed, trust, and focus every day.")
+        self.assertIn("triad-density", checks(text))
+
+    def test_single_triad_quiet(self):
+        text = ("Breakfast was eggs, toast, and tea, eaten standing up in "
+                "the kitchen while the radio gave the weather for the day.")
+        self.assertNotIn("triad-density", checks(text))
+
+    def test_exclamation_overuse_flagged(self):
+        self.assertIn("exclamation-overuse",
+                      checks("Great news! We won! Tell everyone!"))
+
+    def test_single_exclamation_quiet(self):
+        text = ("We won the contract! The team had worked on the bid for "
+                "six weeks, through two rounds of questions from the buyer.")
+        self.assertNotIn("exclamation-overuse", checks(text))
+
+
+class VocabularyTests(unittest.TestCase):
+    def test_stock_word_flagged(self):
+        self.assertIn("stock-vocabulary",
+                      checks("We will delve into the report tomorrow."))
+
+    def test_stock_phrase_flagged(self):
+        self.assertIn("stock-vocabulary",
+                      checks("This stands as a testament to the team."))
+
+    def test_stock_word_in_quotes_ignored(self):
+        text = 'She mocked the phrase "delve into the tapestry" in class.'
+        self.assertNotIn("stock-vocabulary", checks(text))
+
+    def test_stock_word_in_url_ignored(self):
+        text = "See https://example.com/delve-tapestry for the raw data."
+        self.assertNotIn("stock-vocabulary", checks(text))
+
+    def test_filler_transition_flagged_strict(self):
+        self.assertIn("filler-transition",
+                      checks("Additionally, the shop opens at nine."))
+
+    def test_single_transition_quiet_in_work(self):
+        text = "Additionally, we will deliver on Tuesday as agreed."
+        self.assertNotIn("filler-transition", checks(text, "work"))
+
+    def test_two_transitions_flagged_in_work(self):
+        text = ("Additionally, we will deliver on Tuesday. Furthermore, "
+                "the price stays fixed until June.")
+        self.assertIn("filler-transition", checks(text, "work"))
+
+
+class StagingTests(unittest.TestCase):
+    def test_pause_and_point_flagged(self):
+        self.assertIn("pause-and-point",
+                      checks("Here's the thing: the bus never came."))
+
+    def test_contrast_staging_flagged(self):
+        self.assertIn("contrast-staging",
+                      checks("It is not just a shop but a meeting place."))
+
+    def test_restating_closer_flagged(self):
+        text = "Sales rose in May. In conclusion, sales rose in May."
+        self.assertIn("restating-closer", checks(text))
+
+    def test_chat_residue_is_error_in_every_profile(self):
+        for profile in check.PROFILES:
+            with self.subTest(profile=profile):
+                found = findings("As an AI, I cannot browse the web.", profile)
+                residue = [f for f in found if f["check"] == "chat-residue"]
+                self.assertTrue(residue)
+                self.assertEqual(residue[0]["severity"], "error")
+
+    def test_bold_label_start_flagged(self):
+        self.assertIn("bold-label-start",
+                      checks("**Speed:** The team ships weekly."))
+
+    def test_emoji_heading_flagged(self):
+        self.assertIn("emoji-heading",
+                      checks("# %s Launch day\n\nWe ship on Monday." % ROCKET))
+
+    def test_emoji_in_body_sentence_quiet(self):
+        text = ("The children drew a rocket %s on the classroom wall and "
+                "argued about where it should fly first." % ROCKET)
+        self.assertNotIn("emoji-heading", checks(text))
+
+
+class RhythmTests(unittest.TestCase):
+    def test_uniform_sentence_band_flagged(self):
+        text = ("The cat sat on the warm mat all afternoon long. "
+                "Dogs barked at the gate when strangers walked past slowly. "
+                "Rain tapped against the kitchen window during the whole evening. "
+                "She folded the letter and placed it inside her bag. "
+                "Buses rolled through town carrying workers home after long shifts. "
+                "Night settled over fields while owls called from dark trees.")
+        self.assertIn("sentence-uniformity", checks(text))
+
+    def test_varied_sentences_quiet(self):
+        text = (FIXTURES / "clean-human.txt").read_text(encoding="utf-8")
+        self.assertNotIn("sentence-uniformity", checks(text))
+
+    def test_repeated_openers_flagged(self):
+        text = ("The shop opened early. The owner swept the step and put "
+                "out crates of oranges for the morning crowd passing by. "
+                "The till was empty. The first customer bought bread and "
+                "eggs before walking home through the rain. Birds sang "
+                "outside. The sign creaked in the wind.")
+        self.assertIn("repeated-openers", checks(text))
+
+    def test_stacked_hedges_flagged(self):
+        text = "The change might possibly, perhaps, improve things somewhat."
+        self.assertIn("stacked-hedges", checks(text))
+
+    def test_single_hedge_quiet(self):
+        text = "We may deliver on Friday if the road stays open."
+        self.assertNotIn("stacked-hedges", checks(text, "work"))
+
+
+class TechnicalTests(unittest.TestCase):
+    def test_long_instruction_is_error(self):
+        text = ("Open the settings panel and select the network option "
+                "that matches the name printed on the label beside the "
+                "router in the hall today.")
+        found = findings(text, "technical")
+        length = [f for f in found if f["check"] == "sentence-length"]
+        self.assertTrue(length)
+        self.assertEqual(length[0]["severity"], "error")
+        self.assertIn("20", length[0]["message"])
+
+    def test_description_limit_is_25(self):
+        text = ("The panel shows the current network name and the signal "
+                "strength for every room in the building during the whole "
+                "working day today.")
+        self.assertNotIn("sentence-length", checks(text, "technical"))
+
+    def test_same_length_instruction_fails_where_description_passes(self):
+        text = ("Open the panel and select the network name that matches "
+                "the label printed beside the router in the hall during "
+                "setup today now.")
+        self.assertIn("sentence-length", checks(text, "technical"))
+
+    def test_list_item_counts_as_instruction(self):
+        text = ("- Attach the cable to the port marked with the blue dot "
+                "on the back panel of the unit near the wall socket today.")
+        self.assertIn("sentence-length", checks(text, "technical"))
+
+    def test_long_sentence_only_warning_outside_technical(self):
+        text = " ".join(["word"] * 55) + "."
+        found = findings(text, "strict")
+        length = [f for f in found if f["check"] == "sentence-length"]
+        self.assertTrue(length)
+        self.assertEqual(length[0]["severity"], "warning")
+
+
+class FixtureTests(unittest.TestCase):
+    def test_clean_human_passes_strict_untouched(self):
+        text = (FIXTURES / "clean-human.txt").read_text(encoding="utf-8")
+        found, stats = check.check_text(text, "strict")
+        self.assertEqual(found, [])
+        self.assertEqual(stats["banned_dashes"], 0)
+
+    def test_tell_heavy_fails_strict_with_many_checks(self):
+        text = (FIXTURES / "tell-heavy.md").read_text(encoding="utf-8")
+        found, stats = check.check_text(text, "strict")
+        self.assertGreater(stats["errors"], 0)
+        present = {f["check"] for f in found}
+        expected = {
+            "banned-dash", "semicolon-density", "stock-vocabulary",
+            "filler-transition", "pause-and-point", "contrast-staging",
+            "restating-closer", "chat-residue", "bold-label-start",
+            "emoji-heading", "triad-density", "stacked-hedges",
+            "exclamation-overuse",
+        }
+        self.assertTrue(expected.issubset(present),
+                        "missing: %s" % (expected - present))
+
+    def test_work_email_clean_under_work_profile(self):
+        text = (FIXTURES / "work-email.txt").read_text(encoding="utf-8")
+        found, stats = check.check_text(text, "work")
+        self.assertEqual(found, [])
+        self.assertEqual(stats["errors"], 0)
+
+    def test_unknown_profile_rejected(self):
+        with self.assertRaises(ValueError):
+            check.check_text("Hello there.", "nope")
+
+
+class CliTests(unittest.TestCase):
+    def test_exit_zero_clean_file(self):
+        result = run_cli([str(FIXTURES / "clean-human.txt")])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("clean", result.stdout)
+
+    def test_exit_one_warnings_only(self):
+        result = run_cli(["--profile", "voice", "-"],
+                         stdin="The plan %s agreed %s starts Monday." % (EM, EM))
+        self.assertEqual(result.returncode, 1, result.stdout)
+
+    def test_exit_two_errors(self):
+        result = run_cli([str(FIXTURES / "tell-heavy.md")])
+        self.assertEqual(result.returncode, 2, result.stdout)
+
+    def test_stdin_without_dash_argument(self):
+        result = run_cli([], stdin="As an AI, I cannot browse.")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("chat-residue", result.stdout)
+
+    def test_json_mode_structure(self):
+        result = run_cli(["--json", str(FIXTURES / "tell-heavy.md")])
+        self.assertEqual(result.returncode, 2)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["profile"], "strict")
+        self.assertEqual(report["summary"]["files"], 1)
+        self.assertGreater(report["summary"]["errors"], 0)
+        first = report["files"][0]["findings"][0]
+        for key in ("check", "severity", "line", "message", "excerpt"):
+            self.assertIn(key, first)
+
+    def test_json_clean_exit_zero(self):
+        result = run_cli(["--json", "-"], stdin="The bus came late today.")
+        self.assertEqual(result.returncode, 0)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["summary"]["errors"], 0)
+        self.assertEqual(report["summary"]["warnings"], 0)
+
+    def test_multiple_files(self):
+        result = run_cli([str(FIXTURES / "clean-human.txt"),
+                          str(FIXTURES / "work-email.txt")])
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_missing_file_exit_two(self):
+        result = run_cli([str(FIXTURES / "does-not-exist.txt")])
+        self.assertEqual(result.returncode, 2)
+
+    def test_help_documents_profiles_and_limits(self):
+        result = run_cli(["--help"])
+        self.assertEqual(result.returncode, 0)
+        for word in ("strict", "work", "voice", "technical", "Limits",
+                     "Exit codes"):
+            self.assertIn(word, result.stdout)
+
+    def test_bad_profile_rejected_by_cli(self):
+        result = run_cli(["--profile", "nope", "-"], stdin="Hello.")
+        self.assertNotEqual(result.returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
