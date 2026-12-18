@@ -479,9 +479,11 @@ Keep: a formal document whose house style uses these words, and a
 ### 28. Dashes as the universal connector
 
 Spot: em dashes or spaced en dashes joining clause after clause, so the
-relationship between ideas is never named. In the strict, work, and
-technical profiles the output carries none at all, and the count gate is
-zero. In the voice profile, match the sample rate and do not exceed it.
+relationship between ideas is never named. The tell is density, not
+the character. Work, technical, and voice keep ordinary dash use, and
+voice matches the sample rate without exceeding it. Only the opt-in
+strict profile bans dashes outright, with a zero count gate, and only
+when the writer names it.
 Choose the substitute by context: a colon for label then description, a
 full stop for two complete thoughts, brackets for a real aside, a comma
 for a light pause. Never a semicolon, and never a colon that sets up a
@@ -495,9 +497,9 @@ After: "The new timetable was published with no notice. It cuts the
 evening buses, starts on Monday, and runs every 20 to 25 minutes until
 then."
 
-Keep: in voice profile only, a deliberate pause at the rate the writer's
-own sample uses, and any dash inside a direct quote, which is copied
-exactly in every profile.
+Keep: a deliberate pause at the rate the writer's own sample or house
+style uses, ordinary dash use outside strict, and any dash inside a
+direct quote, which is copied exactly in every profile.
 
 ### 29. Semicolons where dashes were removed
 

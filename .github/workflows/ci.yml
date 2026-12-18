@@ -12,5 +12,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Evidence script tests
         run: python -m unittest evidence/scripts/test_tally.py -v
-      - name: Writing scan, strict profile, zero errors on core docs
+      - name: Writing scan, this repo opts into strict, zero errors on core docs
         run: python skills/just-humanize/check.py --profile strict README.md skills/just-humanize/SKILL.md || test $? -le 1

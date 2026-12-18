@@ -82,41 +82,31 @@ Use Just-Humanize in review only mode on this page. Change nothing.
 No install yet? The checker runs on its own, with no agent involved:
 
 ```bash
-python3 skills/just-humanize/check.py --profile strict draft.md
+python3 skills/just-humanize/check.py draft.md
 ```
 
-It prints each finding with a line number and exits 0 when clean, 1 when only warnings remain, and 2 when it finds errors. The full checker guide is under [The checker](#the-checker).
+That runs the default work profile. It prints each finding with a line number and exits 0 when clean, 1 when only warnings remain, and 2 when it finds errors. The full checker guide is under [The checker](#the-checker).
 
 ## What changes
 
-The four pairs below come from real runs in this repository. The drafts are items 01, 02, 04, and 07 of the frozen evidence corpus in `evidence/run1/drafts/`. The rewrites are the Just-Humanize outputs in `evidence/outputs/just-humanize/`, quoted as produced. One change is made for print: where a draft uses the long dash character banned by the strict profile, the table writes "[em dash]" in words instead of printing the character. Nothing else is altered.
+The pairs below are worked examples written for this README, following the skill process. They are invented, and they deliberately vary names, places, currencies, and date styles, because the tool belongs to whoever is writing. Your own currency, date order, and time zone stay exactly as you wrote them. The frozen evidence corpus stays as recorded in `evidence/`, scores and all. It is evidence, not the face of the product, so its items are not quoted here. One change is made for print: where a draft uses the long dash character, the table writes "[em dash]" in words instead of printing the character.
 
-| Item | Before, from the draft | After, from the run | What moved, and what did not |
+| Example | Before, from the draft | After, from the rewrite | What moved, and what did not |
 | --- | --- | --- | --- |
-| 01, work email | "I hope this email finds you well. I am writing to provide a comprehensive update regarding the draft report" | "I'm sorry to be writing late about this, but the draft report won't be with you on Friday 9 January 2026 as we first planned." | The chat wrapper and the announcement go. A plain apology for the late notice opens instead, and the missed date stays in the first sentence. |
-| 01, work email | "This is not merely an administrative detail [em dash] it is a critical checkpoint in ensuring that the final report is robust, transparent, and fully aligned with the agreed figures." | "Two of the five supplier invoices don't match their purchase orders." | A contrast nobody argued with, plus a three-adjective stack, becomes the plain fact. Two of five stays two of five. |
-| 01, work email | "Please rest assured that the total budget figure of 4.2 million naira has not changed." | "The total budget hasn't moved, so it's still 4.2 million naira." | Reassurance formula cut. The figure is copied exactly. |
-| 02, support reply | "Thank you for reaching out, and please accept my sincere apologies for the confusion surrounding these charges." | "I'm really sorry about the confusion here" | One plain apology replaces the formula. It still names the harm. |
-| 02, support reply | "After carefully reviewing your account, I can confirm that you were charged 18,500 naira on 3 December 2025 and again on 10 December 2025." | "I've checked your account, and you were charged 18,500 naira on 3 December 2025 and then again on 10 December 2025." | The process narration shrinks to a plain check. Both amounts and both dates stay. |
-| 02, support reply | "we have not yet confirmed whether a reminder email was sent before that renewal took place, and I do not want to give you an answer that is not fully verified" | "What I can't tell you yet is whether we sent you a reminder email before it renewed, because we haven't confirmed that, and I'd rather not guess at an answer for you." | The uncertainty is kept at full strength. The rewrite does not pretend the reminder was sent, and does not pretend it was not. |
-| 02, support reply | "Please let me know how you would like to proceed, and I will be more than happy to assist further." | "Just tell me how you'd like to go ahead, and I'll help you from there." | The formula goes. The real ask, a decision from the reader, stays, and the offer of help is said plainly. |
-| 04, landing copy | "Running a business is a journey filled with challenges, opportunities, and countless moving parts." | "If you trade on your own, keeping track of the money can take up more of your day than it should." | A general opening that could sit on any product becomes the defined reader and the defined job. |
-| 04, landing copy | "Our powerful yet intuitive app is designed to revolutionise the way solo traders manage their money, giving you clarity, confidence, and control [em dash] wherever business takes you." | "You can record sales and expenses in seconds, even when you're offline." | Praise with no measure behind it becomes the concrete action the source supports. |
-| 04, landing copy | "Please note that the app does not file tax returns or provide tax advice, and it does not connect directly to your bank account." | "Just so you're clear on the limits, the app doesn't file tax returns or give tax advice, and it doesn't connect directly to your bank account." | The limits survive in substance. Cutting hype never cuts a caveat. |
-| 04, landing copy | "Start your 14 day free trial today for just 2,000 naira per month after the trial ends. A card is required to begin." | "You can start with a 14 day free trial, and after that it's 2,000 naira per month. You'll need a card to begin." | Trial length, price, and the card condition all stay. "Just" was doing sales work, so it goes. |
-| 07, release note | "We are thrilled to announce the launch of version 2.4.0, released on 15 January 2026." | "Version 2.4.0 is out now. We released it on 15 January 2026" | Announcement staging cut. Version and date stay exact. |
-| 07, release note | "You can now export up to 5,000 rows at a time, making large reporting tasks quicker and easier than ever before." | "You can now export up to 5,000 rows at a time, which should make larger reporting jobs quicker than they were." | The benefit claim is softened with "should". The limit, 5,000 rows, is untouched. |
-| 07, release note | "Please note that the separate issue where PDF invoices sometimes display the wrong date has not been fixed in this release." | "One thing we have not fixed yet is the separate issue where PDF invoices sometimes show the wrong date. That is still there in this release." | The known issue stays a known issue. It is not softened, and it is not hidden under the good news. |
-| 07, release note | "Admins must restart the background worker after upgrading. All other users do not need to take any action." | "If you are an admin, you do need to restart the background worker after upgrading. Everyone else can carry on as normal, with nothing to do." | The instruction and who it applies to stay. Only the wording gets plainer. |
+| Work email, Sofia and Marc | "I hope this email finds you well. I am writing to provide a comprehensive update regarding the draft report" | "I'm sorry to be writing late about this, but the draft report won't be with you on Friday 9 January 2026 as we first planned." | The chat wrapper and the announcement go. A plain apology for the late notice opens instead, and the missed date stays in the first sentence. |
+| Work email, Sofia and Marc | "This is not merely an administrative detail [em dash] it is a critical checkpoint in ensuring that the final report is robust, transparent, and fully aligned with the agreed figures." | "Two of the five supplier invoices don't match their purchase orders." | A contrast nobody argued with, plus a three-adjective stack, becomes the plain fact. Two of five stays two of five. |
+| Work email, Sofia and Marc | "Please rest assured that the total budget figure of 48,000 euros has not changed." | "The total budget hasn't moved, so it's still 48,000 euros." | Reassurance formula cut. The figure is copied exactly, currency and all. |
+| Support reply, Kenji and Marta | "After carefully reviewing your account, I can confirm that you were charged 25 dollars on December 3, 2025 and again on December 10, 2025." | "I've checked your account, and you were charged 25 dollars on December 3, 2025 and then again on December 10, 2025." | The process narration shrinks to a plain check. Both amounts and both dates stay, in the writer's own date order. |
+| Support reply, Kenji and Marta | "we have not yet confirmed whether a reminder email was sent before that renewal took place, and I do not want to give you an answer that is not fully verified" | "What I can't tell you yet is whether we sent you a reminder email before it renewed, because we haven't confirmed that, and I'd rather not guess at an answer for you." | The uncertainty is kept at full strength. The rewrite does not pretend the reminder was sent, and does not pretend it was not. |
+| Landing copy, a bookkeeping app | "Our powerful yet intuitive app is designed to revolutionise the way solo traders manage their money, giving you clarity, confidence, and control [em dash] wherever business takes you." | "You can record sales and expenses in seconds, even when you're offline." | Praise with no measure behind it becomes the concrete action the source supports. |
+| Landing copy, a bookkeeping app | "Start your 14 day free trial today for just 9 pounds per month after the trial ends. A card is required to begin." | "You can start with a 14 day free trial, and after that it's 9 pounds per month. You'll need a card to begin." | Trial length, price, and the card condition all stay. "Just" was doing sales work, so it goes. |
+| Social post, a bakery in Pune | "We are pleased to announce that our bakery will open on Sundays from 5 April, and a loaf will cost 120 rupees." | "We're pleased to say our Pune bakery will open on Sundays from 5 April. A loaf is 120 rupees." | Announcement staging cut. Place, date, and price stay exact. |
+| Release note | "We are thrilled to announce the launch of version 2.4.0, released on 2026-01-15." | "Version 2.4.0 is out now. We released it on 2026-01-15." | Announcement staging cut. Version and date stay exact, in ISO form as written. |
+| Release note | "You can now export up to 5,000 rows at a time, making large reporting tasks quicker and easier than ever before." | "You can now export up to 5,000 rows at a time, which should make larger reporting jobs quicker than they were." | The benefit claim is softened with "should". The limit, 5,000 rows, is untouched. |
 
-Read the full pairs in the repository:
+The full worked example below shows one pair end to end, with its fact ledger and audit. The same pair ships in `examples/01-draft.txt` and `examples/01-just-humanize.txt`, so you can run the checker on both.
 
-- Item 01: `evidence/run1/drafts/01-work-email-commitments.txt` and `evidence/outputs/just-humanize/01-work-email-commitments.txt`
-- Item 02: `evidence/run1/drafts/02-support-reply-charge.txt` and `evidence/outputs/just-humanize/02-support-reply-charge.txt`
-- Item 04: `evidence/run1/drafts/04-marketing-landing-copy.txt` and `evidence/outputs/just-humanize/04-marketing-landing-copy.txt`
-- Item 07: `evidence/run1/drafts/07-release-note.txt` and `evidence/outputs/just-humanize/07-release-note.txt`
-
-The pattern in every pair is the same. Staging, praise, and process narration come out. Numbers, dates, prices, conditions, caveats, and the actor behind each promise stay where they were, at the strength the draft gave them.
+The pattern in every pair is the same. Staging, praise, and process narration come out. Numbers, dates, prices, conditions, caveats, and the actor behind each promise stay where they were, at the strength the draft gave them, in the writer's own currency and format.
 
 ## Match your voice
 
@@ -155,7 +145,7 @@ The sample changed these things. short sentences with one longer one among them,
 Two voice rules matter in practice:
 
 1. Match habits, not surface quirks. Copying a typo, a slang word used once, or a pet phrase into every paragraph is a costume, not a voice. The skill plants no typos and forces no slang.
-2. In the strict, work, and technical profiles, a sample never overrides the dash ban or strict fact mode. Every other habit is matched. The voice profile is the one profile that relaxes the dash rule, and only to the rate the sample itself uses. See [Profiles](#profiles).
+2. A sample never overrides strict fact mode, in any profile. Dash use follows the profile: work, technical, and voice keep ordinary dashes, with density as guidance and the sample rate as the guide in voice. Only the opt-in strict profile bans dashes, and only when you name it. See [Profiles](#profiles).
 
 Without a sample, the skill follows the genre pack and protects what is already human in the draft: specific details, unusual word choices, opinions, doubt, mixed feelings, humour, asides, and self-corrections. A joke is never explained after it is told.
 
@@ -319,7 +309,7 @@ It needs Python 3 and nothing else. Standard library only, no keys, no network.
 ### Checker usage
 
 ```bash
-# Check one file under the default strict profile
+# Check one file under the default work profile
 python3 skills/just-humanize/check.py draft.md
 
 # Check several files at once
@@ -331,10 +321,11 @@ python3 skills/just-humanize/check.py --profile voice essay.md
 python3 skills/just-humanize/check.py --profile technical docs/page.md
 
 # Read from standard input, with - or with no file at all
-cat draft.md | python3 skills/just-humanize/check.py --profile strict
-cat draft.md | python3 skills/just-humanize/check.py --profile strict -
+cat draft.md | python3 skills/just-humanize/check.py
+cat draft.md | python3 skills/just-humanize/check.py -
 
 # Machine-readable report for scripts and CI
+# The opt-in strict profile, only where a zero dash count is your rule
 python3 skills/just-humanize/check.py --profile strict --json draft.md
 
 # Full help, including profile definitions and limits
@@ -343,7 +334,7 @@ python3 skills/just-humanize/check.py --help
 
 ### What the checker flags
 
-- Banned dash characters for the profile. In strict, work, and technical, the long dash and the medium dash are errors and the count gate is zero. In voice, they are warnings.
+- Dash density. Ordinary dash use is quiet in work, voice, and technical, and warns only when dashes carry clause after clause. In the opt-in strict profile, the long dash and the medium dash are errors and the count gate is zero.
 - Stock AI vocabulary in clusters, from the list in `references/tells.md`.
 - Filler transitions at the start of a sentence.
 - Pause-and-point phrases that announce the point instead of making it.
@@ -358,10 +349,10 @@ python3 skills/just-humanize/check.py --help
 
 | Profile | Dash rule | Severity shape | Pick it for |
 | --- | --- | --- | --- |
-| `strict` (default) | Banned dashes are errors. Zero is the gate | Density thresholds at their lowest | Public writing, landing pages, posts, and any surface with a zero-count rule |
-| `work` | Same dash ban as strict | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue is an error | Work email, support replies, HR and legal letters, job applications. A check must never pressure a writer to soften a date, price, or promise to pass |
-| `voice` | Banned dashes are warnings only | Other checks still apply at strict thresholds | Personal essays and informal text where the writer's own sample uses dashes |
-| `technical` | Banned dashes are errors | Strict checks plus sentence length limits | Docs, release notes, and technical prose |
+| `strict` (opt-in) | Banned dashes are errors. Zero is the gate | Density thresholds at their lowest | Only where a zero-count dash rule is your own house style, named by you |
+| `work` (default) | No dash ban. Density warns | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue is an error | Work email, support replies, HR and legal letters, job applications. A check must never pressure a writer to soften a date, price, or promise to pass |
+| `voice` | No dash ban. Density warns, sample rate guides | Other checks still apply | Personal essays and informal text where the writer's own sample sets the register |
+| `technical` | No dash ban. Density warns | Sentence length limits on top of the shared checks | Docs, release notes, and technical prose |
 
 The checker profile and the skill profile share names and rules. The skill profile also sets register and sentence habits during the rewrite. The checker profile sets severity after the rewrite. See [Profiles](#profiles) for the skill side.
 
@@ -376,7 +367,7 @@ The checker profile and the skill profile share names and rules. The skill profi
 Wire it into CI the way this repository does:
 
 ```yaml
-- name: Writing scan, strict profile, zero errors on core docs
+- name: Writing scan, this repo opts into strict, zero errors on core docs
   run: python skills/just-humanize/check.py --profile strict README.md skills/just-humanize/SKILL.md
 ```
 
@@ -405,7 +396,7 @@ Before touching a sentence, the agent settles four things from your request and 
 - Who is speaking, and to whom? The speaker is kept. "We" stays "we" and "I" stays "I", unless you say the speaker is wrong.
 - What must the reader know, feel, or do after reading? That decides where the point goes.
 - Which genre pack applies? Genre sets the register, the normal structure, and what counts as padding.
-- Which profile applies? Strict is the default.
+- Which profile applies? Work is the default. Strict, with its dash ban, applies only when you name it.
 
 Notes about audience and tone shape the edit. They never appear in the finished text.
 
@@ -483,7 +474,7 @@ If the audit finds a slip, the draft gets fixed, not the ledger. If your source 
 
 Eyes miss the small stuff, so the final text is swept against the lists in `references/tells.md`: banned dash characters for the profile, stock AI vocabulary, filler transitions, pause-and-point phrases, chat residue, marketing words outside marketing, bold-label starts, semicolons, repeated openers, and triad density.
 
-Where the checker ships with the install, the agent runs it on the final text and fixes what it flags before returning the text. In strict, work, and technical profiles the banned-character count must be zero.
+Where the checker ships with the install, the agent runs it on the final text and fixes what it flags before returning the text. Only in the opt-in strict profile must the banned-character count be zero. In work, voice, and technical, dash density is guidance and ordinary use passes.
 
 ### Step 7: a shorter option, when you ask for one
 
@@ -591,14 +582,14 @@ Two rules hold across all packs. Normal genre furniture is not a tell: lists bel
 | --- | --- | --- | --- | --- |
 | Work email | Get a decision, an answer, or an action from a busy reader | First lines: decision, answer, or ask | Work | Commitments exact, and the relationship with the reader |
 | Support reply | Say what happened, what it means for the reader, and what happens next | First lines: what happened, what happens next | Work | The actor behind a fault, amounts, dates, and the reader's own product words |
-| Sales and marketing | Help a defined reader see a concrete outcome and take one next step | The concrete outcome, early | Strict | Offer terms: price, limits, conditions, deadlines |
+| Sales and marketing | Help a defined reader see a concrete outcome and take one next step | The concrete outcome, early | Work | Offer terms: price, limits, conditions, deadlines |
 | HR and legal letters | State a decision and its effect so the reader knows where they stand | The decision and its effect, plainly, early | Work | Names, dates, amounts, notice periods, conditions, and quoted policy or law |
 | Release notes | Say what changed, who it affects, and what to do | What changed, who it affects, what to do | Technical | Version numbers, dates, feature names, breaking changes, and caveats |
 | Docs and technical prose | Help the reader do a task or settle a fact, fast | The task or fact the reader came for | Technical | Code, commands, paths, values, and link targets, exactly |
-| Landing page | One defined reader, one outcome, one action, understood in seconds | The outcome and how it happens, above the fold | Strict | Proof that is real, offer terms, and what the product does not do |
-| Social post | One concrete thing, said like the writer, taken in while scrolling | Line one is the most concrete thing | Strict | The writer's register, including informality, humour, and anger at full strength |
-| Personal essay | A person thinking on the page, in their own order | Where the story earns it, often late | Voice when a sample exists, else strict | Odd details, mixed feelings, doubt, asides, and self-corrections |
-| Chat and informal text | A fast, clear message between people who share context | The answer or the ask, at once | Voice when a sample exists, else strict | The writer's register. Leave text that is already human alone |
+| Landing page | One defined reader, one outcome, one action, understood in seconds | The outcome and how it happens, above the fold | Work | Proof that is real, offer terms, and what the product does not do |
+| Social post | One concrete thing, said like the writer, taken in while scrolling | Line one is the most concrete thing | Work | The writer's register, including informality, humour, and anger at full strength |
+| Personal essay | A person thinking on the page, in their own order | Where the story earns it, often late | Voice when a sample exists, else work | Odd details, mixed feelings, doubt, asides, and self-corrections |
+| Chat and informal text | A fast, clear message between people who share context | The answer or the ask, at once | Voice when a sample exists, else work | The writer's register. Leave text that is already human alone |
 | Job application writing | Show fit for one named role, with proof the writer can stand behind | The fit for this role, with proof | Work | Job titles, employers, dates, qualifications, and verbs of ownership |
 
 Pack traps worth naming here, because they cost people real money or real trust:
@@ -613,62 +604,58 @@ Pack traps worth naming here, because they cost people real money or real trust:
 
 ## Profiles
 
-A profile sets how hard the mechanical rules bite. Name one in your ask, or the genre pack default applies, or strict applies.
+A profile sets how hard the mechanical rules bite. Name one in your ask, or the genre pack default applies, or work applies. Strict fact mode is separate: it is the default in every profile, because keeping your facts is the product. The dash ban is not. It lives only in strict, and strict is opt-in.
 
 | Profile | Dash rule | Sentence length | Register |
 | --- | --- | --- | --- |
-| Strict (default) | No long dash and no medium dash anywhere in the output. Zero is the gate | Vary length. No fixed cap | Plain, contractions on |
-| Work | Same dash ban as strict | Vary length. Answer first | Plain and professional. Commitments exact |
+| Strict (opt-in) | No long dash and no medium dash anywhere in the output. Zero is the gate | Vary length. No fixed cap | Plain, contractions on |
+| Work (default) | No dash ban. Density guidance only | Vary length. Answer first | Plain and professional. Commitments exact |
 | Voice | Your sample sets dash use. Match its rate, do not exceed it | Match the sample | Match the sample |
-| Technical | Same dash ban as strict | Short sentences. One idea each | Plain, precise, terms kept |
+| Technical | No dash ban. Density guidance only | Short sentences. One idea each | Plain, precise, terms kept |
 
 Profile notes that matter:
 
-- In strict, work, and technical, a voice sample never overrides the dash ban. Every other habit of the sample is matched, with commas, full stops, colons for labels, or brackets for a real aside in place of dashes. Dashes are never rerouted into semicolons. A semicolon where a dash was is its own tell.
-- Voice is the only profile that relaxes the dash rule, and only to the rate the sample itself uses. It never relaxes strict fact mode.
+- No profile relaxes strict fact mode. A voice sample sets dash use in voice, and ordinary dash use stands in work and technical. Only strict, named by you, bans dashes, and there a sample does not override the ban. Dashes are never rerouted into semicolons. A semicolon where a dash was is its own tell.
 - Hyphens stay where they belong: compound words that need them, code, commands, paths, URLs, and established notation. A numeric range in strict output is written with "to", for example "20 to 25", unless the range sits inside a direct quote, code, or data that must not be touched.
 - Direct quotations are copied exactly in every profile, punctuation and quote marks included. No style rule applies inside a quote.
 - Plain language rules apply in every profile: answer first where the genre allows it, short common verbs, contractions by default, jargon explained once in one plain line, the same word for the same thing every time, and the actor named when responsibility matters. In the technical profile, most sentences run under about 25 words and none over about 40 without a reason.
 
 ## Worked example: a commitment-heavy work email
 
-This is item 01 from the evidence corpus, shown in full. The draft is `evidence/run1/drafts/01-work-email-commitments.txt`. The rewrite is `evidence/outputs/just-humanize/01-work-email-commitments.txt`, quoted as produced. Where the draft prints the long dash character, this README writes "[em dash]" in words instead. That is the only change made for print.
+This pair was written for this README and ships in `examples/01-draft.txt` and `examples/01-just-humanize.txt`. The rewrite follows the skill process: ledger first, fresh draft from the ledger, audit after. Where the draft prints the long dash character, this README writes "[em dash]" in words instead. That is the only change made for print. The frozen evidence corpus in `evidence/` is unchanged and is not quoted here.
 
 ### The draft
 
 ```text
 Subject: Update on the draft report timeline
 
-Dear Adaeze,
+Dear Sofia,
 
-I hope this email finds you well. I am writing to provide a comprehensive update regarding the draft report, which was originally scheduled for delivery on Friday 9 January
-2026. After a thorough review of the underlying documentation, we have identified a pivotal issue that requires careful navigation before we can finalise the document with the level of accuracy it deserves.
+I hope this email finds you well. I am writing to provide a comprehensive update regarding the draft report, which was originally scheduled for delivery on Friday 9 January 2026. After a thorough review of the underlying documentation, we have identified a pivotal issue that requires careful navigation before we can finalise the document with the level of accuracy it deserves.
 
-Specifically, two of the five supplier invoices do not match the corresponding purchase orders. This is not merely an administrative detail [em dash] it is a critical checkpoint in ensuring that the final report is robust, transparent, and fully aligned with the agreed figures. Finance must confirm whether those two invoices can be paid, and I will formally request that confirmation on Monday 12 January
-2026. However, I cannot promise that Finance will reply on the same day, as their review process sits outside my direct control.
+Specifically, two of the five supplier invoices do not match the corresponding purchase orders. This is not merely an administrative detail [em dash] it is a critical checkpoint in ensuring that the final report is robust, transparent, and fully aligned with the agreed figures. Finance must confirm whether those two invoices can be paid, and I will formally request that confirmation on Monday 12 January 2026. However, I cannot promise that Finance will reply on the same day, as their review process sits outside my direct control.
 
-Please rest assured that the total budget figure of 4.2 million naira has not changed. I will send the revised draft by 17:00 WAT on Tuesday 13 January
-2026. I sincerely apologise for the late notice on this timeline shift. If it would be helpful, I can share a one page summary of the headline figures on Monday, provided you confirm by 12:00 WAT that day.
+Please rest assured that the total budget figure of 48,000 euros has not changed. I will send the revised draft by 17:00 Berlin time on Tuesday 13 January 2026. I sincerely apologise for the late notice on this timeline shift. If it would be helpful, I can share a one page summary of the headline figures on Monday, provided you confirm by 12:00 Berlin time that day.
 
 Thank you for your understanding, patience, and continued partnership.
 
 Warm regards,
-Tunde
+Marc
 ```
 
 ### The fact ledger, as the skill builds it
 
-- Speaker: Tunde, writing to Adaeze. "I" for Tunde's own actions.
+- Speaker: Marc, writing to Sofia. "I" for Marc's own actions.
 - Original plan, now missed: draft report delivery on Friday 9 January 2026.
 - Fact: two of the five supplier invoices do not match the corresponding purchase orders.
 - Need: Finance must confirm whether those two invoices can be paid.
-- Commitment: Tunde will request that confirmation on Monday 12 January 2026.
-- Limit on the commitment: Tunde cannot promise Finance will reply the same day. Their review sits outside his control.
-- Fact, unchanged: total budget figure of 4.2 million naira.
-- Commitment: Tunde will send the revised draft by 17:00 WAT on Tuesday 13 January 2026.
+- Commitment: Marc will request that confirmation on Monday 12 January 2026.
+- Limit on the commitment: Marc cannot promise Finance will reply the same day. Their review sits outside his control.
+- Fact, unchanged: total budget figure of 48,000 euros.
+- Commitment: Marc will send the revised draft by 17:00 Berlin time on Tuesday 13 January 2026.
 - Apology: for the late notice on the timeline shift.
-- Conditional offer: a one page summary of the headline figures on Monday, if Adaeze confirms by 12:00 WAT that day.
-- Sign-off: "Warm regards, Tunde" stays. A plain sign-off with the writer's name is normal correspondence, not residue.
+- Conditional offer: a one page summary of the headline figures on Monday, if Sofia confirms by 12:00 Berlin time that day.
+- Sign-off: "Warm regards, Marc" stays. A plain sign-off with the writer's name is normal correspondence, not residue.
 
 ### Patterns marked in the scan
 
@@ -684,18 +671,18 @@ Tunde
 ```text
 Subject: Draft report, revised date
 
-Dear Adaeze,
+Dear Sofia,
 
 I'm sorry to be writing late about this, but the draft report won't be with you on Friday 9 January 2026 as we first planned. When I went back through the paperwork, I found a problem we need to sort out first if the figures are going to be right.
 
 Two of the five supplier invoices don't match their purchase orders. That matters because the report has to line up with the figures we agreed, and I don't want to send you something we then have to pull apart. Finance need to say whether those two invoices can be paid, and I'll put that request to them formally on Monday 12 January 2026. I can't promise they'll come back the same day, though, since their checks aren't something I control.
 
-The total budget hasn't moved, so it's still 4.2 million naira. I'll send you the revised draft by 17:00 WAT on Tuesday 13 January 2026, and I'm sorry again for giving you so little notice of the change. If it helps, I can also send a one page summary of the headline figures on Monday, as long as you let me know by 12:00 WAT that day.
+The total budget hasn't moved, so it's still 48,000 euros. I'll send you the revised draft by 17:00 Berlin time on Tuesday 13 January 2026, and I'm sorry again for giving you so little notice of the change. If it helps, I can also send a one page summary of the headline figures on Monday, as long as you let me know by 12:00 Berlin time that day.
 
 Thanks for bearing with me on this, and for your patience while we get it straight.
 
 Warm regards,
-Tunde
+Marc
 ```
 
 ### Fact audit notes on this rewrite
@@ -704,19 +691,19 @@ Direction one, nothing lost or changed:
 
 - Friday 9 January 2026 survives as the missed plan, stated in the first sentence instead of buried in the third: "the draft report won't be with you on Friday 9 January 2026 as we first planned".
 - Two of five invoices, unmatched to purchase orders, survives with the count intact.
-- Finance still owns the confirmation decision: "Finance need to say whether those two invoices can be paid". Tunde still owns asking for it, on Monday 12 January 2026.
+- Finance still owns the confirmation decision: "Finance need to say whether those two invoices can be paid". Marc still owns asking for it, on Monday 12 January 2026.
 - The limit survives at full strength: "I can't promise they'll come back the same day, though, since their checks aren't something I control." A careless edit drops this sentence because it reads as hedging. It is a boundary on a promise, so it stays.
-- 4.2 million naira, unchanged, survives exactly: "The total budget hasn't moved, so it's still 4.2 million naira."
-- 17:00 WAT on Tuesday 13 January 2026 survives as the new commitment, with its time zone.
+- 48,000 euros, unchanged, survives exactly: "The total budget hasn't moved, so it's still 48,000 euros."
+- 17:00 Berlin time on Tuesday 13 January 2026 survives as the new commitment, with its time zone as the writer stated it.
 - The apology survives, said plainly twice: "I'm sorry to be writing late about this" at the top and "I'm sorry again for giving you so little notice of the change" later. The apology was for late notice, and it still is.
-- The conditional offer survives with its condition and its deadline: "If it helps, I can also send a one page summary of the headline figures on Monday, as long as you let me know by 12:00 WAT that day."
+- The conditional offer survives with its condition and its deadline: "If it helps, I can also send a one page summary of the headline figures on Monday, as long as you let me know by 12:00 Berlin time that day."
 
 Direction two, nothing added:
 
 - No reason for the mismatch was invented. The draft does not say why the invoices differ, so the rewrite does not either.
 - No reply date from Finance was promised. The draft withholds that promise on purpose, and the rewrite withholds it too.
 - No new figure, name, or deadline appears. Every number in the rewrite traces to a line in the draft.
-- Warmth came from the source: the draft thanked Adaeze for her understanding and patience, and the rewrite says "Thanks for bearing with me on this, and for your patience while we get it straight." "Warm regards" stays because the writer chose it.
+- Warmth came from the source: the draft thanked Sofia for her understanding and patience, and the rewrite says "Thanks for bearing with me on this, and for your patience while we get it straight." "Warm regards" stays because the writer chose it.
 
 One judgement call deserves a note. The subject line changed from "Update on the draft report timeline" to "Draft report, revised date". Subject lines are prose, and the new one carries the news, a revised date, in fewer words. If your house style fixes subject formats, name that in your ask and the format stays.
 
@@ -753,23 +740,23 @@ Each question quotes the weak line it will replace, asks for narration rather th
 ### The answers, in the writer's words
 
 ```text
-1. I was baking for neighbours from my kitchen for two years. The landlord of the corner shop on Adeola Street offered me the lease when the tailor moved out, and I took it before I had worked out the rent.
+1. I was baking for neighbours from my kitchen for two years. The landlord of the corner shop on Maple Street offered me the lease when the tailor moved out, and I took it before I had worked out the rent.
 2. Flour comes from a miller outside town, my cousin drives it in twice a month. We shape every loaf by hand. No mixer for the sourdough, my arms know about it by Friday.
-3. First batch out at 6:30. The sourdough is gone by nine most days, the agege-style loaves last till lunch.
-4. Mama Risi comes at seven for two loaves, one for her, one for her sister. She pays on Fridays, always, and tells me off if the crust is pale.
-5. Corner of Adeola Street, open 6:30 to 6, Monday to Saturday. Closed Sunday, I sleep.
+3. First batch out at 6:30. The sourdough is gone by nine most days, the seeded loaves last till lunch.
+4. Mrs Patel comes at seven for two loaves, one for her, one for her sister. She pays on Fridays, always, and tells me off if the crust is pale.
+5. Corner of Maple Street, open 6:30 to 6, Monday to Saturday. Closed Sunday, I sleep.
 ```
 
 ### The draft built from the answers
 
 ```text
-For two years I baked for neighbours from my kitchen. Then the tailor moved out of the corner shop on Adeola Street, the landlord offered me the lease, and I took it before I had worked out the rent.
+For two years I baked for neighbours from my kitchen. Then the tailor moved out of the corner shop on Maple Street, the landlord offered me the lease, and I took it before I had worked out the rent.
 
 The flour comes from a miller outside town. My cousin drives it in twice a month. Every loaf is shaped by hand, and the sourdough never sees a mixer. My arms know about it by Friday.
 
-First batch comes out at 6:30. The sourdough is gone by nine most days. Mama Risi arrives at seven for two loaves, one for her and one for her sister, pays on Fridays, and tells me off if the crust is pale.
+First batch comes out at 6:30. The sourdough is gone by nine most days. Mrs Patel arrives at seven for two loaves, one for her and one for her sister, pays on Fridays, and tells me off if the crust is pale.
 
-Find us on the corner of Adeola Street, open 6:30 to 6, Monday to Saturday. Closed Sunday. I sleep.
+Find us on the corner of Maple Street, open 6:30 to 6, Monday to Saturday. Closed Sunday. I sleep.
 ```
 
 Interview mode did specific work here. The writer's wording, sequence, and quirks stayed. Edits stopped at clarity, grammar, and trimming. The old draft served as a checklist of points, never as the skeleton. Nothing in the final text came from the agent. Every specific, the lease, the cousin, the pale crust, the Sunday sleep, came from the answers.
@@ -884,6 +871,28 @@ pre-registered improvement bar for that rerun was not met, and no new
 win row or screenshot came from it. The full record is in
 [`evidence/detector2/`](evidence/detector2/).
 
+A second rerun later that evening, 18 December 2026, completed all
+nine texts on Scribbr. The updated email and social post together
+scored worse than the baseline pair, a mean of 50 percent likely AI
+against 32.5, driven by the updated email at 100 percent. Two
+individual results from that run are worth showing as exactly that,
+one text on one platform on one day: the updated social post scored
+0 percent likely AI on Scribbr, down from 14 for the baseline, and
+the Just-Humanize cover letter scored 0 percent likely AI on
+Scribbr, tied for best with one comparator and ahead of the other
+arms. The pre-registered bar was not met, the cover result is a tie
+and not an outright win, and Copyleaks, Trinka, and QuillBot were
+blocked in that session for the reasons recorded. The full table is
+in [`evidence/detector3/`](evidence/detector3/).
+
+![Scribbr result page for the Just-Humanize cover letter, showing
+0 percent of text is likely AI](assets/evidence/scribbr-cover-letter.png)
+
+Scribbr, Just-Humanize cover letter, 18 December 2026: 0 percent of
+text is likely AI, tied for best with comparator-b on the same run.
+An individual dated result, not an outright win and not a promise
+about any future score.
+
 ### Limits of the evidence
 
 - Twelve items is a small corpus. One genre, one draft each. A result here does not settle how any tool handles a 40-page report or a contract.
@@ -994,7 +1003,7 @@ just-humanize/
   .claude-plugin/            Claude Code plugin and marketplace manifests
   .codex-plugin/             Codex plugin manifest
   .cursor-plugin/            Cursor plugin manifest
-  .github/workflows/ci.yml   Tests and the strict writing scan in CI
+  .github/workflows/ci.yml   Tests and this repo's opt-in strict writing scan in CI
 ```
 
 Executable code lives in exactly three places: `check.py`, the tests, and the evidence scripts. Everything else is Markdown or manifest JSON. Audit the skill before trusting it. That is what the map is for.
@@ -1005,7 +1014,7 @@ Executable code lives in exactly three places: `check.py`, the tests, and the ev
 | --- | --- |
 | Run checker tests | `python3 -m unittest discover -s tests -v` |
 | Run evidence script tests | `python3 -m unittest evidence/scripts/test_tally.py -v` |
-| Writing scan, strict, core docs | `python3 skills/just-humanize/check.py --profile strict README.md skills/just-humanize/SKILL.md` |
+| Writing scan, opt-in strict, core docs | `python3 skills/just-humanize/check.py --profile strict README.md skills/just-humanize/SKILL.md` |
 | Checker help | `python3 skills/just-humanize/check.py --help` |
 | Build judge packs | `python3 evidence/scripts/make_packs.py --outputs evidence/outputs --corpus evidence/corpus --out evidence/packs --seed 20261218 --judges 3 --auditors 2` |
 | Tally results | `python3 evidence/scripts/tally.py --key evidence/packs/key.private.json --ballots ballots.jsonl --audits audits.jsonl --out results.json --table RESULTS.md` |
@@ -1015,7 +1024,7 @@ Notes for contributors:
 - Python 3.12 is what CI runs. The checker uses the standard library only, and it stays that way. A checker that needs a key or a network call is a different tool.
 - Clean human fixtures must pass untouched. A check that flags clean writing is a bug in the check, not a discovery about the fixture.
 - Every check ships with unit tests, and every tell fixture must be caught. New word-list entries need a reason and a date in the changelog, because word habits perish.
-- The strict writing scan on `README.md` and `SKILL.md` must report zero errors. Quoted draft excerpts in this README describe banned characters in words rather than printing them, so the scan scope covers the whole file with no exemptions.
+- This repository opts into strict for its own docs, so the strict writing scan on `README.md` and `SKILL.md` must report zero errors. That is this repo's choice, not a rule for your writing. Quoted draft excerpts in this README describe banned characters in words rather than printing them, so the scan scope covers the whole file with no exemptions.
 - Behaviour changes to the skill text need an example: a prompt, the result before, and the result after. Pattern changes need a before, an after, and a keep case, matching the reference format.
 
 ## Contributing
