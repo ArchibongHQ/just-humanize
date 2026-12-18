@@ -7,11 +7,13 @@ rewrites. Corpus texts written for this test were submitted to free
 detector platforms. No signup, no payment, no verification codes, no
 text trimmed.
 
-45 of 75 tests completed. Scribbr, ZeroGPT, and Copyleaks each scored
-all 15 texts. Trinka was capped at 0 of 10 sessions remaining today
-and QuillBot reported no free scans left today, so those 30 tests are
-recorded as blocked with the reason, in the order they would have run.
-Raw rows are in `detector-results.csv` in this folder.
+48 of 75 tests completed. Scribbr, ZeroGPT, and Copyleaks each scored
+all 15 texts. A later run in a Chrome browser session on 18 December
+2026 added three QuillBot scores before its free scan cap stopped
+the run, and Trinka returned a site error on every submission there
+while its counter stayed at 10 of 10 sessions remaining. The other
+27 tests are recorded as blocked with the reason. Raw rows are in
+`detector-results.csv` in this folder.
 
 Scores below are percent AI, exactly as each platform showed them.
 Lower is more human.
@@ -40,12 +42,27 @@ Lower is more human.
 | 15 work email | 100 | 100 | 100 | 100 | 100 |
 | 16 resume sections | 0 | 0 | 100 | 100 | 100 |
 
+## QuillBot, percent AI, partial
+
+Only the three Just-Humanize rewrites were scored, in a Chrome
+browser session, before the free scan cap stopped the run. Each score is
+identical to the Scribbr score for the same text. No original,
+one-line, or comparator text was scored on QuillBot, so the win bar
+cannot be evaluated on this platform.
+
+| Item | Just-Humanize |
+| --- | ---: |
+| 14 official letter | 40 |
+| 15 work email | 100 |
+| 16 resume sections | 17 |
+
 ## Blocked platforms
 
-- Trinka: capped, 0 of 10 sessions remaining today. All 15 texts
-  untested.
-- QuillBot: capped, no free scans left today. All 15 texts untested,
-  resume texts first in the recorded order.
+- Trinka: site error on every submission in a Chrome browser session,
+  with the counter unchanged at 10 of 10 sessions remaining. All 15
+  texts untested.
+- QuillBot: free scan cap reached after the three scans above. The
+  other 12 texts are untested.
 
 ## Win bar verdict
 
@@ -65,7 +82,11 @@ of the same item. A tie is not a win.
 - Work email: no win on any completed platform. Just-Humanize scored
   100 on all three, behind both comparators on Scribbr and behind
   comparator-b on ZeroGPT.
-- Trinka and QuillBot: untested, capped. No verdict.
+- QuillBot: no verdict. Only the Just-Humanize rewrites were scored
+  (official letter 40, work email 100, resume sections 17, each
+  identical to Scribbr), with no comparator scores, so the win bar
+  is unevaluable. The work email score of 100 is not a win.
+- Trinka: untested, site error on every submission. No verdict.
 
 Two wins from nine genre and platform pairs tested. That is the whole
 result, and it supports no overall claim. Detectors disagree with
