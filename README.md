@@ -25,7 +25,7 @@
 
 ## The short version
 
-You paste a draft that sounds like a model wrote it. The agent works out who the reader is and what the piece must do. It lists every fact, number, date, promise, caveat, and condition in the draft, with the strength each one carries. Then it writes a fresh draft from that list, checks the result sentence by sentence in both directions, and runs a mechanical checker over the final text.
+You paste a draft that sounds like a model wrote it. The agent works out who the reader is and what the piece must do. It lists every fact, number, date, promise, caveat, and condition in the draft, with the strength each one carries. Then it rewrites inside the draft's own skeleton, point first and sign-off last, checks the result sentence by sentence in both directions, and runs a mechanical checker over the final text.
 
 Nothing gets added. A fact that is not in your draft, your notes, or your answers never enters the rewrite, however true or helpful it sounds. Nothing gets quietly strengthened either. "Could help" stays "could help". A plan stays a plan. "We will email you" keeps its "we".
 
@@ -65,7 +65,7 @@ Use Just-Humanize to rewrite this email. Keep every date, number, and promise ex
 [paste your draft]
 ```
 
-You get the rewritten text back. On a piece over about 100 words, the reply ends with one line starting "Shorter option:", which names what could still be cut and how many words that would save. The shorter version is offered, never applied, until you choose it.
+You get the rewritten text back. Safe cuts are already made in it. Ask for a shorter option if you want one; it names what would go, and it is applied only if you choose it.
 
 Want to see the working? Ask for it:
 
@@ -275,7 +275,7 @@ The skill picks the mode from what you hand it. When two modes fit, it prefers t
 
 | Mode | Use it when | Exact ask to copy | What you get back |
 | --- | --- | --- | --- |
-| Rewrite | You have a draft with its facts present and the tone is wrong | "Use Just-Humanize to rewrite this draft. Keep every fact, number, date, and promise at the same strength." | The final text. Notes on what changed only if you ask for them. A "Shorter option:" line on pieces over about 100 words |
+| Rewrite | You have a draft with its facts present and the tone is wrong | "Use Just-Humanize to rewrite this draft. Keep every fact, number, date, and promise at the same strength." | The final text. Notes on what changed, or a shorter option, only if you ask for them |
 | Rewrite with audit shown | You want proof nothing moved | "Use Just-Humanize to rewrite this draft and show the fact ledger and the fact audit." | The final text, the ledger, and the sentence by sentence audit |
 | Review only | You want findings, not new text | "Use Just-Humanize in review only mode on this text. Change nothing." | Passages worth changing, strongest first, each with the pattern name and the direction of the fix, plus fact risks and what to protect |
 | Interview | The draft is thin and generic, and you can answer questions | "Use Just-Humanize in interview mode. Ask me what you need, then draft from my answers." | Up to five numbered questions, each quoting the weak line it replaces. After your answers, a draft built from your wording |
@@ -285,7 +285,7 @@ The skill picks the mode from what you hand it. When two modes fit, it prefers t
 | Embedded | Another task needs the text as one part of its work | "Use Just-Humanize for the pull request description in this task. Return only the finished text." | Only the finished text, in the shape the host task expects. No preamble, no change list |
 | Voice matching | You have a sample of your own writing | "Use Just-Humanize to rewrite this in my voice. Sample: [paste sample]. Draft: [paste draft]." | A rewrite matched to the sample's habits, with no fact taken from the sample |
 | Profile named | One profile fits the piece better than the default | "Use Just-Humanize with the technical profile on this page." | The rewrite under that profile's rules. See [Profiles](#profiles) |
-| Shorter option taken | The reply offered a shorter version and you want it | "Write the shorter option in full." | The shorter version, written out, with the fact audit run again on the cut text |
+| Shorter option taken | You asked for a shorter version and want it written out | "Write the shorter option in full." | The shorter version, written out, with the fact audit run again on the cut text |
 | Leave it alone check | You are not sure the text needs work at all | "Use Just-Humanize to check whether this needs changes. If it does not, say so and return it unchanged." | Either the original back unchanged, with that stated plainly, or the edit |
 
 A few usage notes that save a round trip:
@@ -429,9 +429,9 @@ The draft is scanned against the 38 patterns in [the pattern library](#the-patte
 
 Paragraph shape counts as well as sentences. A contrast split across two sentences, three parallel examples, or the same closer after every section is the same tell at a larger scale.
 
-### Step 3: a fresh draft from the ledger
+### Step 3: a rewrite inside the skeleton
 
-The agent does not patch your draft sentence by sentence. A patched draft keeps the old sentence shapes, and the shapes are half the tell. It reads the draft, builds the ledger, puts the draft aside, and writes the piece from the ledger in your voice or the genre's register.
+The agent keeps the genre skeleton and each paragraph's job, point first and sign-off last, and rewrites the wording inside it from the ledger, in your voice or the genre's register.
 
 Your own wording is kept where exactness matters: names, terms the reader uses, quoted speech, and the wording of commitments and conditions, where exact words carry meaning.
 
@@ -471,9 +471,9 @@ Eyes miss the small stuff, so the final text is swept against the lists in `refe
 
 Where the checker ships with the install, the agent runs it on the final text and fixes what it flags before returning the text. In strict, work, and technical profiles the banned-character count must be zero.
 
-### Step 7: the shorter-option check
+### Step 7: a shorter option, when you ask for one
 
-This runs on every piece over about 100 words, in rewrite, interview, notes, and brief modes. The final text stays as it is. The shorter option is offered, never applied, until you choose it.
+Safe cuts are already in the rewrite. A shorter option is offered only when you ask for one, and applied only if you choose it.
 
 Paragraphs are tested one at a time. Hide one, reread what remains, and ask what is gone: a fact, a promise, a decision, the point itself? If the answer is nothing, that paragraph can go. Common candidates, in order:
 
@@ -482,7 +482,7 @@ Paragraphs are tested one at a time. Hide one, reread what remains, and ask what
 - A passage that duplicates another. Whichever does it better stays.
 - A second line of argument with legs of its own. It belongs in a reply, a follow-up, or a separate piece.
 
-Proof and stakes are off limits. examples, figures, promises, and the disclosure that earns trust. Words are counted, never estimated from feel. At roughly a quarter of the piece or beyond, the option is presented with the cuts named, any fact a cut would strand noted, and a home suggested for that fact. Below that, the piece is reported as tight already. Under about 100 words, the check is skipped.
+Proof and stakes are off limits. examples, figures, promises, and the disclosure that earns trust. Words are counted, never estimated from feel. The option is presented with the cuts named, any fact a cut would strand noted, and a home suggested for that fact.
 
 When you choose the shorter option, that version is written in full and the fact audit runs on it again, because cuts are where caveats get lost.
 
