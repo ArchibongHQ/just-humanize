@@ -7,9 +7,13 @@ the reader came for, and borrow register from the other only where it
 helps.
 
 Two rules hold in every pack. Genre conventions are not tells: a list in
-release notes, warmth in a support reply, a sign-off in a letter, and
-fragments in chat are normal and stay. And no pack licenses a new fact.
-Enthusiasm, warmth, and polish all stop at the edge of the source.
+release notes, a sign-off in a letter, and fragments in chat are normal
+and stay. And no pack licenses a new fact. No pack licenses a warm move
+the source does not make, either: warmth in a support reply stays only
+when the source is warm, with the same object, count, and strength. A
+genre that usually runs warm is not permission to invent thanks, a
+sorry, a welcome, or encouragement. Enthusiasm, warmth, and polish all
+stop at the edge of the source.
 
 | Pack | Point goes | Default profile |
 |---|---|---|
@@ -40,8 +44,10 @@ only read the first three lines.
 - Cold email: a reason for choosing this person that only the source could supply,
   plus a single ask. Skip "I hope this email finds you well" and skip
   praise of their company that anyone could have written.
-- Protect: the writer's relationship with the reader. Warmth once,
-  plainly. A real thank-you names what the person did.
+- Protect: the writer's relationship with the reader. Warmth the
+  source already has stays once, plainly, toward the same object. A
+  real thank-you names what the person did. No thank-you is invented
+  because email usually has one.
 - Traps: the staged opener, the restating closer, hedge stacks around a
   clear request, and the chat-residue sign-off. A plain sign-off with the
   writer's name is normal and stays.
@@ -54,8 +60,13 @@ happens next, in that order.
 - Answer first. If the answer is no, say no early and kindly, with the
   reason and any alternative the source actually offers.
 - Name the actor, above all for faults. "We charged you twice and have
-  refunded the extra charge" beats any passive version. An apology names
-  the specific harm, once, without grovelling or blaming the reader.
+  refunded the extra charge" beats any passive version. The product,
+  the company, the team, and the writer are different actors; first
+  person appears only where the source speaker acts. An apology the
+  source makes names the specific harm, at the same count and
+  intensity, without grovelling or blaming the reader. No source
+  apology means no apology in the reply, and thanks for patience never
+  becomes sorry for the wait.
 - Give the next step, who owns it, and when the reader will hear more.
   Dates and amounts come from the source only. If the source has no date,
   flag the gap instead of promising one.
@@ -74,8 +85,10 @@ Job: help a defined reader see a concrete outcome and take one next step.
 - The outcome first, then how it happens, then the proof. Proof is a
   number, a name, or a mechanism from the source. Praise with nothing
   under it is cut, however good it sounds.
-- Enthusiasm is allowed and often right. It attaches to specific claims,
-  not to the whole piece. One call to action, stated once clearly, may
+- Enthusiasm the source already has is kept, attached to the specific
+  claims it was attached to, not spread over the whole piece. The pack
+  does not license new enthusiasm, a new benefit, or a warmer promise
+  than the source makes. One call to action, stated once clearly, may
   repeat at the end of a long piece.
 - Comparisons name what is compared and on what measure. Rankings and
   ties survive the edit exactly. A claim the source hedges stays hedged.
@@ -221,9 +234,10 @@ Job: a fast, clear message between people who share context.
   emphatic stops can all be normal here. Leave informal text alone when
   it is already human. Act only when two unrelated problems appear
   together or a chat wrapper has slipped in, and fix just that passage.
-- Keep anger, humour, and bluntness at the strength the writer chose.
-  Politeness is added only where the relationship needs it and the writer
-  would want it.
+- Keep anger, humour, warmth, and bluntness at the strength the writer
+  chose, toward the same object. Politeness and warmth are rephrased
+  only where the source already has them; the pack never adds a warm
+  move the source does not make.
 - A plain "let me know" with a deadline or condition is normal speech.
   It stays.
 - Traps: over-editing, formal transitions in a casual thread, exclamation
