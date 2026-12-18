@@ -133,6 +133,34 @@ TRAIT_WORDS = (
 ).split()
 EVIDENCE_MARKERS = ("for example", "for instance", "such as")
 
+# Genre round 2 flags: official, email, and resume patterns that can be
+# checked mechanically. Every one is a warning in every profile (see
+# severity_for): form varies by country and house style, so the writer
+# decides. None of them scores authorship, readability, or keyword match.
+CEREMONIAL_OPENERS = (
+    r"i hope this (?:email|letter|message) finds you well",
+    r"i hope you are well",
+    r"i wanted to reach out",
+    r"i am reaching out to you today",
+)
+WIND_UP_OPENERS = (
+    r"please be advised that",
+    r"it is important to note that",
+    r"kindly note that",
+    r"i am writing to inform you that",
+    r"please note that",
+)
+VAGUE_SUBJECTS = frozenset((
+    "quick question", "update", "hello", "hi", "following up",
+    "checking in", "important matter", "official letter",
+    "regarding the above",
+))
+VAGUE_SUBJECT_PHRASES = (
+    "quick question", "following up", "checking in", "important matter",
+    "official letter", "regarding the above",
+)
+DUTY_BULLET_OPENERS = ("responsible for", "duties include", "tasked with")
+
 CHAT_RESIDUE = (
     "as an ai", "as a language model", "i cannot browse",
     "i can't browse", "my training data", "my knowledge cutoff",
@@ -490,6 +518,130 @@ def check_text(text, profile=DEFAULT_PROFILE):
                     "trait cluster with no number or example nearby: %s; "
                     "show the proof or cut the claim" % ", ".join(traits),
                     at if at >= 0 else None)
+
+
+    # Genre flags, warn only. Quoted examples are masked in vocab, so a
+    # passage discussing a formula is not charged with using it.
+    for pattern in CEREMONIAL_OPENERS:
+        for match in re.finditer(pattern, vocab, flags=re.I):
+            add("ceremonial-opener", line_of(vocab, match.start()),
+                "ceremonial opener delays the point and wastes the "
+                "preview line: %s" % match.group(0), match.start())
+    for pattern in WIND_UP_OPENERS:
+        for match in re.finditer(r"(?im)^[ \t]*" + pattern + r"\b",
+                                 vocab):
+            at = match.end() - len(match.group(0).strip().split(" that")[0])
+            add("wind-up-opener", line_of(vocab, match.start()),
+                "wind-up opener announces instead of stating: %s; put "
+                "the decision or fact first"
+                % " ".join(match.group(0).split())[-60:], match.start())
+
+    # Vague subject, only where a Subject line is present. A specific
+    # subject names topic and action; genre words alone name neither.
+    for match in re.finditer(r"(?im)^[ \t]*subject:[ \t]*(.+)$", vocab):
+        subject = match.group(1).strip().strip(".").lower()
+        words = WORD_RE.findall(subject)
+        if subject in VAGUE_SUBJECTS or len(words) <= 1 or any(
+                phrase in subject for phrase in VAGUE_SUBJECT_PHRASES):
+            add("vague-subject", line_of(vocab, match.start()),
+                "subject names no topic or action: %s; frontload both, "
+                "with a date where a reply date matters"
+                % match.group(1).strip()[:60], match.start())
+
+    # Repeated sorry. One clear apology where the source apologises is
+    # enough; a stack usually means status and repair are missing.
+    sorries = [m.start() for m in re.finditer(
+        r"(?:^|[.!?]\s+)sorry\b|\b(?:i am|i'm|we are|we're) "
+        r"(?:so |really |very )?sorry\b", low, flags=re.M)]
+    if len(sorries) > 2:
+        add("repeated-sorry", line_of(vocab, sorries[0]),
+            "%d sorries; keep one at source strength and put the rest "
+            "of the work into responsibility, repair, and update time"
+            % len(sorries), sorries[0])
+
+    # Resume bullets: duty openers and repeated opening verbs.
+    # Consecutive bullet lines are one list, as under one role. Bullets
+    # scattered through a document are structure, not a resume list.
+    bullet_groups = []
+    group = []
+    for number, raw_line in enumerate(vocab.split("\n"), start=1):
+        bullet = re.match(r"\s*(?:[-*+]|\d+[.)])\s+(.+)$", raw_line)
+        if not bullet:
+            # An indented line is a wrapped bullet continuing, not a
+            # new list. Blank lines and flush prose end the list.
+            if group and not re.match(r"[ \t]+\S", raw_line):
+                bullet_groups.append(group)
+                group = []
+            continue
+        body = bullet.group(1).strip()
+        body_low = body.lower()
+        if any(body_low.startswith(opener) for opener in DUTY_BULLET_OPENERS):
+            add("duty-bullet-opener", number,
+                "bullet opens with a duty label, not the work: %s; "
+                "lead with the verb, scope, and result" % body[:60])
+            continue
+        first = WORD_RE.findall(body_low)
+        if first and first[0] not in (
+                "protect", "traps", "the", "a", "an", "it", "no", "if",
+                "this", "that", "you", "we", "i", "when", "where", "for",
+                "in", "on", "to", "with", "and", "or", "but", "not"):
+            group.append((number, first[0]))
+    if group:
+        bullet_groups.append(group)
+    for group in bullet_groups:
+        for verb, count in Counter(v for _, v in group).items():
+            if count >= 3:
+                line = next(n for n, v in group if v == verb)
+                add("repeated-bullet-verbs", line,
+                    "%d bullets in one list open with '%s'; vary the verb "
+                    "to match the work, at true ownership strength"
+                    % (count, verb))
+
+    # Trait stack in a summary or objective section, even beside a
+    # number elsewhere: the summary itself must carry proof.
+    for match in re.finditer(
+            r"(?im)^[ \t#]*(?:summary|profile|personal statement|objective)"
+            r"[ \t]*:?[ \t]*$", vocab):
+        rest = vocab[match.end():match.end() + 700].strip()
+        section = rest.split("\n\n", 1)[0].lower()
+        traits = [word for word in TRAIT_WORDS
+                  if re.search(r"\b" + re.escape(word) + r"\b", section)]
+        if len(traits) >= 3:
+            add("summary-trait-stack", line_of(vocab, match.start()),
+                "summary stacks traits with no proof in the summary "
+                "itself: %s; show role, stage, and a proven result"
+                % ", ".join(traits), match.start())
+
+    # Bare numeric date that reads two ways across borders. A part over
+    # 12 settles the order, and a full month name settles it too, so
+    # only the truly ambiguous form warns. Never auto-rewritten.
+    for match in re.finditer(
+            r"\b(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})\b", vocab):
+        first, second = int(match.group(1)), int(match.group(2))
+        if 1 <= first <= 12 and 1 <= second <= 12 and first != second:
+            add("ambiguous-numeric-date", line_of(vocab, match.start()),
+                "numeric date %s reads day first in some countries and "
+                "month first in others; write the month in words if "
+                "the reader may differ" % match.group(0), match.start())
+
+    # Salutation and close as a matched pair. Systems differ, so this
+    # warns for a writer check of country and form, never a rewrite.
+    greeting = re.search(r"(?im)^[ \t]*dear\s+([^,\n:]{1,40})[, :]", vocab)
+    close = re.search(r"(?im)^[ \t]*yours\s+(sincerely|faithfully)\b", vocab)
+    if greeting and close:
+        name = greeting.group(1).strip().lower()
+        unnamed = name in ("sir", "madam", "sir or madam", "madam or sir",
+                           "hiring manager", "hiring team")
+        if unnamed and close.group(1).lower() == "sincerely":
+            add("salutation-close-mismatch", line_of(vocab, close.start()),
+                "unnamed greeting with Yours sincerely; in systems that "
+                "pair them, unnamed takes Yours faithfully. Check the "
+                "country and form", close.start())
+        elif not unnamed and close.group(1).lower() == "faithfully":
+            add("salutation-close-mismatch", line_of(vocab, close.start()),
+                "named greeting with Yours faithfully; in systems that "
+                "pair them, a named person takes Yours sincerely. Check "
+                "the country and form", close.start())
 
     # Paragraph length uniformity: four or more full paragraphs landing
     # at near the same length reads as rhythm by rule. Short greetings,

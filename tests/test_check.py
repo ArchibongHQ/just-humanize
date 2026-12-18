@@ -460,5 +460,140 @@ class UserAgnosticTests(unittest.TestCase):
                           word)
 
 
+class GenreRound2Tests(unittest.TestCase):
+    """Official, email, and resume flags. All warn only in work."""
+
+    def assert_warns(self, text, name):
+        found = [f for f in findings(text, "work") if f["check"] == name]
+        self.assertTrue(found, name)
+        self.assertTrue(all(f["severity"] == "warning" for f in found))
+
+    def test_ceremonial_email_opener_flagged(self):
+        self.assert_warns(
+            "Subject: Roster for June\n\nHi Mateusz,\n\n"
+            "I hope this email finds you well. The roster is attached.",
+            "ceremonial-opener")
+
+    def test_plain_email_opener_quiet(self):
+        text = ("Subject: June roster, approval by Friday\n\n"
+                "Hi Mateusz, the June roster is attached for approval.")
+        self.assertNotIn("ceremonial-opener", checks(text, "work"))
+
+    def test_vague_subject_flagged_only_when_subject_present(self):
+        self.assert_warns("Subject: Quick question\n\nCan we move the call?",
+                          "vague-subject")
+        self.assert_warns("Subject: Official letter regarding important matter\n\nText.",
+                          "vague-subject")
+        self.assertNotIn("vague-subject",
+                         checks("Quick question about the 40,000 yen invoice.", "work"))
+
+    def test_specific_subject_quiet(self):
+        text = "Subject: Invoice 184,000 yen, payment date needed\n\nPlease confirm."
+        self.assertNotIn("vague-subject", checks(text, "work"))
+
+    def test_repeated_sorry_flagged_over_two(self):
+        text = ("Sorry the 1,840 rand refund is late. Sorry for the wait. "
+                "We are sorry it took two calls. The refund lands Friday.")
+        self.assert_warns(text, "repeated-sorry")
+
+    def test_one_or_two_sorries_quiet(self):
+        text = "Sorry the refund is late. We are sorry it took two calls."
+        self.assertNotIn("repeated-sorry", checks(text, "work"))
+
+    def test_responsible_for_bullet_flagged(self):
+        text = "- Responsible for the weekly rota for 18 staff in Accra.\n- Trained 6 staff."
+        self.assert_warns(text, "duty-bullet-opener")
+
+    def test_verb_bullet_quiet(self):
+        text = "- Built the weekly rota for 18 staff in Accra.\n- Trained 6 staff."
+        self.assertNotIn("duty-bullet-opener", checks(text, "work"))
+
+    def test_trait_stack_in_summary_flagged(self):
+        text = ("Summary\n\nDedicated, passionate, hardworking and "
+                "detail-oriented coordinator seeking a new challenge.")
+        self.assert_warns(text, "summary-trait-stack")
+
+    def test_summary_with_proof_quiet(self):
+        text = ("Summary\n\nClinic coordinator, four years, rota for "
+                "18 staff, missed appointments down from 14 to 9 percent.")
+        self.assertNotIn("summary-trait-stack", checks(text, "work"))
+
+    def test_repeated_bullet_opening_verbs_flagged(self):
+        text = ("- Managed the front desk in Pune.\n"
+                "- Managed bookings for 3 clinics.\n"
+                "- Managed payments of 120,000 rupees a month.")
+        self.assert_warns(text, "repeated-bullet-verbs")
+
+    def test_varied_bullet_verbs_quiet(self):
+        text = ("- Ran the front desk in Pune.\n"
+                "- Booked visits for 3 clinics.\n"
+                "- Reconciled payments of 120,000 rupees a month.")
+        self.assertNotIn("repeated-bullet-verbs", checks(text, "work"))
+
+    def test_ambiguous_numeric_date_flagged(self):
+        self.assert_warns("Payment of 2,400 cedis is due on 03/04/2027.",
+                          "ambiguous-numeric-date")
+
+    def test_unambiguous_and_full_dates_quiet(self):
+        for stamp in ("13/04/2027", "04/13/2027", "3 April 2027",
+                      "April 3, 2027", "2027-04-03"):
+            text = "Payment of 2,400 cedis is due on %s." % stamp
+            self.assertNotIn("ambiguous-numeric-date", checks(text, "work"), stamp)
+
+    def test_salutation_close_mismatch_flagged_both_ways(self):
+        self.assert_warns(
+            "Dear Sir or Madam,\n\nThe fee is 900 shillings.\n\nYours sincerely,\nAmina",
+            "salutation-close-mismatch")
+        self.assert_warns(
+            "Dear Ms Okafor,\n\nThe fee is 900 shillings.\n\nYours faithfully,\nAmina",
+            "salutation-close-mismatch")
+
+    def test_matched_salutation_close_quiet(self):
+        for text in (
+                "Dear Sir or Madam,\n\nThe fee is due.\n\nYours faithfully,\nAmina",
+                "Dear Ms Okafor,\n\nThe fee is due.\n\nYours sincerely,\nAmina",
+                "Dear Kenji,\n\nThe fee is due.\n\nSincerely yours,\nMarta"):
+            self.assertNotIn("salutation-close-mismatch", checks(text, "work"), text)
+
+    def test_wind_up_official_opener_flagged(self):
+        self.assert_warns(
+            "Please be advised that the office in Wellington closes on 3 April 2027.",
+            "wind-up-opener")
+        self.assert_warns(
+            "It is important to note that the fee is 450 dollars.",
+            "wind-up-opener")
+
+    def test_decision_first_official_quiet(self):
+        text = "The Wellington office closes on 3 April 2027. Staff move to Hamilton."
+        self.assertNotIn("wind-up-opener", checks(text, "work"))
+
+    def test_genre_flags_never_error_in_work(self):
+        text = ("Subject: Update\n\nDear Sir or Madam,\n\n"
+                "I hope this email finds you well. Please be advised that "
+                "payment is due on 03/04/2027. Sorry. Sorry. Sorry.\n\n"
+                "Yours sincerely,\nAmina")
+        found = findings(text, "work")
+        self.assertTrue(found)
+        self.assertTrue(all(f["severity"] == "warning" for f in found))
+
+    def test_sorry_discussed_not_apologised_quiet(self):
+        text = ("One sorry is enough. Repeated sorry is a signal. "
+                "Sorry or thanks, counted, tells you about the thread.")
+        self.assertNotIn("repeated-sorry", checks(text, "work"))
+
+    def test_non_consecutive_bullets_quiet(self):
+        text = ("- Protect: the dates.\nSome prose between lists.\n"
+                "- Protect: the amounts.\nMore prose here.\n"
+                "- Protect: the names.")
+        self.assertNotIn("repeated-bullet-verbs", checks(text, "work"))
+
+    def test_wrapped_bullets_still_one_list(self):
+        text = ("- Managed the front desk in Pune and the\n"
+                "  morning rota for 9 drivers.\n"
+                "- Managed bookings for 3 clinics.\n"
+                "- Managed payments of 120,000 rupees a month.")
+        self.assert_warns(text, "repeated-bullet-verbs")
+
+
 if __name__ == "__main__":
     unittest.main()
