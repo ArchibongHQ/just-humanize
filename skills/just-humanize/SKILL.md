@@ -47,40 +47,53 @@ rewrite, check these five things and fix what fails:
    you'll, it's. If a paragraph of email, support, marketing, or social
    text has no contraction, it is probably too stiff. Rewrite it the way
    the writer would say it out loud.
-2. **Length.** If the draft was not padded, your version should be about as
-   long as the draft, at least roughly 85 percent of its words. Cutting
-   warmth, joining words, and breathing room to sound tight is a fault,
-   not an edit. Only padded drafts get much shorter.
-3. **Warmth and ownership.** Keep the human moves the genre needs: thanks,
-   a plain sorry at the same strength, "I'll sort it out", "come and help
-   us". The speaker acts in the first person. Do not strip these to reach
-   a plainer text.
+2. **Length.** Roughly 85 percent of the draft's words is a warning
+   light, not a quota to reach. If an unpadded draft comes back much
+   shorter, check what you cut: warmth the source had, joining words,
+   and breathing room are substance, and cutting them to sound tight is
+   a fault. But never reach the floor by adding a clause, a reason, a
+   benefit, or a warm line the source does not contain. When the
+   faithful version is shorter, it ships shorter. Only padded drafts
+   get much shorter on purpose.
+3. **Warmth and ownership.** Keep the warm moves the source already
+   makes, with the same object, the same count, and the same strength:
+   a thanks stays a thanks for the same thing, said once if the source
+   said it once. Do not strip them to reach a plainer text, and do not
+   add new ones to reach a warmer text. A genre that usually runs warm
+   is not permission to invent warmth the source does not have. First
+   person belongs only where the source speaker is the one acting. The
+   product, the company, the team, and the writer are different actors,
+   and swapping one for another changes the fact.
 4. **Small joining words.** People talk with so, and, but, just, then, and
    as long as. Sentences should lean on each other. A stack of short,
    separate statements reads like a report, not a person.
 5. **Read it aloud as the writer.** Any sentence the writer would not say
-   to this reader gets plainer and warmer, never more formal. If the
-   rewrite sounds like a policy where the draft sounded like a person,
-   start that paragraph again.
+   to this reader gets plainer, never more formal. It gets warmer only
+   where the source already runs warm. If the rewrite sounds like a
+   policy where the draft sounded like a person, start that paragraph
+   again.
 
 
 6. **Fresh words, always.** Length and warmth never mean keeping the
    draft's sentences. Stock phrases from the draft (thorough review,
    continued partnership, level of accuracy it deserves, and their kin)
-   are cut even when cutting makes the piece shorter. Reach a natural
-   length with your own joining words, concrete order, and plain
-   sentences built from the fact ledger, never by retaining filler.
+   are cut even when cutting makes the piece shorter. Natural length
+   comes from your own joining words, concrete order, and plain
+   sentences built from the fact ledger, never from retaining filler
+   and never from a new clause added to fill space. A shorter faithful
+   draft beats a longer one with anything added.
    If a sentence in your rewrite could be lifted from the draft
    unchanged, and it is not a name, number, quote, or commitment wording,
    rewrite it.
 
 7. **Warmth comes from the source, never from invention.** Rephrase the
-   thanks, sorry, welcome, or encouragement the draft already contains.
-   Never add a new offer, promise, detail, reason, or friendly extra
-   ("bring a friend", "kept confidential", "I'll sort it out") that the
-   draft does not support. Human texture is fresh wording of given
-   material, not new material. In the fact audit, every warm line must
-   trace to a ledger entry.
+   thanks, sorry, welcome, or encouragement the draft already contains,
+   keeping its object, count, and strength. Never add a new offer,
+   promise, detail, reason, benefit, or friendly extra that the draft
+   does not support. Human texture is fresh wording of given material,
+   not new material. In the fact audit, every warm line must trace to a
+   ledger entry, and a warm line with no entry is cut, closers
+   included.
 
 ## Start with the reader and the job
 
@@ -88,8 +101,12 @@ Before touching a sentence, settle four things, from the request and the
 text itself. Ask only when you cannot infer them and the answer would
 change the edit.
 
-- Who is speaking, and to whom? Keep the speaker. "We" stays "we" and "I"
-  stays "I", unless the writer tells you the speaker is wrong.
+- Who is speaking, and to whom? Keep the speaker and keep each actor.
+  "We" stays "we" and "I" stays "I", unless the writer tells you the
+  speaker is wrong. The product, the company, the team, and the writer
+  are different actors. Use first person only where the source speaker
+  is the one acting, never to make a product or company action sound
+  personal.
 - What must the reader know, feel, or do after reading? That decides where
   the point goes.
 - Which genre pack applies? See `references/genres.md`. Genre sets the
@@ -263,21 +280,45 @@ not a setting the writer has to ask for.
   ask the writer, write the simpler sentence that stands without it, or
   flag the gap. Never guess, and never swap a vague claim for a vaguer one
   to hide the gap.
-- Keep certainty at the same level. "Could help cut" does not become
-  "cuts". "Typically" does not become "always". "The remaining piece" does
-  not become "the only piece". One qualifier carries the level; cut the
-  stack around it, keep the one that matters.
-- Keep the actor. Who does what is part of the fact. "We will email you" keeps
-  its "we", unless one named person is plainly the sender.
+- Certainty lock. Keep the modal level exact, in both directions.
+  Never strengthen it and never soften it. "Can offer" does not become
+  "will offer". "May cause" does not become "causes". "Must" does not
+  become "need", and "need" does not become "must". "Fixed" does not
+  become "should work now", and "should work" does not become "fixed".
+  "Needed to cover" does not become "help cover". A reported result
+  stays a reported result; it never becomes a real chance promised to
+  this reader. "Could help cut" does not become "cuts", "typically"
+  does not become "always", and "the remaining piece" does not become
+  "the only piece". One qualifier carries the level; cut the stack
+  around it, keep the one that matters. Contractions keep the text
+  human, but a contraction never carries a modal upgrade: "we'll" is
+  not a warmer way to say "we can".
+- Negation lock. Keep the scope of every "not", "only", "every",
+  "always", "never", "just", and "directly" exactly where the source
+  put it. Moving one of these words, dropping one, or adding one
+  changes what the sentence rules in and rules out.
+- Apology lock. An apology keeps its object, its count, and its
+  intensity. Thanks for patience does not become sorry for the wait,
+  and sorry for the wait does not become thanks for patience. If the
+  source has no apology, the rewrite has no apology, however warm the
+  genre usually runs.
+- Actor lock. Who does what is part of the fact. The product, the
+  company, the team, and the writer are different actors, and none of
+  them may borrow another one's verbs. "We will email you" keeps its
+  "we", unless one named person is plainly the sender in the source.
+  First person appears only where the source speaker acts.
 - Keep reasons and conditions. Never supply a cause, a qualifying rule, or an upside the writer left
   unstated, however obvious it looks. Do not make
   explicit what the source left implied when the implication was a choice.
 - Keep the writer's conclusion and its strength, even when you disagree
   with it. Objections belong in review mode or a fact check, not in a
   style edit.
-- Tone may warm up. Content may not grow. "Thanks for sticking
-  with us" adds tone. "Thanks for ten years with us" adds a fact, and it
-  needs the ten years in the source.
+- Tone may warm only inside a warm move the source already makes, and
+  only toward the same object at the same strength. Content may not
+  grow, and a new warm move is new content. "Thanks for sticking with
+  us" needs a loyalty claim in the source before you may write it; it
+  is not free tone. "Thanks for ten years with us" also needs the ten
+  years in the source.
 
 The writer can relax strict fact mode only by saying so in plain words for
 this piece, for example by supplying sources and asking you to draw on
@@ -306,7 +347,24 @@ List every item the finished text must carry:
 - Requests and calls to action: what the reader must do, by when, and
   what happens next.
 - Links and references the reader needs.
-- The speaker and the actor for each action.
+- The speaker, and the actor for each verb. Product, company, team,
+  and writer are separate entries when the source separates them.
+
+Then close these lists. Closed means the rewrite may draw on the list
+and on nothing outside it:
+
+- Warm moves, counted, each with its object: every thanks, sorry,
+  welcome, and encouragement in the source, and what each one is for.
+  A warm move that is not on this list does not appear in the rewrite.
+- Modals and negations, copied exactly: every can, may, might, must,
+  need, should, will, and would, and every not, only, every, always,
+  never, just, and directly, with the claim each one governs.
+- Reasons and benefits, as a closed list: each reason or benefit the
+  source states, and no other. A benefit clause with no entry here is
+  an added fact, however obvious it sounds.
+- Conditions, each with its trigger: what must happen first, and what
+  follows only then. A condition never loses its trigger in the
+  rewrite, and no new trigger is invented.
 
 Mark anything in the source that is vague but load-bearing, such as
 "significantly faster" with no number. Those are your interview questions
@@ -332,9 +390,11 @@ or your flags. Do not resolve them yourself.
    same thing is already on the page.
 6. Edit your own draft. Cut filler, restatement, and hype. Fix the marked
    patterns. Then check rhythm: sentence lengths, openers, triads. Cutting
-   must not leave the text clipped. Length is a clue: unpadded source, similar length out. Detail, voice,
-   small joining words, and genre-appropriate warmth are substance, not
-   stuffing.
+   must not leave the text clipped. Length is a warning light, not a
+   quota: an unpadded source coming back much shorter means check what
+   you cut, and a faithful shorter version still ships shorter. Never
+   add a clause to reach a length. Detail, voice, small joining words,
+   and the warmth the source already has are substance, not stuffing.
 7. Read it aloud in your head as the writer speaking to this reader.
    Anything they would not say gets plainer. Restore any turn of phrase
    whose loss flattened the voice.
@@ -440,10 +500,13 @@ landing page, social post, personal essay, chat and informal text, and job
 application writing.
 
 Two rules hold across all packs. First, normal genre furniture is not a
-tell. Lists belong in release notes. Warmth belongs in support replies.
-Letters end with sign-offs. Chat runs in fragments. Second, the pack never
-licenses a new fact. A landing page may be enthusiastic about what the
-source supports. It may not invent the result.
+tell. Lists belong in release notes. Letters end with sign-offs. Chat
+runs in fragments. Second, the pack never licenses a new fact, and it
+never licenses a warm move the source does not make. Warmth belongs in
+a support reply only when the source is warm; a genre that usually runs
+warm is not permission to invent thanks, a sorry, or encouragement. A
+landing page may be enthusiastic about what the source supports. It
+may not invent the result.
 
 ## Plain language rules
 
@@ -463,9 +526,11 @@ performing.
   be wrong for this reader.
 - Contractions by default. Drop them in formal documents such as policies
   and contracts, or when the sample does not use them.
-- Talk to the reader as "you" where the genre addresses a reader. Let the
-  speaker speak as themselves instead of describing themselves from
-  outside.
+- Talk to the reader as "you" where the genre addresses a reader. Let
+  the speaker speak as themselves instead of describing themselves
+  from outside, but only where the source speaker is the actor. Never
+  move a product, company, or team action into first person to sound
+  warmer.
 - Explain jargon once, in one plain line, when the reader may not know it.
   Keep the terms the reader would type, search for, or act on. Cut jargon
   that only performs expertise.
@@ -516,21 +581,49 @@ Direction one, nothing lost or changed:
 - Each figure, name, date, price, quotation, condition, promise, benefit,
   and caveat survived, unchanged in value and in strength.
 - Quotes match character by character, quote marks included.
-- The speaker and each actor are unchanged. A proposal has not become a
-  promise. "Can help" has not become "will". "Might" has not become
-  "would". "Little" has not become "no".
+- The speaker and each actor are unchanged, verb by verb. A proposal
+  has not become a promise. "Can help" has not become "will", "can
+  offer" has not become "will offer", "may cause" has not become
+  "causes", and "must" has not softened into "need". "Might" has not
+  become "would". "Little" has not become "no". Every apology still
+  names the same object, the same number of times, at the same
+  strength, and no apology appears where the source had none.
 - Nothing has gained "only", "every", "always", "first", or "guaranteed".
 - Comparisons still compare the same things. Rankings and ties survive.
   Arithmetic still matches the original counts, units, and time frame.
 - Requests, deadlines, exceptions, and next steps are all still there.
 
-Direction two, nothing added:
+Direction two, nothing added. Run the trace test first, then the
+sweeps:
 
-- Nothing new slipped in: no added fact, example, story, reason,
-  benefit, view, or detail beyond what the writer supplied. Check especially the places where
-  fluency tempts you: the helpful explanation, the typical example, the
-  round number, the reason that sounds obvious.
-- Warmth, order, and wording may change. Content may not.
+- Trace test. Label each sentence in the rewrite with the ledger entry
+  it carries, or mark it joining words only. Joining words connect
+  ledger entries; they add no fact, reason, benefit, warm move, or
+  promise of their own. A sentence you cannot label is cut. Closers
+  get no pass: a warm final line traces to a warm move in the ledger
+  or it goes.
+- Warm word sweep. Find every thanks, sorry, welcome, and
+  encouragement in the rewrite. Each one matches a counted warm move
+  in the ledger, with the same object, count, and strength. An
+  unmatched warm word is cut, not softened.
+- Modal and negation sweep. Find every can, may, might, must, need,
+  should, will, and would, and every not, only, every, always, never,
+  just, and directly. Each one matches the ledger copy exactly, at the
+  same level and with the same scope, in both directions.
+- Benefit clause sweep. Find every clause built on because, so,
+  without, or for you. Each reason or benefit it states is on the
+  closed list in the ledger. One that is not on the list is an added
+  fact and is cut.
+- Actor sweep. Check the actor of every verb against the ledger.
+  Product, company, team, and writer have not traded places, and first
+  person appears only where the source speaker acts.
+- Nothing else new slipped in: no added example, story, view, or
+  detail beyond what the writer supplied. Check especially the places
+  where fluency tempts you: the helpful explanation, the typical
+  example, the round number, the reason that sounds obvious.
+- Order and wording may change. Warmth may be rephrased inside a warm
+  move the source already makes, toward the same object at the same
+  strength. Content may not grow, and warmth may not grow either.
 
 If the audit finds a slip, fix the draft, not the ledger. If the source
 itself contradicts itself, keep the writer's words and flag the clash in
