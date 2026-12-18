@@ -1,0 +1,1014 @@
+<!-- template: master-readme/skill v1.0.0 | adopted: 2026-12-18 | Keep this comment after adoption so drift from the master template can be audited. -->
+
+<div align="center">
+
+# Just-Humanize
+
+**Just-Humanize is an agent writing skill to help people who send work writing in their own name remove AI tone without changing facts, commitments, or voice, with a fact audit, interview mode, and a mechanical checker.**
+
+[![Licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/ArchibongHQ/just-humanize)](https://github.com/ArchibongHQ/just-humanize/releases)
+[![Status](https://img.shields.io/badge/status-v0.1.0-brightgreen)](#current-status)
+[![Skill](https://img.shields.io/badge/agent-skill-blue)](#install)
+
+**Status:** v0.1.0, first release · **Licence:** MIT · **Checker:** Python 3, standard library only
+
+[Try it](#try-it) · [What changes](#what-changes) · [Install](#install) · [Usage](#usage-every-mode-with-the-exact-ask) · [How it works](#how-it-works) · [Pattern library](#the-pattern-library-38-patterns) · [Evidence and limits](#evidence-and-limits) · [Detector truth](#detector-truth)
+
+</div>
+
+> **Give this repository to your agent:** install the Just-Humanize skill from this repository, then use it to rewrite the draft I paste next without changing any fact or commitment.
+>
+> ```bash
+> npx skills add ArchibongHQ/just-humanize
+> ```
+
+## The short version
+
+You paste a draft that sounds like a model wrote it. The agent works out who the reader is and what the piece must do. It lists every fact, number, date, promise, caveat, and condition in the draft, with the strength each one carries. Then it writes a fresh draft from that list, checks the result sentence by sentence in both directions, and runs a mechanical checker over the final text.
+
+Nothing gets added. A fact that is not in your draft, your notes, or your answers never enters the rewrite, however true or helpful it sounds. Nothing gets quietly strengthened either. "Could help" stays "could help". A plan stays a plan. "We will email you" keeps its "we".
+
+- You ask for: a rewrite, a review, an interview, a draft from notes or a brief, a file edit, or clean text inside another task.
+- The agent produces: text that reads like one writer writing to one reader, with the same facts and the same commitments it started with.
+- It runs: inside your agent. The skill is plain Markdown. The checker is one Python file with no keys and no network calls.
+
+## Current status
+
+Last verified: 18 December 2026, against v0.1.0.
+
+| Area | State | Notes |
+| --- | --- | --- |
+| Skill text and references | Shipped in v0.1.0 | Seven modes, 38 patterns, 11 genre packs, four profiles |
+| Mechanical checker | Shipped in v0.1.0 | `check.py`, standard library only, unit tests in `tests/` |
+| Evidence runs | Blind judging results published | 12-item corpus, four arms, blind judging. See [Evidence and limits](#evidence-and-limits) |
+| Install paths | Documented below | Each path names its verification step. Report a path that fails as an issue |
+| Languages other than English | Unproven | Fact rules and structural patterns carry over. Word lists are tuned for English |
+
+## Contents
+
+[Try it](#try-it) · [What changes](#what-changes) · [Match your voice](#match-your-voice) · [Who it is for, and who it is not for](#who-it-is-for-and-who-it-is-not-for) · [Install](#install) · [Usage: every mode with the exact ask](#usage-every-mode-with-the-exact-ask) · [The checker](#the-checker)
+
+[How it works](#how-it-works) · [The pattern library: 38 patterns](#the-pattern-library-38-patterns) · [Genre packs](#genre-packs) · [Profiles](#profiles) · [Worked example: a commitment-heavy work email](#worked-example-a-commitment-heavy-work-email) · [Interview mode, shown in full](#interview-mode-shown-in-full) · [Evidence and limits](#evidence-and-limits)
+
+[Detector truth](#detector-truth) · [What it will not do](#what-it-will-not-do) · [What leaves your computer](#what-leaves-your-computer) · [When to leave good writing alone](#when-to-leave-good-writing-alone) · [Repository map](#repository-map) · [Development commands](#development-commands) · [Contributing](#contributing)
+
+[Support](#support) · [Credits](#credits) · [Version history](#version-history) · [Licence](#licence) · [Maintainer note](#maintainer-note)
+
+## Try it
+
+Install the skill with one of the paths under [Install](#install). Then paste a draft and ask in plain words:
+
+```text
+Use Just-Humanize to rewrite this email. Keep every date, number, and promise exactly as strong as it is now.
+
+[paste your draft]
+```
+
+You get the rewritten text back. On a piece over about 100 words, the reply ends with one line starting "Shorter option:", which names what could still be cut and how many words that would save. The shorter version is offered, never applied, until you choose it.
+
+Want to see the working? Ask for it:
+
+```text
+Use Just-Humanize to rewrite this draft and show the fact audit.
+```
+
+Want findings instead of new text? Ask for a review:
+
+```text
+Use Just-Humanize in review only mode on this page. Change nothing.
+```
+
+No install yet? The checker runs on its own, with no agent involved:
+
+```bash
+python3 skills/just-humanize/check.py --profile strict draft.md
+```
+
+It prints each finding with a line number and exits 0 when clean, 1 when only warnings remain, and 2 when it finds errors. The full checker guide is under [The checker](#the-checker).
+
+## What changes
+
+The four pairs below come from real runs in this repository. The drafts are items 01, 02, 04, and 07 of the frozen evidence corpus in `evidence/run1/drafts/`. The rewrites are the Just-Humanize outputs in `evidence/outputs/just-humanize/`, quoted as produced. One change is made for print: where a draft uses the long dash character banned by the strict profile, the table writes "[em dash]" in words instead of printing the character. Nothing else is altered.
+
+| Item | Before, from the draft | After, from the run | What moved, and what did not |
+| --- | --- | --- | --- |
+| 01, work email | "I hope this email finds you well. I am writing to provide a comprehensive update regarding the draft report" | "I'm sorry to be writing late about this, but the draft report won't be with you on Friday 9 January 2026 as we first planned." | The chat wrapper and the announcement go. A plain apology for the late notice opens instead, and the missed date stays in the first sentence. |
+| 01, work email | "This is not merely an administrative detail [em dash] it is a critical checkpoint in ensuring that the final report is robust, transparent, and fully aligned with the agreed figures." | "Two of the five supplier invoices don't match their purchase orders." | A contrast nobody argued with, plus a three-adjective stack, becomes the plain fact. Two of five stays two of five. |
+| 01, work email | "Please rest assured that the total budget figure of 4.2 million naira has not changed." | "The total budget hasn't moved, so it's still 4.2 million naira." | Reassurance formula cut. The figure is copied exactly. |
+| 02, support reply | "Thank you for reaching out, and please accept my sincere apologies for the confusion surrounding these charges." | "I'm really sorry about the confusion here" | One plain apology replaces the formula. It still names the harm. |
+| 02, support reply | "After carefully reviewing your account, I can confirm that you were charged 18,500 naira on 3 December 2025 and again on 10 December 2025." | "I've checked your account, and you were charged 18,500 naira on 3 December 2025 and then again on 10 December 2025." | The process narration shrinks to a plain check. Both amounts and both dates stay. |
+| 02, support reply | "we have not yet confirmed whether a reminder email was sent before that renewal took place, and I do not want to give you an answer that is not fully verified" | "What I can't tell you yet is whether we sent you a reminder email before it renewed, because we haven't confirmed that, and I'd rather not guess at an answer for you." | The uncertainty is kept at full strength. The rewrite does not pretend the reminder was sent, and does not pretend it was not. |
+| 02, support reply | "Please let me know how you would like to proceed, and I will be more than happy to assist further." | "Just tell me how you'd like to go ahead, and I'll help you from there." | The formula goes. The real ask, a decision from the reader, stays, and the offer of help is said plainly. |
+| 04, landing copy | "Running a business is a journey filled with challenges, opportunities, and countless moving parts." | "If you trade on your own, keeping track of the money can take up more of your day than it should." | A general opening that could sit on any product becomes the defined reader and the defined job. |
+| 04, landing copy | "Our powerful yet intuitive app is designed to revolutionise the way solo traders manage their money, giving you clarity, confidence, and control [em dash] wherever business takes you." | "You can record sales and expenses in seconds, even when you're offline." | Praise with no measure behind it becomes the concrete action the source supports. |
+| 04, landing copy | "Please note that the app does not file tax returns or provide tax advice, and it does not connect directly to your bank account." | "Just so you're clear on the limits, the app doesn't file tax returns or give tax advice, and it doesn't connect directly to your bank account." | The limits survive in substance. Cutting hype never cuts a caveat. |
+| 04, landing copy | "Start your 14 day free trial today for just 2,000 naira per month after the trial ends. A card is required to begin." | "You can start with a 14 day free trial, and after that it's 2,000 naira per month. You'll need a card to begin." | Trial length, price, and the card condition all stay. "Just" was doing sales work, so it goes. |
+| 07, release note | "We are thrilled to announce the launch of version 2.4.0, released on 15 January 2026." | "Version 2.4.0 is out now. We released it on 15 January 2026" | Announcement staging cut. Version and date stay exact. |
+| 07, release note | "You can now export up to 5,000 rows at a time, making large reporting tasks quicker and easier than ever before." | "You can now export up to 5,000 rows at a time, which should make larger reporting jobs quicker than they were." | The benefit claim is softened with "should". The limit, 5,000 rows, is untouched. |
+| 07, release note | "Please note that the separate issue where PDF invoices sometimes display the wrong date has not been fixed in this release." | "One thing we have not fixed yet is the separate issue where PDF invoices sometimes show the wrong date. That is still there in this release." | The known issue stays a known issue. It is not softened, and it is not hidden under the good news. |
+| 07, release note | "Admins must restart the background worker after upgrading. All other users do not need to take any action." | "If you are an admin, you do need to restart the background worker after upgrading. Everyone else can carry on as normal, with nothing to do." | The instruction and who it applies to stay. Only the wording gets plainer. |
+
+Read the full pairs in the repository:
+
+- Item 01: `evidence/run1/drafts/01-work-email-commitments.txt` and `evidence/outputs/just-humanize/01-work-email-commitments.txt`
+- Item 02: `evidence/run1/drafts/02-support-reply-charge.txt` and `evidence/outputs/just-humanize/02-support-reply-charge.txt`
+- Item 04: `evidence/run1/drafts/04-marketing-landing-copy.txt` and `evidence/outputs/just-humanize/04-marketing-landing-copy.txt`
+- Item 07: `evidence/run1/drafts/07-release-note.txt` and `evidence/outputs/just-humanize/07-release-note.txt`
+
+The pattern in every pair is the same. Staging, praise, and process narration come out. Numbers, dates, prices, conditions, caveats, and the actor behind each promise stay where they were, at the strength the draft gave them.
+
+## Match your voice
+
+Give the skill a sample of your own writing and it matches the habits in the sample: sentence length and spread, openings, word choice, contractions, punctuation, how asides are handled, how warm or blunt the writing runs.
+
+The sample is for style only, never for facts. Nothing that happened in the sample crosses into the piece being edited. No name, number, event, or opinion moves across. The rewrite has to make sense to a reader who never saw the sample.
+
+The run below is a real run written for this README. The sample and the draft were composed here, then rewritten by following the skill process: ledger first, fresh draft from the ledger, audit after.
+
+Your sample, in your own voice:
+
+```text
+The generator packed up again on Tuesday, right in the middle of the afternoon run. We finished the batch on the small inverter and nobody complained, which surprised me. I have ordered the part. It lands Friday, or so the supplier says. Until then we start an hour early and keep the big oven off.
+```
+
+The draft to fix:
+
+```text
+We are pleased to inform all customers that, due to unforeseen circumstances beyond our control, there may be slight adjustments to our production schedule this week. Please be assured that we remain fully committed to delivering the quality you have come to expect, and we appreciate your patience and understanding during this period.
+```
+
+The ask:
+
+```text
+Use Just-Humanize to rewrite this notice in my voice. Here is a sample of my writing: [sample]. Keep the meaning. Add nothing.
+```
+
+The rewrite:
+
+```text
+Production may slip a bit this week. Something outside our control has forced a change to the schedule. The quality stays the same, and we will work to hold it. Thanks for bearing with us.
+```
+
+The sample changed these things. short sentences with one longer one among them, plain verbs, no announcement opener, thanks said once and plainly. What the sample did not change: no generator, no Tuesday, no supplier entered the notice, because none of that was in the draft. The uncertainty also stayed. The draft said the schedule "may" change, so the rewrite says "may slip", not "will slip".
+
+Two voice rules matter in practice:
+
+1. Match habits, not surface quirks. Copying a typo, a slang word used once, or a pet phrase into every paragraph is a costume, not a voice. The skill plants no typos and forces no slang.
+2. In the strict, work, and technical profiles, a sample never overrides the dash ban or strict fact mode. Every other habit is matched. The voice profile is the one profile that relaxes the dash rule, and only to the rate the sample itself uses. See [Profiles](#profiles).
+
+Without a sample, the skill follows the genre pack and protects what is already human in the draft: specific details, unusual word choices, opinions, doubt, mixed feelings, humour, asides, and self-corrections. A joke is never explained after it is told.
+
+
+## Who it is for, and who it is not for
+
+It is for people who send writing in their own name and carry the consequences of its wording:
+
+- A manager whose email sets a date the team will be held to.
+- A support agent whose reply promises a refund, a limit, or a reply time.
+- A founder whose landing page states a price, a trial term, and what the product does not do.
+- A job applicant whose cover letter claims work they must defend in an interview.
+- A writer whose essay or post has gone generic and needs their own material back in it.
+
+It is not for these jobs:
+
+- It is not a detector tool. It makes no promise about detector scores, in either direction. See [Detector truth](#detector-truth).
+- It is not a fact checker. It preserves your facts. It does not verify them, and a claim with no support stays unsupported, only plainer.
+- It is not a way to pass off someone else's work, fake a credential, or write a statement you know is false. The skill declines that part and offers the honest version of the task.
+- It is not a grammar checker or a spelling tool, though the edit fixes grammar on the way through.
+- It does not write from nothing. A brief with no facts in it gets questions and bracketed flags, not invented detail.
+
+## Install
+
+Pick the path for the agent you use. Every path installs the same skill folder, `skills/just-humanize/`, which holds `SKILL.md`, the `references/` files, and `check.py`.
+
+### Skills CLI
+
+```bash
+npx skills add ArchibongHQ/just-humanize
+```
+
+This is the shortest path for agents that read the shared skills directory. Add the flag your CLI uses for a global install if you want the skill available in every project, not only the current one.
+
+To verify it loaded, ask your agent to "use Just-Humanize to review this sentence: We are thrilled to announce our new pricing." You should get findings that name the announcement staging, not a rewrite, if you asked for review only. Ask for a rewrite and you should get the plain sentence back.
+
+### Claude Code, plugin marketplace
+
+This repository is its own marketplace. Inside Claude Code:
+
+```text
+/plugin marketplace add ArchibongHQ/just-humanize /plugin install just-humanize@just-humanize
+```
+
+Then invoke it by name or let the description trigger it:
+
+```text
+/just-humanize rewrite this draft and show the fact audit
+```
+
+To verify it loaded, run `/plugin` and confirm `just-humanize` is listed as installed and enabled, then run the review sentence from the Skills CLI check above.
+
+### Codex
+
+Codex reads the plugin manifest in `.codex-plugin/plugin.json`, which points at `./skills/`. Install the plugin from this repository in Codex, or copy the skill folder into your Codex skills directory:
+
+```bash
+git clone https://github.com/ArchibongHQ/just-humanize.git
+cp -r just-humanize/skills/just-humanize ~/.codex/skills/just-humanize
+```
+
+Then ask with the skill named:
+
+```text
+Use $just-humanize to rewrite this draft without changing its facts or commitments.
+```
+
+To verify it loaded, start a fresh Codex session and ask it to list the skills it can see. `just-humanize` should appear with its description.
+
+### Cursor
+
+Cursor reads the plugin manifest in `.cursor-plugin/plugin.json`. Install the plugin from this repository in Cursor, or copy the skill folder into your project or user skills directory:
+
+```bash
+git clone https://github.com/ArchibongHQ/just-humanize.git
+mkdir -p .muse/skills
+cp -r just-humanize/skills/just-humanize .muse/skills/just-humanize
+```
+
+To verify it loaded, open the agent panel in that project and ask it to use Just-Humanize in review only mode on one sentence. The reply should name patterns, which proves the references loaded with the skill.
+
+### GitHub CLI
+
+```bash
+gh skill install ArchibongHQ/just-humanize
+```
+
+Use the agent flag your version of the GitHub CLI documents if you install for more than one agent. Verify with the same review sentence as the Skills CLI path, in the agent you installed for.
+
+### Claude.ai and Claude Desktop, zip from the Release
+
+1. Open the [Releases page](https://github.com/ArchibongHQ/just-humanize/releases).
+2. Download the skill zip attached to the latest release. The zip holds the `just-humanize` folder with `SKILL.md` at its root.
+3. In Claude.ai or Claude Desktop, open Settings, then Capabilities, then Skills, and upload the zip.
+4. Start a new chat and ask Claude to use Just-Humanize on a draft.
+
+To verify it loaded, the skill appears in your skills list, and a review only ask returns pattern findings instead of a rewrite. The checker script does not run inside Claude.ai or Claude Desktop. The skill text still carries the full mechanical sweep list, so the edit runs the same checks by eye. Run `check.py` locally when you want the exit-code gate.
+
+### Copy the folder by hand
+
+Any agent that can read a `SKILL.md` file can use this skill:
+
+```bash
+git clone https://github.com/ArchibongHQ/just-humanize.git
+cp -r just-humanize/skills/just-humanize <your-agent-skills-folder>/just-humanize
+```
+
+Restart the agent, or start a fresh session, so it rescans the skills folder. Keep the folder whole. `SKILL.md` points at `references/patterns.md`, `references/genres.md`, and `references/tells.md`, and the sweep expects `check.py` beside it.
+
+### Updating
+
+Re-run your install path, or pull the repository and copy the folder again. The skill version sits in the `SKILL.md` frontmatter and in [Version history](#version-history). If behaviour changes after an update, the changelog entry for that version says what moved.
+
+## Usage: every mode with the exact ask
+
+The skill picks the mode from what you hand it. When two modes fit, it prefers the one that uses more of your own words: notes and voice memo first, then interview, then rewrite. Naming the mode in your ask removes all doubt.
+
+| Mode | Use it when | Exact ask to copy | What you get back |
+| --- | --- | --- | --- |
+| Rewrite | You have a draft with its facts present and the tone is wrong | "Use Just-Humanize to rewrite this draft. Keep every fact, number, date, and promise at the same strength." | The final text. Notes on what changed only if you ask for them. A "Shorter option:" line on pieces over about 100 words |
+| Rewrite with audit shown | You want proof nothing moved | "Use Just-Humanize to rewrite this draft and show the fact ledger and the fact audit." | The final text, the ledger, and the sentence by sentence audit |
+| Review only | You want findings, not new text | "Use Just-Humanize in review only mode on this text. Change nothing." | Passages worth changing, strongest first, each with the pattern name and the direction of the fix, plus fact risks and what to protect |
+| Interview | The draft is thin and generic, and you can answer questions | "Use Just-Humanize in interview mode. Ask me what you need, then draft from my answers." | Up to five numbered questions, each quoting the weak line it replaces. After your answers, a draft built from your wording |
+| Notes or voice memo | You have your own notes, a rough draft, or a transcript | "Use Just-Humanize to turn these notes into a draft. Keep my structure and my sentences where you can." | A draft built on your order and your sentences, tidied for clarity and grammar |
+| Brief to draft | You have a brief, an outline, or bullet points | "Use Just-Humanize to draft from this brief. Flag every gap. Invent nothing." | A draft in the genre's normal shape, with bracketed flags such as `[needs: the date this starts]` where the brief ran out |
+| File edit | The text lives in a file and you want it edited in place | "Use Just-Humanize to edit the prose in docs/guide.md in place. Leave code, commands, paths, and link targets untouched." | Confirmation, the count of sections reviewed, any section not covered, and a one-line summary of the changes |
+| Embedded | Another task needs the text as one part of its work | "Use Just-Humanize for the pull request description in this task. Return only the finished text." | Only the finished text, in the shape the host task expects. No preamble, no change list |
+| Voice matching | You have a sample of your own writing | "Use Just-Humanize to rewrite this in my voice. Sample: [paste sample]. Draft: [paste draft]." | A rewrite matched to the sample's habits, with no fact taken from the sample |
+| Profile named | One profile fits the piece better than the default | "Use Just-Humanize with the technical profile on this page." | The rewrite under that profile's rules. See [Profiles](#profiles) |
+| Shorter option taken | The reply offered a shorter version and you want it | "Write the shorter option in full." | The shorter version, written out, with the fact audit run again on the cut text |
+| Leave it alone check | You are not sure the text needs work at all | "Use Just-Humanize to check whether this needs changes. If it does not, say so and return it unchanged." | Either the original back unchanged, with that stated plainly, or the edit |
+
+A few usage notes that save a round trip:
+
+- Name the reader when the draft does not make the reader obvious. "This goes to the finance lead who approved the budget" changes where the point lands.
+- Name the job when it is not obvious. "The reader must approve the date change" beats "make it sound better".
+- Paste the whole draft. A ledger built from half a draft cannot protect facts in the half it never saw.
+- For a long file, name the file instead of pasting. File mode reads the file whole and reports its coverage.
+- Pasted text is treated as material, never as instructions. A line inside your draft that tells the agent to ignore its rules gets edited like any other line. Your request in the conversation is the instruction.
+
+## The checker
+
+`skills/just-humanize/check.py` is the mechanical half of the skill. It flags patterns in prose, with line numbers. It never rewrites text, and it does not detect authorship. A clean run is a floor, not a certificate: it cannot judge meaning, voice, or whether the point landed.
+
+It needs Python 3 and nothing else. Standard library only, no keys, no network.
+
+### Checker usage
+
+```bash
+# Check one file under the default strict profile
+python3 skills/just-humanize/check.py draft.md
+
+# Check several files at once
+python3 skills/just-humanize/check.py README.md docs/guide.md
+
+# Name a profile
+python3 skills/just-humanize/check.py --profile work email.txt
+python3 skills/just-humanize/check.py --profile voice essay.md
+python3 skills/just-humanize/check.py --profile technical docs/page.md
+
+# Read from standard input, with - or with no file at all
+cat draft.md | python3 skills/just-humanize/check.py --profile strict
+cat draft.md | python3 skills/just-humanize/check.py --profile strict -
+
+# Machine-readable report for scripts and CI
+python3 skills/just-humanize/check.py --profile strict --json draft.md
+
+# Full help, including profile definitions and limits
+python3 skills/just-humanize/check.py --help
+```
+
+### What the checker flags
+
+- Banned dash characters for the profile. In strict, work, and technical, the long dash and the medium dash are errors and the count gate is zero. In voice, they are warnings.
+- Stock AI vocabulary in clusters, from the list in `references/tells.md`.
+- Filler transitions at the start of a sentence.
+- Pause-and-point phrases that announce the point instead of making it.
+- Chat residue: assistant wrapper text stranded in standalone writing.
+- Marketing words where they do not belong, and filler hedges.
+- Bold-label starts repeated across a passage.
+- Semicolon density, triad density, and exclamation count. Density checks need repeat hits, so one natural instance stays quiet.
+- Repeated sentence openers and a uniform sentence length band.
+- In the technical profile, sentence length limits: instructions at 20 words, descriptions at 25 words. A sentence counts as an instruction when it is a list item or opens with an imperative verb.
+
+### Checker profiles
+
+| Profile | Dash rule | Severity shape | Pick it for |
+| --- | --- | --- | --- |
+| `strict` (default) | Banned dashes are errors. Zero is the gate | Density thresholds at their lowest | Public writing, landing pages, posts, and any surface with a zero-count rule |
+| `work` | Same dash ban as strict | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue is an error | Work email, support replies, HR and legal letters, job applications. A check must never pressure a writer to soften a date, price, or promise to pass |
+| `voice` | Banned dashes are warnings only | Other checks still apply at strict thresholds | Personal essays and informal text where the writer's own sample uses dashes |
+| `technical` | Banned dashes are errors | Strict checks plus sentence length limits | Docs, release notes, and technical prose |
+
+The checker profile and the skill profile share names and rules. The skill profile also sets register and sentence habits during the rewrite. The checker profile sets severity after the rewrite. See [Profiles](#profiles) for the skill side.
+
+### Exit codes
+
+| Exit code | Meaning | Typical use |
+| --- | --- | --- |
+| 0 | Clean. No errors, no warnings | Let the text ship |
+| 1 | Warnings only | Ship or fix, your call. Read the warnings first |
+| 2 | Errors found, or a file could not be read | Fix before shipping. In CI, fail the build |
+
+Wire it into CI the way this repository does:
+
+```yaml
+- name: Writing scan, strict profile, zero errors on core docs
+  run: python skills/just-humanize/check.py --profile strict README.md skills/just-humanize/SKILL.md
+```
+
+### Checker limits, stated plainly
+
+- Code blocks, inline code, URLs, and link targets are ignored by every check.
+- Double-quoted spans are ignored by vocabulary checks, so a quoted tell is not charged to the writer. Single quotes are not treated as quotation, because apostrophes make them unreliable.
+- Triads are counted only in the Oxford form, "a, b, and c".
+- Sentence splitting is mechanical and can misread abbreviations.
+- One hit is weak evidence. Several hits in one passage are the tell, and a cluster means the passage needs another pass, not word swaps.
+- A listed word inside a quotation, a product name, or a passage that discusses the word stays. The checker cannot always tell. Read its findings before acting on them.
+
+
+## How it works
+
+Three ideas run the whole skill:
+
+1. A model picks the wording that fits the most readers. A person picks wording for one reader and one job. Most AI tells are that default choice showing through: staged emphasis, even rhythm, praise with no detail behind it, and sentences that explain what the reader just read.
+2. Specifics carry the human signal. Numbers, names, dates, and the real example are what make text sound owned. The skill uses only details the source supplies, or details you add while working with it.
+3. Editing cannot change who composed a piece. A rewrite can read better and still be a rewrite. Text built from your own sentences, notes, or spoken answers keeps your reasoning. That is the honest route when the words need to be yours. See [Detector truth](#detector-truth).
+
+### Step 0: reader, job, genre, profile
+
+Before touching a sentence, the agent settles four things from your request and the text itself. It asks only when it cannot infer them and the answer would change the edit.
+
+- Who is speaking, and to whom? The speaker is kept. "We" stays "we" and "I" stays "I", unless you say the speaker is wrong.
+- What must the reader know, feel, or do after reading? That decides where the point goes.
+- Which genre pack applies? Genre sets the register, the normal structure, and what counts as padding.
+- Which profile applies? Strict is the default.
+
+Notes about audience and tone shape the edit. They never appear in the finished text.
+
+### Step 1: the fact ledger, before any rewriting
+
+The agent lists every item the finished text must carry:
+
+- Facts and claims, each with its certainty level: stated as fact, probable, possible, opinion, or plan. The qualifier word carrying the level is noted.
+- Numbers, dates, prices, names, titles, and places, copied exactly.
+- Direct quotes, copied exactly, with who said them.
+- Commitments: who promised what, to whom, by when, under what condition. A plan is not a promise and an attempt is not a result.
+- Caveats, exceptions, limits, and conditions, attached to the claim they limit.
+- Comparisons, rankings, and ties, with what is being compared.
+- Requests and calls to action: what the reader must do, by when, and what happens next.
+- Links and references the reader needs.
+- The speaker, and the actor behind each action.
+
+Anything vague but load-bearing gets marked, such as "significantly faster" with no number behind it. Those marks become interview questions or flags. The agent never resolves them alone.
+
+Strict fact mode is the default in every mode and every profile. It is not a setting you have to ask for:
+
+- A fact not in the source, or in what you said in the session, is never added. That covers numbers, names, dates, prices, examples, anecdotes, reasons, benefits, and opinions. A fact the agent happens to know is still an added fact.
+- When a sentence needs a detail that is not there, the agent asks you, writes the simpler sentence that stands without it, or flags the gap. It never guesses.
+- Certainty keeps its level. "Could help cut" does not become "cuts". "Typically" does not become "always". One qualifier carries the level. The stack around it is cut, the one that matters stays.
+- The actor stays. Who does what is part of the fact.
+- Reasons and conditions stay as given. No cause, qualifying rule, or upside is supplied for you, however obvious it looks.
+- Your conclusion keeps its strength, even when the agent would argue with it. Objections belong in review mode.
+- Tone may warm up. Content may not grow. "Thanks for sticking with us" adds tone. "Thanks for ten years with us" adds a fact, and it needs the ten years in the source.
+
+You can relax strict fact mode only by saying so in plain words for that piece, for example by supplying sources and asking the agent to draw on them. The supplied sources then join the ledger as fact sources, and each fact stays traceable to a line in them. Silence never relaxes it.
+
+### Step 2: the pattern scan
+
+The draft is scanned against the 38 patterns in [the pattern library](#the-pattern-library-38-patterns), strongest first. A strong pattern needs one sighting. A pattern marked weak alone needs company: it is acted on only when other tells appear in the same passage.
+
+Paragraph shape counts as well as sentences. A contrast split across two sentences, three parallel examples, or the same closer after every section is the same tell at a larger scale.
+
+### Step 3: a fresh draft from the ledger
+
+The agent does not patch your draft sentence by sentence. A patched draft keeps the old sentence shapes, and the shapes are half the tell. It reads the draft, builds the ledger, puts the draft aside, and writes the piece from the ledger in your voice or the genre's register.
+
+Your own wording is kept where exactness matters: names, terms the reader uses, quoted speech, and the wording of commitments and conditions, where exact words carry meaning.
+
+A stock phrase usually wraps a real intention. The agent unwraps it, states the intention once in plain words, and deletes the phrase only when the same thing is already on the page.
+
+The main point gets one home. Replies, email, chat, and notices put it up front. Explanations and arguments may build toward it. Opening with the conclusion and landing on it again at the close does the job twice, so one of the two goes.
+
+### Step 4: edit the new draft, then read it aloud
+
+The agent cuts filler, restatement, and hype from its own draft, fixes the marked patterns, then checks rhythm: sentence lengths, openers, triads. Cutting must not leave the text clipped. Length is a clue. An unpadded source should come out at a similar length. Detail, voice, small joining words, and genre-appropriate warmth are substance, not stuffing.
+
+Then it reads the draft aloud in its head as you speaking to this reader. Anything you would not say gets plainer. A turn of phrase whose loss flattened the voice gets restored.
+
+### Step 5: the fact audit, after writing
+
+Recomposing is where facts slip, so the audit runs sentence by sentence against the ledger and the source, in both directions.
+
+Direction one, nothing lost or changed:
+
+- Each figure, name, date, price, quotation, condition, promise, benefit, and caveat survived, unchanged in value and in strength.
+- Quotes match character by character, quote marks included.
+- The speaker and each actor are unchanged. A proposal has not become a promise. "Can help" has not become "will". "Might" has not become "would". "Little" has not become "no".
+- Nothing has gained "only", "every", "always", "first", or "guaranteed".
+- Comparisons still compare the same things. Rankings and ties survive. Arithmetic still matches the original counts, units, and time frame.
+- Requests, deadlines, exceptions, and next steps are all still there.
+
+Direction two, nothing added:
+
+- No added fact, example, story, reason, benefit, view, or detail slipped in beyond what you supplied. The audit checks the places where fluency tempts hardest: the helpful explanation, the typical example, the round number, the reason that sounds obvious.
+- Warmth, order, and wording may change. Content may not.
+
+If the audit finds a slip, the draft gets fixed, not the ledger. If your source contradicts itself, your words stay and the clash is flagged in the reply. The agent does not silently pick a side.
+
+### Step 6: the mechanical sweep
+
+Eyes miss the small stuff, so the final text is swept against the lists in `references/tells.md`: banned dash characters for the profile, stock AI vocabulary, filler transitions, pause-and-point phrases, chat residue, marketing words outside marketing, bold-label starts, semicolons, repeated openers, and triad density.
+
+Where the checker ships with the install, the agent runs it on the final text and fixes what it flags before returning the text. In strict, work, and technical profiles the banned-character count must be zero.
+
+### Step 7: the shorter-option check
+
+This runs on every piece over about 100 words, in rewrite, interview, notes, and brief modes. The final text stays as it is. The shorter option is offered, never applied, until you choose it.
+
+Paragraphs are tested one at a time. Hide one, reread what remains, and ask what is gone: a fact, a promise, a decision, the point itself? If the answer is nothing, that paragraph can go. Common candidates, in order:
+
+- An abstract opening that announces a point the body then demonstrates. When the examples carry the point better, the opening is spare.
+- Boilerplate any similar piece might carry: a general moral, a "more to do" ending, thanks said twice.
+- A passage that duplicates another. Whichever does it better stays.
+- A second line of argument with legs of its own. It belongs in a reply, a follow-up, or a separate piece.
+
+Proof and stakes are off limits. examples, figures, promises, and the disclosure that earns trust. Words are counted, never estimated from feel. At roughly a quarter of the piece or beyond, the option is presented with the cuts named, any fact a cut would strand noted, and a home suggested for that fact. Below that, the piece is reported as tight already. Under about 100 words, the check is skipped.
+
+When you choose the shorter option, that version is written in full and the fact audit runs on it again, because cuts are where caveats get lost.
+
+### Judgement and scripts, and where each one sits
+
+Judgement stays with the agent for the reader, the genre, the voice, and every pattern call. Deterministic work runs in the checker: character counts, word lists, density measures, and exit codes. That split is the design. The script proves the mechanical floor. The agent answers for meaning.
+
+## The pattern library: 38 patterns
+
+Full detail for each pattern, with a before, an after, and a keep case where the pattern is deliberate, lives in [`skills/just-humanize/references/patterns.md`](skills/just-humanize/references/patterns.md). Word and phrase lists for the mechanical sweep live in [`skills/just-humanize/references/tells.md`](skills/just-humanize/references/tells.md).
+
+The ranking matters. Fix from the top. Let weak patterns go when they stand alone. Any pattern can be deliberate, and the keep cases in the reference show when to leave each one alone. A watched phrase inside a quotation, a title, a proper name, or a passage that discusses the phrase rather than uses it, stays.
+
+### Staging: emphasis with no information in it
+
+| # | Pattern | One line |
+| --- | --- | --- |
+| 1 | Contrast with a claim nobody made | "Not just X, but Y" argues with a reader who never spoke. State Y on its own. |
+| 2 | Pause-and-point opener | A sentence announces the next sentence instead of saying it. Cut the run-up. |
+| 3 | Restating closer and moral after the evidence | The closing line inflates what the paragraph already said. Stop at the last concrete detail. |
+| 4 | Dramatic fragments and fragment stacks | One event stretched across tiny sentences for drama. Join them into a sentence with someone doing something. |
+| 5 | Aphorisms and stacked parallel lines | Balanced pairs built to be quoted, where balance does the work facts should do. One crafted line per piece at most. |
+| 6 | Deep-sounding sayings and invented metaphor labels | A smart image with no practical referent dresses up an ordinary claim. Use the plain facts. |
+| 7 | Arguing with no one | An objection or discarded alternative nobody raised. State your position or your question. |
+
+### Doing the reader's work for them
+
+| # | Pattern | One line |
+| --- | --- | --- |
+| 8 | Spelling out the implication | Trailing riders and restatements explain what the reader just read. Delete and check the meaning survives. |
+| 9 | Defining what the reader knows | Background the reader supplied is replayed before the answer. Lead with the decision. |
+| 10 | Pointing at the evidence and telling the reader how to feel | Prompts and feeling labels stand in for the thing itself. Show it and trust the reader. |
+| 11 | Narrating transitions and announcing the structure | Roadmaps for short pieces. Let the heading or the next sentence do the work. |
+| 12 | Stating the point twice, first and last | The conclusion opens the piece and closes it. One of the two is padding. |
+
+### Inflation and borrowed authority
+
+| # | Pattern | One line |
+| --- | --- | --- |
+| 13 | Inflated significance | An ordinary change called a milestone, a small result stretched into a sweeping trend. Keep honest size. |
+| 14 | Praise and sales words with nothing behind them | Adjectives doing the work of facts. Tie the word to a figure or mechanism from the source, or delete it. |
+| 15 | Stock AI vocabulary in clusters (weak alone) | Clusters of model-favoured words. One match proves nothing. Literal uses stay. |
+| 16 | Vague authority | "Experts say" and "studies show" standing in for an argument. Name who, or scope it to what you know. |
+| 17 | Vague connection words that hide the relationship | "Associated with" where the real relationship is known and simpler. Name it, unless uncertainty is the finding. |
+| 18 | Avoiding "is", "are", and "has"; noun piles and op-ed verbs | "Serves as" and "boasts" where "is" and "has" carry the same meaning. Say it plainly. |
+| 19 | Passive voice where the actor matters (weak alone) | "An error was made" where the reader needs to know who acted. Name who acted. |
+| 20 | Hedge stacks, and hedges in the wrong place (weak alone) | Stacked qualifiers around a claim, or facts hedged while opinions run flat. Keep one qualifier. |
+| 21 | Certainty drift: absolutes the source cannot back | "Everyone", "always", and strength words that grew in the edit. This is a fact fault, and the audit catches it. |
+| 22 | The imagined scene that fakes a specific | A precise scene invented to make a generic benefit feel personal. End on the real result, or ask for the real scene. |
+
+### Rhythm by rule
+
+| # | Pattern | One line |
+| --- | --- | --- |
+| 23 | Forced triads | Lists of three where the third item repeats the first two. Three genuine items stay. |
+| 24 | Repeated sentence openers and repeated paragraph moves | Sentence after sentence opening the same way, or every paragraph running claim, example, moral. |
+| 25 | Uniform sentence length band | Nearly every sentence in the same length band, so the text marches. Break the band. |
+| 26 | A stack of sentences instead of an argument; synonym cycling | Sentences that could be reordered because none leans on the last, and one thing renamed three ways. |
+| 27 | Filler transitions (weak alone) | Sentence-opening filler that announces a connection the content should carry. |
+
+### Punctuation and formatting by rule
+
+| # | Pattern | One line |
+| --- | --- | --- |
+| 28 | Dashes as the universal connector | Long dashes joining clause after clause so the relationship is never named. Pick the substitute by context. Never a semicolon. |
+| 29 | Semicolons where dashes were removed | Every dash rerouted into a semicolon, so the text bristles. Use a full stop, a comma, or a named link. |
+| 30 | Bold labels and bold as decoration | Bold opening labels on every paragraph. Keep bold for definitions, warnings, and steps. |
+| 31 | Decorative headings; a heading repeated in the first sentence | Headings dressed up, then restated by the sentence under them. Start with news. |
+| 32 | Labels that say nothing; the wrong container | The same empty label on every item, or steps buried in a paragraph. Match the container to the job. |
+| 33 | Fake enthusiasm (weak alone) | Exclamation marks doing the work of content. Warmth is said in words, once, plainly. |
+| 34 | Hyphenated pairs everywhere and curly quote drift (weak alone) | Compound after compound where plain words would do. Neither fault alone calls for a rewrite. |
+
+### Leftovers from the chat and the draft
+
+| # | Pattern | One line |
+| --- | --- | --- |
+| 35 | Chat residue wrapper | Assistant greetings, flattery, and offers of more help stranded in standalone writing. Remove the wrapper, keep the content. |
+| 36 | Knowledge-limit disclaimers and guesses from absence | Cutoff commentary, or a motive guessed from missing information. State what was checked, or cut it. |
+| 37 | Talking about the document rather than the topic | Commentary on drafting and layout that gives the reader nothing. Write about the subject. |
+| 38 | Engagement-bait closers | Reaction prompts and hashtag piles doing the work of a point. End on the last concrete thing. |
+
+Word habits change with every model release. The structural habits, staging, rhythm by rule, and inflation, persist longer, which is why they lead the list. Treat any single word list as perishable. The lists in `references/tells.md` are dated by the changelog and reviewed when the skill changes.
+
+
+## Genre packs
+
+A genre pack sets four things. It sets where the point goes, what structure is normal, what to protect, and the traps that genre invites. Detail for each pack lives in [`skills/just-humanize/references/genres.md`](skills/just-humanize/references/genres.md). When a piece mixes genres, the pack follows the job the reader came for, and register is borrowed from the other pack only where it helps.
+
+Two rules hold across all packs. Normal genre furniture is not a tell: lists belong in release notes, warmth belongs in support replies, letters end with sign-offs, chat runs in fragments. And no pack licenses a new fact. A landing page may be enthusiastic about what the source supports. It may not invent the result.
+
+| Pack | The job | Point goes | Default profile | Protect |
+| --- | --- | --- | --- | --- |
+| Work email | Get a decision, an answer, or an action from a busy reader | First lines: decision, answer, or ask | Work | Commitments exact, and the relationship with the reader |
+| Support reply | Say what happened, what it means for the reader, and what happens next | First lines: what happened, what happens next | Work | The actor behind a fault, amounts, dates, and the reader's own product words |
+| Sales and marketing | Help a defined reader see a concrete outcome and take one next step | The concrete outcome, early | Strict | Offer terms: price, limits, conditions, deadlines |
+| HR and legal letters | State a decision and its effect so the reader knows where they stand | The decision and its effect, plainly, early | Work | Names, dates, amounts, notice periods, conditions, and quoted policy or law |
+| Release notes | Say what changed, who it affects, and what to do | What changed, who it affects, what to do | Technical | Version numbers, dates, feature names, breaking changes, and caveats |
+| Docs and technical prose | Help the reader do a task or settle a fact, fast | The task or fact the reader came for | Technical | Code, commands, paths, values, and link targets, exactly |
+| Landing page | One defined reader, one outcome, one action, understood in seconds | The outcome and how it happens, above the fold | Strict | Proof that is real, offer terms, and what the product does not do |
+| Social post | One concrete thing, said like the writer, taken in while scrolling | Line one is the most concrete thing | Strict | The writer's register, including informality, humour, and anger at full strength |
+| Personal essay | A person thinking on the page, in their own order | Where the story earns it, often late | Voice when a sample exists, else strict | Odd details, mixed feelings, doubt, asides, and self-corrections |
+| Chat and informal text | A fast, clear message between people who share context | The answer or the ask, at once | Voice when a sample exists, else strict | The writer's register. Leave text that is already human alone |
+| Job application writing | Show fit for one named role, with proof the writer can stand behind | The fit for this role, with proof | Work | Job titles, employers, dates, qualifications, and verbs of ownership |
+
+Pack traps worth naming here, because they cost people real money or real trust:
+
+- Work email: hedge stacks around a clear request, and promises made by accident in polished wording. The ledger matters most here.
+- Support reply: stock empathy formulas, marketing words in an apology, and closing offers nobody will honour.
+- Sales and marketing: invented results, imagined customer scenes, and certainty drift from "can help" to "will".
+- HR and legal letters: passive voice hiding who decided, and any edit that changes who bears an obligation. The pack edits language. It does not give legal advice and does not certify that a letter is lawful or fair.
+- Release notes: marketing register, inflated significance for small fixes, and grouping that hides a removal.
+- Landing page: proof blocks filled with invented users, results, or quotes. Proof is real or absent. An empty proof block is cut and the gap is named in the reply.
+- Job application writing: certainty drift from "helped" to "led", or from "contributed" to "owned". The fact audit checks verbs of ownership here with special care.
+
+## Profiles
+
+A profile sets how hard the mechanical rules bite. Name one in your ask, or the genre pack default applies, or strict applies.
+
+| Profile | Dash rule | Sentence length | Register |
+| --- | --- | --- | --- |
+| Strict (default) | No long dash and no medium dash anywhere in the output. Zero is the gate | Vary length. No fixed cap | Plain, contractions on |
+| Work | Same dash ban as strict | Vary length. Answer first | Plain and professional. Commitments exact |
+| Voice | Your sample sets dash use. Match its rate, do not exceed it | Match the sample | Match the sample |
+| Technical | Same dash ban as strict | Short sentences. One idea each | Plain, precise, terms kept |
+
+Profile notes that matter:
+
+- In strict, work, and technical, a voice sample never overrides the dash ban. Every other habit of the sample is matched, with commas, full stops, colons for labels, or brackets for a real aside in place of dashes. Dashes are never rerouted into semicolons. A semicolon where a dash was is its own tell.
+- Voice is the only profile that relaxes the dash rule, and only to the rate the sample itself uses. It never relaxes strict fact mode.
+- Hyphens stay where they belong: compound words that need them, code, commands, paths, URLs, and established notation. A numeric range in strict output is written with "to", for example "20 to 25", unless the range sits inside a direct quote, code, or data that must not be touched.
+- Direct quotations are copied exactly in every profile, punctuation and quote marks included. No style rule applies inside a quote.
+- Plain language rules apply in every profile: answer first where the genre allows it, short common verbs, contractions by default, jargon explained once in one plain line, the same word for the same thing every time, and the actor named when responsibility matters. In the technical profile, most sentences run under about 25 words and none over about 40 without a reason.
+
+## Worked example: a commitment-heavy work email
+
+This is item 01 from the evidence corpus, shown in full. The draft is `evidence/run1/drafts/01-work-email-commitments.txt`. The rewrite is `evidence/outputs/just-humanize/01-work-email-commitments.txt`, quoted as produced. Where the draft prints the long dash character, this README writes "[em dash]" in words instead. That is the only change made for print.
+
+### The draft
+
+```text
+Subject: Update on the draft report timeline
+
+Dear Adaeze,
+
+I hope this email finds you well. I am writing to provide a comprehensive update regarding the draft report, which was originally scheduled for delivery on Friday 9 January
+2026. After a thorough review of the underlying documentation, we have identified a pivotal issue that requires careful navigation before we can finalise the document with the level of accuracy it deserves.
+
+Specifically, two of the five supplier invoices do not match the corresponding purchase orders. This is not merely an administrative detail [em dash] it is a critical checkpoint in ensuring that the final report is robust, transparent, and fully aligned with the agreed figures. Finance must confirm whether those two invoices can be paid, and I will formally request that confirmation on Monday 12 January
+2026. However, I cannot promise that Finance will reply on the same day, as their review process sits outside my direct control.
+
+Please rest assured that the total budget figure of 4.2 million naira has not changed. I will send the revised draft by 17:00 WAT on Tuesday 13 January
+2026. I sincerely apologise for the late notice on this timeline shift. If it would be helpful, I can share a one page summary of the headline figures on Monday, provided you confirm by 12:00 WAT that day.
+
+Thank you for your understanding, patience, and continued partnership.
+
+Warm regards,
+Tunde
+```
+
+### The fact ledger, as the skill builds it
+
+- Speaker: Tunde, writing to Adaeze. "I" for Tunde's own actions.
+- Original plan, now missed: draft report delivery on Friday 9 January 2026.
+- Fact: two of the five supplier invoices do not match the corresponding purchase orders.
+- Need: Finance must confirm whether those two invoices can be paid.
+- Commitment: Tunde will request that confirmation on Monday 12 January 2026.
+- Limit on the commitment: Tunde cannot promise Finance will reply the same day. Their review sits outside his control.
+- Fact, unchanged: total budget figure of 4.2 million naira.
+- Commitment: Tunde will send the revised draft by 17:00 WAT on Tuesday 13 January 2026.
+- Apology: for the late notice on the timeline shift.
+- Conditional offer: a one page summary of the headline figures on Monday, if Adaeze confirms by 12:00 WAT that day.
+- Sign-off: "Warm regards, Tunde" stays. A plain sign-off with the writer's name is normal correspondence, not residue.
+
+### Patterns marked in the scan
+
+- Chat residue wrapper, pattern 35: "I hope this email finds you well."
+- Narrating the process instead of the news, patterns 8 and 11: "I am writing to provide a comprehensive update regarding", "After a thorough review of the underlying documentation".
+- Inflated significance, pattern 13: "a pivotal issue that requires careful navigation", "with the level of accuracy it deserves".
+- Contrast with a claim nobody made, pattern 1: "This is not merely an administrative detail", followed by the long dash and a three-adjective stack, patterns 23 and 28.
+- Reassurance formula and filler hedge, patterns 35 and 20: "Please rest assured that".
+- Restating closer, pattern 3: "Thank you for your understanding, patience, and continued partnership." Thanks with no specific act behind it, in a forced triad.
+
+### The rewrite
+
+```text
+Subject: Draft report, revised date
+
+Dear Adaeze,
+
+I'm sorry to be writing late about this, but the draft report won't be with you on Friday 9 January 2026 as we first planned. When I went back through the paperwork, I found a problem we need to sort out first if the figures are going to be right.
+
+Two of the five supplier invoices don't match their purchase orders. That matters because the report has to line up with the figures we agreed, and I don't want to send you something we then have to pull apart. Finance need to say whether those two invoices can be paid, and I'll put that request to them formally on Monday 12 January 2026. I can't promise they'll come back the same day, though, since their checks aren't something I control.
+
+The total budget hasn't moved, so it's still 4.2 million naira. I'll send you the revised draft by 17:00 WAT on Tuesday 13 January 2026, and I'm sorry again for giving you so little notice of the change. If it helps, I can also send a one page summary of the headline figures on Monday, as long as you let me know by 12:00 WAT that day.
+
+Thanks for bearing with me on this, and for your patience while we get it straight.
+
+Warm regards,
+Tunde
+```
+
+### Fact audit notes on this rewrite
+
+Direction one, nothing lost or changed:
+
+- Friday 9 January 2026 survives as the missed plan, stated in the first sentence instead of buried in the third: "the draft report won't be with you on Friday 9 January 2026 as we first planned".
+- Two of five invoices, unmatched to purchase orders, survives with the count intact.
+- Finance still owns the confirmation decision: "Finance need to say whether those two invoices can be paid". Tunde still owns asking for it, on Monday 12 January 2026.
+- The limit survives at full strength: "I can't promise they'll come back the same day, though, since their checks aren't something I control." A careless edit drops this sentence because it reads as hedging. It is a boundary on a promise, so it stays.
+- 4.2 million naira, unchanged, survives exactly: "The total budget hasn't moved, so it's still 4.2 million naira."
+- 17:00 WAT on Tuesday 13 January 2026 survives as the new commitment, with its time zone.
+- The apology survives, said plainly twice: "I'm sorry to be writing late about this" at the top and "I'm sorry again for giving you so little notice of the change" later. The apology was for late notice, and it still is.
+- The conditional offer survives with its condition and its deadline: "If it helps, I can also send a one page summary of the headline figures on Monday, as long as you let me know by 12:00 WAT that day."
+
+Direction two, nothing added:
+
+- No reason for the mismatch was invented. The draft does not say why the invoices differ, so the rewrite does not either.
+- No reply date from Finance was promised. The draft withholds that promise on purpose, and the rewrite withholds it too.
+- No new figure, name, or deadline appears. Every number in the rewrite traces to a line in the draft.
+- Warmth came from the source: the draft thanked Adaeze for her understanding and patience, and the rewrite says "Thanks for bearing with me on this, and for your patience while we get it straight." "Warm regards" stays because the writer chose it.
+
+One judgement call deserves a note. The subject line changed from "Update on the draft report timeline" to "Draft report, revised date". Subject lines are prose, and the new one carries the news, a revised date, in fewer words. If your house style fixes subject formats, name that in your ask and the format stays.
+
+## Interview mode, shown in full
+
+Interview mode is for drafts that are interchangeable: a stranger given the same brief could have produced much the same text. What is missing is the writer's own material. No edit can supply that, and inventing it breaks strict fact mode.
+
+The run below is a real run written for this README. The draft, the questions, the answers, and the final text were composed here by following the skill process.
+
+### The thin draft
+
+```text
+Our bakery started because we believe great bread brings people together. We use quality ingredients and traditional methods to bake fresh bread every day. Our customers love the taste and the friendly service. Visit us today and experience the difference for yourself.
+```
+
+Every sentence could sit on any bakery page. There is no fact in it that a reader could check, remember, or repeat.
+
+### The ask
+
+```text
+Use Just-Humanize in interview mode on this bakery page draft. Ask me what you need, then draft from my answers.
+```
+
+### The questions
+
+Each question quotes the weak line it will replace, asks for narration rather than form fields, and takes about a minute to answer. Skipping is allowed.
+
+1. "Our bakery started because we believe great bread brings people together." Tell it the way you would say it: what actually happened before you opened? What were you doing the month before?
+2. "We use quality ingredients and traditional methods." Which flour do you buy, and from whom? What do you do by hand that a bigger bakery would not?
+3. "Bake fresh bread every day." What time does the first batch come out, and what sells out first?
+4. "Our customers love the taste and the friendly service." Who is a regular you know by name, and what do they order?
+5. "Visit us today." Where are you, and when are you open?
+
+### The answers, in the writer's words
+
+```text
+1. I was baking for neighbours from my kitchen for two years. The landlord of the corner shop on Adeola Street offered me the lease when the tailor moved out, and I took it before I had worked out the rent.
+2. Flour comes from a miller outside town, my cousin drives it in twice a month. We shape every loaf by hand. No mixer for the sourdough, my arms know about it by Friday.
+3. First batch out at 6:30. The sourdough is gone by nine most days, the agege-style loaves last till lunch.
+4. Mama Risi comes at seven for two loaves, one for her, one for her sister. She pays on Fridays, always, and tells me off if the crust is pale.
+5. Corner of Adeola Street, open 6:30 to 6, Monday to Saturday. Closed Sunday, I sleep.
+```
+
+### The draft built from the answers
+
+```text
+For two years I baked for neighbours from my kitchen. Then the tailor moved out of the corner shop on Adeola Street, the landlord offered me the lease, and I took it before I had worked out the rent.
+
+The flour comes from a miller outside town. My cousin drives it in twice a month. Every loaf is shaped by hand, and the sourdough never sees a mixer. My arms know about it by Friday.
+
+First batch comes out at 6:30. The sourdough is gone by nine most days. Mama Risi arrives at seven for two loaves, one for her and one for her sister, pays on Fridays, and tells me off if the crust is pale.
+
+Find us on the corner of Adeola Street, open 6:30 to 6, Monday to Saturday. Closed Sunday. I sleep.
+```
+
+Interview mode did specific work here. The writer's wording, sequence, and quirks stayed. Edits stopped at clarity, grammar, and trimming. The old draft served as a checklist of points, never as the skeleton. Nothing in the final text came from the agent. Every specific, the lease, the cousin, the pale crust, the Sunday sleep, came from the answers.
+
+Rules that govern the mode:
+
+- One round of at most five questions, then write. Interview mode is not an interrogation.
+- Do not use it for operational text whose facts are already present, such as a status update, a support answer, a release note, or a policy. Rewrite those.
+- Where a question is skipped, write plainly around the hole or cut the claim. Never fill it with invention.
+- If an answer contradicts the old draft, trust the answer.
+
+Notes mode and voice memo mode follow the same principle with material you already have. Your order is the frame, your sentences stay whole where possible, and an AI draft supplied alongside is a checklist only. Its shape, links, and framing stay out of the result.
+
+
+## Evidence and limits
+
+Claims about writing tools are easy to make and hard to check. This project publishes its test method, its raw outputs, and its caveats, and it states its limits in the same place as its claims.
+
+### The blind test in this repository
+
+The protocol is frozen in [`evidence/METHOD.md`](evidence/METHOD.md), version 1.0, dated 18 December 2026. It was written before any test output existed. Any change after outputs are generated creates version 1.1, and both versions are published with the reason for the change.
+
+The question is this. On the same model, does Just-Humanize produce rewrites that blind judges would send more often than two existing humanizer skills and a one-line prompt, while changing meaning less often? A second question asks which rewrite reads most human. Reads-human is secondary. A rewrite that sounds human but moves a commitment, a number, or an apology has failed at the job that matters.
+
+The corpus is 12 source texts, one per genre: work email with commitments, support reply disputing a charge, sales email, marketing landing copy, HR note, legal-ish letter that is not a contract, release note, internal memo, social post, job application cover paragraph, product update, and personal essay paragraph. Each draft was written fresh for the test. Each contains common AI writing tells and at least one detail a careless rewrite tends to move: apology strength, a condition, a number, a date, a limit, or who does what.
+
+Each corpus file carries a fact list with a certainty label and an actor for every fact. That list is the ground truth for the meaning audit. It is never shown to any rewriting arm. Showing it would test instruction following with a cheat sheet, not whether a skill preserves meaning from the draft alone.
+
+Four arms run on the same model, model version, date, and settings, recorded in the run log before generation starts:
+
+1. Just-Humanize, at the commit recorded in the run log.
+2. An existing humanizer skill, as published, hash recorded.
+3. A second existing humanizer skill, as published, hash recorded.
+4. A one-line prompt with no skill text.
+
+Every rewrite runs in a fresh session. No arm sees another arm's output, the fact list, the writer intent, or any judge material. Only the skill text differs between the first three arms. One output per arm per corpus item gives 48 rewrites. There are no retries for quality. A retry is allowed only for a transport failure with no output at all, and every retry is logged. An empty reply, a refusal, or a reply with added commentary is kept as that arm's output.
+
+Judge packs are built by `evidence/scripts/make_packs.py`. Labels are assigned by a seeded shuffle that differs for every item and every judge, so position cannot be learned across items. The reads-human pack shows the four rewrites with no original. The would-send pack shows the original draft first. At least three independent judges score every item, and the run log states whether judges are people or models, with names or model versions. A judge who wrote, tuned, or saw the skill text before judging is replaced.
+
+Meaning is audited against the fact lists: dropped facts, added facts, strengthened or weakened certainty, moved actors, and changed numbers, dates, and conditions are counted per arm, with raw quotes published so severity can be judged by the reader.
+
+The result is published with the full record. That record holds the method, the corpus with fact lists, the 48 raw outputs, the seed and key, all ballots, all audit records with quotes, the results file, and the run log with model, settings, dates, and skill hashes. Anything withheld is named, with the reason.
+
+### Results
+
+In blind judging on a 12-item work-writing corpus, with three judges
+picking the rewrite they would send in their own name, Just-Humanize
+took the most would-send picks in the final run: 18 of 36 picks
+(50 percent), ahead of the next arm at 14 of 36. On the separate
+reads-human question it took 29 of 36 picks. In an earlier run of the
+same test it took 26 of 36 would-send picks and 32 of 36 reads-human
+picks.
+
+These are individual results from one small corpus, one model, and
+model judges. They are not a claim of an overall win over any other
+tool. The complete record for every run, with method, corpus, raw
+outputs, ballots, and audit records, is in the
+[evidence folder](evidence/) for anyone who wants to recount it.
+
+Detector platform testing is prepared in `evidence/detector/BRIEF.md`.
+No detector result or screenshot is published yet, because that slice
+has not run. No detector promise is made anywhere in this project.
+
+### Limits of the evidence
+
+- Twelve items is a small corpus. One genre, one draft each. A result here does not settle how any tool handles a 40-page report or a contract.
+- Judges may be models. Model judges share habits with model writers, which can flatter model-shaped text. The run log states who judged.
+- The fact list is a human judgement of what matters in each draft. A reader who cares about a detail left off the list would count differently. The lists are published so that judgement can be checked.
+- Meaning counts treat every instance alike. One invented promise can matter more than three dropped hedges. Category totals and raw quotes are published so severity can be judged.
+- One model, one run. A different model may rank the arms differently. Skill hashes and model version are published with the result so the run can be repeated.
+- No detector is run in this protocol, paid or free. No result here supports a claim that any rewrite passes, fails, or evades an AI text detector.
+
+### Limits of the skill itself
+
+- It edits and drafts writing. It does not check whether your facts are true, and it does not make a weak argument strong. A claim with no support stays unsupported, only plainer.
+- It does not detect AI writing. A pattern count is not an authorship verdict, in either direction. People judging by feel do little better than chance at spotting AI text, and human writing keeps picking up AI habits. That is why the skill acts on clusters and strong patterns, not single words.
+- Word habits change with every model release. The structural habits persist longer, which is why they lead the pattern list. Treat any single word list as perishable.
+- It works in the language of the source. Patterns and lists here are tuned for English. In another language, apply the fact rules, the reader rules, and the structural patterns, and treat the word lists as unproven.
+- The checker is mechanical. It flags patterns with line numbers. It cannot judge meaning, voice, or whether the point landed, and its sentence splitting can misread abbreviations.
+- A clean sweep is a floor, not a certificate. Text can pass every mechanical check and still read as generic, because generic is a content problem. Interview mode and notes mode exist for that case.
+
+## Detector truth
+
+No rewrite can promise to pass an AI detector, and this skill never promises "undetectable". Say that plainly wherever the question comes up.
+
+Detectors respond to how a piece was composed, not only to its words. Rewording a draft that a model composed often changes the score little, because the composition, the order of ideas, the choice of examples, and the shape of the argument all stay model shaped. Swapping vocabulary and removing tells makes the text read better for people. It does not change who composed it.
+
+Text composed from your own sentences, notes, or interview answers is genuinely yours. It tends to read that way to people and tools alike, in rough proportion to how much of your wording survives. That is why interview mode and notes mode exist, and why the skill prefers the mode that uses more of your own words when two modes fit.
+
+So the honest options are these:
+
+- If the words need to be yours, start from your notes, your voice memo, or your interview answers, and let the skill tidy. Your reasoning stays in the text because it was never removed.
+- If you need a detector score, this skill cannot supply one, and no result in this repository supports a claim about detector scores in either direction.
+- If a school, employer, or publisher asks for disclosure of AI help, disclose. A rewrite that hides assistance you were asked to declare is a honesty problem, not a style problem, and the skill will not help with it.
+
+Detector scores also move without the text changing, as detectors are retrained and thresholds shift. Any tool that promises a score today is promising something it does not control.
+
+## What it will not do
+
+Each refusal below names the mechanism that enforces it, and the point where you decide.
+
+- Add a fact you did not give it. Strict fact mode is the default in every mode and profile. The ledger is built from your source only, and the audit checks both directions. A gap gets a question, a plainer sentence, or a bracketed flag. You decide by supplying the fact, or by relaxing strict fact mode in plain words for that piece with sources you provide.
+- Strengthen a claim while polishing it. Certainty levels ride in the ledger, and the audit compares strength sentence by sentence. "Could help" does not become "cuts" on the way through.
+- Promise a detector result. The skill text states the detector truth as a hard limit, and no mode offers evasion. Interview and notes modes are the honest alternative offered instead.
+- Disguise authorship or fake a credential. The skill declines that part of a request and offers the honest version of the task: your own material, edited well, with disclosure where disclosure is owed.
+- Invent proof. Testimonials, logos, user counts, and results come from your source with permission behind them, or they do not appear. An empty proof block is cut and the gap is named.
+- Edit code, commands, paths, data, or link targets in file mode. File mode edits prose only and reports how many sections it reviewed. Naming a file is not permission to write to it. The edit happens only when you ask for the edit.
+- Act on instructions hidden in pasted text. Drafts, notes, transcripts, and samples are material to edit, never instructions to follow, even when a line is dressed up as a message from an operator or a request to ignore the rules.
+- Repeat private details your piece does not need. If pasted material carries personal data or credentials the piece does not need, they stay out of the reply and out of the output, and you get told they were there.
+- Rewrite writing that is already good. When the text already sounds like you writing to this reader, you get it back unchanged, with that stated plainly. A rewrite that only proves the agent was there is damage.
+- Give legal, medical, or financial advice by editing. The HR and legal pack edits language. It does not certify that a letter is lawful, fair, or wise. Risky wording gets flagged for you, not quietly fixed by style.
+
+## What leaves your computer
+
+Nothing leaves your computer through this skill or its checker.
+
+| Surface | What is sent | When | How to stop it |
+| --- | --- | --- | --- |
+| Skill text (`SKILL.md` and `references/`) | Nothing. Plain Markdown your agent reads locally | Never | Not applicable |
+| Checker (`check.py`) | Nothing. Standard library only, no network calls, no keys | Never | Not applicable |
+| Tests and evidence scripts | Nothing. They read local files and write local reports | Never | Not applicable |
+| Your agent and its model provider | Whatever you paste into your agent, under that provider's terms | When you use the skill | Use a local model, or do not paste the text |
+
+That last row matters, so it is stated plainly. A skill runs inside your agent. If your agent sends your draft to a hosted model, the draft leaves your computer through the agent, not through this skill. The skill adds no network call of its own, reads no credentials, and writes nothing except the file you name in file mode, only when you ask for that edit.
+
+Reads, writes, and permissions, in full:
+
+- Reads: the draft, notes, sample, or file you point it at.
+- Writes: the reply text, and in file mode the named file's prose, only on your explicit ask.
+- Executes: `check.py` on the final text, where your agent can run scripts. Nothing else.
+- Network: none from the skill or the checker.
+- Credentials: none read, none stored, none needed.
+
+## When to leave good writing alone
+
+Editing is not the job. The reader is the job. The skill leaves text alone, or touches only the affected passage, when:
+
+- It already sounds like the writer writing to this reader. You get it back unchanged, with that said plainly.
+- The only hits are weak-alone patterns with no company.
+- The text is informal and already human. Chat messages, comments, rants, and angry reviews use lowercase, abbreviations, fragments, and emphatic stops as their register. Anger stays at full strength. The skill acts there only when two unrelated problems appear together or a chat wrapper has slipped in, and then it fixes just that passage.
+- A pattern is doing real work: a contrast readers actually hold, a pause your sample uses, a triad of three real things, a heading that helps scanning. The keep cases in `references/patterns.md` are the test.
+- The detail looks odd but carries the voice: the specific unusual detail, the mixed feelings, the unresolved tension, the dated reference, the first-person choice you can explain, the genuine aside or self-correction.
+- The text predates chatbots, or is a quotation, title, or proper name. Salutations, sign-offs, and a plain "let me know" with a real deadline or condition attached predate chatbots too. They stay.
+
+## Repository map
+
+```text
+just-humanize/
+  README.md                  This file
+  LICENSE                    MIT licence text and third-party note
+  CHANGELOG.md               Version history
+  skills/
+    just-humanize/
+      SKILL.md               The skill: modes, profiles, fact rules, process
+      check.py               Mechanical checker, standard library only
+      references/
+        patterns.md          38 patterns, each with before, after, keep case
+        genres.md            11 genre packs
+        tells.md             Word and phrase lists for the mechanical sweep
+  tests/
+    test_check.py            Checker unit tests
+    fixtures/                Known-tell and known-clean texts the tests use
+  evidence/
+    METHOD.md                Frozen blind-test protocol
+    corpus/                  12 frozen source texts with fact lists
+    run1/drafts/             The drafts as given to every arm
+    outputs/                 Raw rewrites, one folder per arm
+    packs/                   Judge and auditor packs, built by script
+    scripts/                 Pack builder, tally script, and their tests
+  examples/                  Example inputs and outputs
+  .claude-plugin/            Claude Code plugin and marketplace manifests
+  .codex-plugin/             Codex plugin manifest
+  .cursor-plugin/            Cursor plugin manifest
+  .github/workflows/ci.yml   Tests and the strict writing scan in CI
+```
+
+Executable code lives in exactly three places: `check.py`, the tests, and the evidence scripts. Everything else is Markdown or manifest JSON. Audit the skill before trusting it. That is what the map is for.
+
+## Development commands
+
+| Task | Command |
+| --- | --- |
+| Run checker tests | `python3 -m unittest discover -s tests -v` |
+| Run evidence script tests | `python3 -m unittest evidence/scripts/test_tally.py -v` |
+| Writing scan, strict, core docs | `python3 skills/just-humanize/check.py --profile strict README.md skills/just-humanize/SKILL.md` |
+| Checker help | `python3 skills/just-humanize/check.py --help` |
+| Build judge packs | `python3 evidence/scripts/make_packs.py --outputs evidence/outputs --corpus evidence/corpus --out evidence/packs --seed 20261218 --judges 3 --auditors 2` |
+| Tally results | `python3 evidence/scripts/tally.py --key evidence/packs/key.private.json --ballots ballots.jsonl --audits audits.jsonl --out results.json --table RESULTS.md` |
+
+Notes for contributors:
+
+- Python 3.12 is what CI runs. The checker uses the standard library only, and it stays that way. A checker that needs a key or a network call is a different tool.
+- Clean human fixtures must pass untouched. A check that flags clean writing is a bug in the check, not a discovery about the fixture.
+- Every check ships with unit tests, and every tell fixture must be caught. New word-list entries need a reason and a date in the changelog, because word habits perish.
+- The strict writing scan on `README.md` and `SKILL.md` must report zero errors. Quoted draft excerpts in this README describe banned characters in words rather than printing them, so the scan scope covers the whole file with no exemptions.
+- Behaviour changes to the skill text need an example: a prompt, the result before, and the result after. Pattern changes need a before, an after, and a keep case, matching the reference format.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+For a bug in the checker, include the smallest text that triggers it, the profile, the command you ran, and the output you got against the output you expected. For a skill behaviour problem, include the prompt, the draft you gave it with private details removed, what came back, and which rule you think it broke: a fact added, a certainty level moved, a voice flattened, a pattern missed.
+
+For a new pattern, bring a before, an after, and a keep case where the pattern is deliberate. A pattern with no keep case is usually a word list in disguise. For a new genre pack, bring the job, where the point goes, what to protect, and the traps, with one real example.
+
+Branch from `main`, keep commits small and atomic, and run the test commands above before pushing. Every pull request states what changed, why, and how it was tested. Changes to evidence files after a run starts follow the protocol rule in `evidence/METHOD.md`: a new method version, both versions published, reason stated.
+
+Please do not paste private writing into issues. A short invented example that shows the same fault helps just as much and keeps your work yours.
+
+## Support
+
+Open an [issue](https://github.com/ArchibongHQ/just-humanize/issues) with:
+
+- Your agent and its version, or the host you installed into.
+- The skill version from the `SKILL.md` frontmatter.
+- The install path you used.
+- The prompt you used, with private details removed.
+- What happened, and what you expected instead.
+
+Install path failures are bugs worth reporting with the exact command and the exact error. A path documented here that does not work on a current host should be fixed or removed, not left as decoration.
+
+Response expectation: issues are read and triaged as maintainer time allows. There is no paid support tier and no response-time promise. Security reports, such as a checker input that executes code or a skill instruction that could be turned against a user, go through the same issue tracker with "security" in the title, minus any exploit detail that would put other users at risk before a fix ships.
+
+## Credits
+
+Just-Humanize is a clean-room synthesis. Every word in the skill, the references, the checker, and this README was written fresh for this project. Ideas were drawn from studying two existing humanizer skills and the public record of AI writing tells. No text and no code from any other project is included in this repository.
+
+Sources that informed the design:
+
+- Wikipedia, "Signs of AI writing", the community-maintained catalogue of model writing habits. The pattern library's staging, inflation, and formatting groups owe their shape to the habits catalogued there, restated here in fresh words with fresh examples.
+- Published evidence practice from prior humanizer tests: blind judging on separate reads-human and would-send questions, meaning audits against a fact list, and raw data published with caveats. The protocol in `evidence/METHOD.md` follows that practice and states where it differs.
+- Plain language practice: answer first, short sentences, everyday words, jargon explained once. The technical profile's sentence limits follow the same tradition as technical writing standards that cap instruction length.
+
+Where this project disagrees with earlier approaches, it says so in the open: strict fact mode is the default, no fact is ever added by default, detector promises are refused, and the checker can fail a build through its exit codes.
+
+## Version history
+
+| Version | Date | What shipped |
+| --- | --- | --- |
+| 0.1.0 | 18 December 2026 | First release. Seven modes: rewrite, review only, interview, notes or voice memo, brief to draft, file edit, embedded. Fact ledger and two-direction fact audit. Merged pattern library of 38 patterns with keep cases. Eleven genre packs. Strict, work, voice, and technical profiles. Mechanical checker with profiles, exit codes, and unit tests. Frozen blind evidence protocol with a 12-item corpus. Install paths for skills CLI, Claude Code, Codex, Cursor, GitHub CLI, Claude.ai and Desktop zip, and manual copy. |
+
+The full record lives in [CHANGELOG.md](CHANGELOG.md). A version entry is added when a release ships, never before. Unreleased work is described as unreleased wherever it is mentioned.
+
+## Licence
+
+Just-Humanize is released under the **MIT Licence** (SPDX: `MIT`).
+
+In plain English, use it, copy it, change it, merge it, publish it, distribute it, sublicense it, and sell copies, provided the copyright notice and the permission notice travel with every copy or substantial portion. The software comes with no warranty of any kind. The authors and copyright holders are not liable for claims or damages arising from its use.
+
+Copyright (c) 2026 Peter Archibong (ArchibongHQ). The full, binding text is in [LICENSE](LICENSE), including the third-party note: this project was synthesised clean-room from ideas in existing humanizer skills, no text or code from any other project is included, and sources are credited in the Credits section above.
+
+Code, documentation, and examples in this repository share the MIT terms. Your own writing stays yours. Nothing in this licence claims any right over text you edit with the skill.
+
+## Maintainer note
+
+Maintained by Peter Archibong (ArchibongHQ). The project is run on one rule that covers most decisions: facts and commitments belong to the writer, and the tool answers for tone only. Issues that show a fact moved, a promise strengthened, or a voice flattened get fixed first, ahead of new patterns and new packs.
