@@ -1,0 +1,33 @@
+{
+  "name": "just-humanize",
+  "version": "0.1.0",
+  "description": "Remove AI tone from work writing without changing facts, commitments, or voice, with a fact audit, interview mode, and a mechanical checker.",
+  "author": {
+    "name": "Peter Archibong (ArchibongHQ)",
+    "url": "https://github.com/ArchibongHQ"
+  },
+  "homepage": "https://github.com/ArchibongHQ/just-humanize",
+  "repository": "https://github.com/ArchibongHQ/just-humanize",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "humanize",
+    "prose",
+    "plain-language",
+    "fact-checking"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Just-Humanize",
+    "shortDescription": "Remove AI tone without changing what your text commits to",
+    "longDescription": "Remove AI tone from work writing without changing facts, commitments, or voice, with a fact audit, interview mode, and a mechanical checker.",
+    "category": "Productivity",
+    "developerName": "Peter Archibong (ArchibongHQ)",
+    "websiteUrl": "https://github.com/ArchibongHQ/just-humanize",
+    "defaultPrompt": [
+      "Use $just-humanize to rewrite this draft without changing its facts or commitments.",
+      "Just-humanize this file and show the fact audit."
+    ]
+  }
+}

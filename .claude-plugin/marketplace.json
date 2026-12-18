@@ -1,0 +1,13 @@
+{
+  "name": "just-humanize",
+  "owner": {
+    "name": "Peter Archibong (ArchibongHQ)"
+  },
+  "plugins": [
+    {
+      "name": "just-humanize",
+      "source": "./",
+      "description": "Remove AI tone from work writing without changing facts, commitments, or voice, with a fact audit, interview mode, and a mechanical checker."
+    }
+  ]
+}
