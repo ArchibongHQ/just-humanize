@@ -1,0 +1,21 @@
+# Version 5.1.0
+
+Released on 19 March 2027.
+
+## Scheduled reports
+
+You can now schedule reports to run daily, weekly, or monthly. Each workspace can have up to 20 active scheduled reports. A 21st report will need to wait until a workspace admin pauses or deletes an existing one. Scheduled reports are available on paid plans only.
+
+## Reminder fix
+
+We have fixed the issue that duplicated reminder emails for some users.
+
+## Known issue
+
+The separate issue where charts sometimes load with last week dates has not been fixed in this release. We are still investigating, and we do not yet have a date to share for that fix.
+
+## Action required
+
+Workspace admins must turn on scheduled reports in settings before anyone in the workspace can use them. All other users do not need to take any action to receive the reminder fix.
+
+Thanks for being with us.

@@ -1,0 +1,14 @@
+Subject: Update on the staging link timeline
+
+Dear Funmi,
+
+The staging link was due on Wednesday 10 March 2027. It will be late, and I am sorry for the short notice.
+
+The payment provider has not yet sent the test keys we need to finish the checkout flow. Without them, we cannot check that checkout works with real payment behaviour. I chased the provider on Monday 8 March 2027, but I cannot promise when they will reply. That is up to them.
+
+The project budget of 7.8 million naira has not changed. I will send the staging link by 16:00 WAT on Monday 15 March 2027.
+
+If you approve a placeholder checkout by 12:00 WAT on Thursday 11 March 2027, I can demo the rest of the site on Friday 12 March 2027. I am not committing to a go-live date here, as that will depend on your sign-off after testing.
+
+Warm regards,
+Kelechi
