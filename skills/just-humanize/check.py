@@ -161,6 +161,46 @@ VAGUE_SUBJECT_PHRASES = (
 )
 DUTY_BULLET_OPENERS = ("responsible for", "duties include", "tasked with")
 
+# Email ethos flags, warn only in every profile (severity_for leaves
+# them warnings, strict and technical included). Stock warmth is the
+# formula that fits any reader; a thanks for one named thing is not
+# in this list and stays quiet. The hesitate line is stock only when
+# no contact detail stands near it, so it is checked separately.
+STOCK_WARMTH = (
+    r"i hope you(?:'re| are) doing well",
+    r"i hope all is well with you",
+    r"i hope this (?:email|letter|message) finds you in good "
+    r"(?:health|spirits)",
+    r"wish(?:ing)? you all the best",
+    r"thank(?:s| you)(?: so much)? for your continued "
+    r"(?:support|loyalty|business|custom)",
+    r"your (?:support|loyalty) means (?:the world|everything) to us",
+    r"we (?:truly |really )?value your (?:business|custom|loyalty)",
+    r"at your earliest convenience",
+)
+HESITATE_LINE = (r"(?:please )?do not hesitate to "
+                 r"(?:contact|reach out to) (?:me|us)")
+# A warm move, counted loosely: please counts, because in many
+# registers it is the politeness move, and charging a writer for
+# using it would punish form, not coldness. Stock warmth counts as
+# attempted warmth here; its own flag carries that fix.
+WARM_MOVE = re.compile(
+    r"\b(?:thank|thanks|sorry|apolog\w+|welcome|please|appreciat\w+|"
+    r"glad|pleased|congratulations|well done|good luck|take care|"
+    r"hope you|hope all|wishing|warm regards|warmly|best wishes|"
+    r"enjoy)\b", re.I)
+GREETING_RE = re.compile(
+    r"(?im)^[ \t]*((?:hi|hey|hello|dear)\s+[^,\n:]{1,40})[, :]")
+SIGNOFF_RE = re.compile(
+    r"(?im)^[ \t]*(warm regards|kind regards|best regards|regards|"
+    r"yours sincerely|yours faithfully|sincerely yours|sincerely|"
+    r"respectfully|warmly|best wishes|all the best|best|cheers|"
+    r"thanks|thank you|take care|talk soon|see you soon)[,!]?[ \t]*$")
+FORMAL_TITLES = frozenset((
+    "sir", "madam", "dr", "mr", "ms", "mrs", "miss", "professor",
+    "prof", "reverend", "honourable", "honorable", "hiring",
+))
+
 CHAT_RESIDUE = (
     "as an ai", "as a language model", "i cannot browse",
     "i can't browse", "my training data", "my knowledge cutoff",
@@ -697,6 +737,99 @@ def check_text(text, profile=DEFAULT_PROFILE):
                 "pair them, a named person takes Yours sincerely. Check "
                 "the country and form", close.start())
 
+    # Email ethos: coldness, stock warmth, core length, register.
+    # Scoped to email or official shape (a Subject line, or a greeting
+    # with a sign-off) so essays and cards stay quiet. Core words are
+    # the body alone: subject, greeting, sign-off and the name under
+    # it do not count toward the band.
+    ethos_greeting = GREETING_RE.search(vocab)
+    ethos_signoff = SIGNOFF_RE.search(vocab)
+    email_shape = has_subject or bool(ethos_greeting and ethos_signoff)
+    if email_shape:
+        core_lines = []
+        signoff_line = line_of(vocab, ethos_signoff.start()) \
+            if ethos_signoff else -1
+        for number, raw_line in enumerate(vocab.split("\n"), start=1):
+            if re.match(r"(?i)[ \t]*subject:", raw_line):
+                continue
+            if number == signoff_line:
+                continue
+            if number == signoff_line + 1 and \
+                    len(WORD_RE.findall(raw_line)) <= 3 and \
+                    "." not in raw_line:
+                continue  # the name under the sign-off
+            if ethos_greeting and number == line_of(
+                    vocab, ethos_greeting.start()):
+                # Drop the greeting, keep any body sharing its line.
+                raw_line = raw_line[GREETING_RE.search(raw_line).end():]
+            core_lines.append(raw_line)
+        core_text = "\n".join(core_lines)
+        core_words = len(WORD_RE.findall(core_text))
+        shape_line = line_of(vocab, (ethos_greeting or ethos_signoff
+                                     ).start()) if ethos_greeting \
+            or ethos_signoff else 1
+
+        if core_words >= 50 and not WARM_MOVE.search(
+                core_text + " " + (ethos_signoff.group(1)
+                                   if ethos_signoff else "")):
+            add("email-coldness", shape_line,
+                "%d core words with no warm move (thanks, sorry, "
+                "welcome, please, or the like); tone lands colder "
+                "than meant, so make warmth the source already has "
+                "legible and never invent it" % core_words)
+
+        for pattern in STOCK_WARMTH:
+            for match in re.finditer(pattern, vocab, flags=re.I):
+                add("stock-warmth", line_of(vocab, match.start()),
+                    "stock warmth fits any reader: %s; keep one warm "
+                    "move for one named thing, or cut it"
+                    % " ".join(match.group(0).split())[:60],
+                    match.start())
+        contact_detail = re.search(
+            r"[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d ()-]{6,}\d", vocab)
+        if not contact_detail:
+            for match in re.finditer(HESITATE_LINE, vocab, flags=re.I):
+                add("stock-warmth", line_of(vocab, match.start()),
+                    "stock warmth with no contact detail near it: %s; "
+                    "give the detail or cut the line"
+                    % " ".join(match.group(0).split())[:60],
+                    match.start())
+
+        # Completeness overrun is an email band, so it needs the
+        # Subject line that marks email shape. A long official letter
+        # without one is not charged with an email length.
+        if has_subject and core_words > 125:
+            add("email-length-overrun", shape_line,
+                "%d core words, over the 50 to 125 warm work mail "
+                "band; cut gloss, restatement, and stock warmth "
+                "first, never a locked fact or warm move. Long mail "
+                "earns length with structure and a reason"
+                % core_words)
+
+        if ethos_greeting and ethos_signoff:
+            greeting_text = " ".join(ethos_greeting.group(1).split())
+            greeting_words = greeting_text.lower().split()
+            signoff_text = ethos_signoff.group(1).lower()
+            casual_greeting = greeting_words[0] in ("hi", "hey")
+            formal_greeting = greeting_words[0] == "dear" and \
+                len(greeting_words) > 1 and \
+                greeting_words[1].strip(".") in FORMAL_TITLES
+            formal_signoff = signoff_text in (
+                "warm regards", "yours sincerely", "yours faithfully",
+                "respectfully")
+            casual_signoff = signoff_text in (
+                "cheers", "thanks", "thank you", "best", "talk soon",
+                "see you soon", "take care", "all the best")
+            if (casual_greeting and formal_signoff) or \
+                    (formal_greeting and casual_signoff):
+                add("register-mismatch",
+                    line_of(vocab, ethos_signoff.start()),
+                    "greeting '%s' and sign-off '%s' sit in different "
+                    "registers; keep greeting, sign-off, titles and "
+                    "directness in one politeness bundle"
+                    % (greeting_text, ethos_signoff.group(1)),
+                    ethos_signoff.start())
+
     # Paragraph length uniformity: four or more full paragraphs landing
     # at near the same length reads as rhythm by rule. Short greetings,
     # sign-offs, headings and lists are not counted.
@@ -755,6 +888,9 @@ Limits, stated plainly:
   check. Double-quoted spans are ignored by vocabulary checks, so a
   quoted tell is not charged to the writer. Single quotes are not
   treated as quotation, because apostrophes make them unreliable.
+  Email and official shape flags (coldness, stock warmth, core
+  length over the band, greeting and sign-off register) warn in
+  every profile and never error.
   Density checks (semicolons, triads, exclamations) need repeat hits,
   so one natural instance stays quiet. Triads are counted only in the
   Oxford form (a, b, and c). Sentence splitting is mechanical and can

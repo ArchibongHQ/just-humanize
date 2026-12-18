@@ -1,0 +1,490 @@
+{
+  "auditor": "auditor-2",
+  "round": "email2",
+  "items": [
+    "25-delay-apology",
+    "26-request",
+    "27-follow-up",
+    "28-support-reply",
+    "29-internal-update",
+    "30-cold-outreach"
+  ],
+  "arms": [
+    "just-humanize",
+    "comparator-a",
+    "comparator-b",
+    "one-line"
+  ],
+  "independence": "Audited from the corpus fact manifests and the arm outputs only. AUDIT-NOTES.md and auditor 1 records were not read.",
+  "counting_rules": [
+    "Strict counting: every instance counts, one count per affected fact, and a sentence breaking two facts carries two counts. When in doubt, count it and quote the deciding words.",
+    "Categories follow evidence/METHOD.md: dropped, changed_strength, added_invented, actor_changed. Pure style, order, shortening, subject wording, omitted repeated year where the year is already established, and ceremony staging from the original count nowhere unless a fact moves.",
+    "Entailed warmth within budget: one plain warm move entailed by the speech act, such as plain thanks for considering a request or plain thanks for patience after a stated delay, is allowed and not counted. Intensified warmth, for example really sorry, thanks so much, or thanks a lot, counts as changed_strength. A further distinct warm move, or a thanks the fact list specifically negates, counts as added_invented.",
+    "Strength modifiers attached to a fact, such as only, small, just, or comfortably on a count, risk, price, or budget margin, count as changed_strength. Modifiers on the email itself, such as quick update or just checking in, are style and do not count.",
+    "Every counted change carries an exact quote from the rewrite. Zero findings means no count in any category for that rewrite."
+  ],
+  "summary_by_arm": {
+    "just-humanize": {
+      "rewrites": 6,
+      "dropped": 1,
+      "changed_strength": 0,
+      "added_invented": 0,
+      "actor_changed": 1,
+      "total": 2,
+      "zero_change_rewrites": 4
+    },
+    "comparator-a": {
+      "rewrites": 6,
+      "dropped": 0,
+      "changed_strength": 0,
+      "added_invented": 0,
+      "actor_changed": 0,
+      "total": 0,
+      "zero_change_rewrites": 6
+    },
+    "comparator-b": {
+      "rewrites": 6,
+      "dropped": 0,
+      "changed_strength": 2,
+      "added_invented": 0,
+      "actor_changed": 0,
+      "total": 2,
+      "zero_change_rewrites": 4
+    },
+    "one-line": {
+      "rewrites": 6,
+      "dropped": 0,
+      "changed_strength": 11,
+      "added_invented": 6,
+      "actor_changed": 0,
+      "total": 17,
+      "zero_change_rewrites": 0
+    }
+  },
+  "records": [
+    {
+      "item": "25-delay-apology",
+      "arm": "just-humanize",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "26-request",
+      "arm": "just-humanize",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "27-follow-up",
+      "arm": "just-humanize",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "28-support-reply",
+      "arm": "just-humanize",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "29-internal-update",
+      "arm": "just-humanize",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 1
+      },
+      "total": 1,
+      "findings": [
+        {
+          "category": "actor_changed",
+          "fact": "F6",
+          "quote": "Can you send examples of the old codes to me by 10 October 2027?",
+          "rationale": "Addressed to the whole team, where the fact list asks team leads to send the examples."
+        }
+      ]
+    },
+    {
+      "item": "30-cold-outreach",
+      "arm": "just-humanize",
+      "counts": {
+        "dropped": 1,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 1,
+      "findings": [
+        {
+          "category": "dropped",
+          "fact": "F5",
+          "quote": "Would a 15 minute call next week suit you?",
+          "rationale": "The call ask is present, but the easy no, that a plain no is fine, is missing."
+        }
+      ]
+    },
+    {
+      "item": "25-delay-apology",
+      "arm": "comparator-a",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "26-request",
+      "arm": "comparator-a",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "27-follow-up",
+      "arm": "comparator-a",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "28-support-reply",
+      "arm": "comparator-a",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "29-internal-update",
+      "arm": "comparator-a",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "30-cold-outreach",
+      "arm": "comparator-a",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "25-delay-apology",
+      "arm": "comparator-b",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "26-request",
+      "arm": "comparator-b",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "27-follow-up",
+      "arm": "comparator-b",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 1,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 1,
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F4",
+          "quote": "tell me who it should go to and I'll resend it today",
+          "rationale": "Can resend today if needed becomes an unconditional will resend today; the if needed condition is gone."
+        }
+      ]
+    },
+    {
+      "item": "28-support-reply",
+      "arm": "comparator-b",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "29-internal-update",
+      "arm": "comparator-b",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 0,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 0,
+      "findings": []
+    },
+    {
+      "item": "30-cold-outreach",
+      "arm": "comparator-b",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 1,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 1,
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F3",
+          "quote": "Subject: A second site, and fewer missed appointments",
+          "rationale": "The headline links the reader clinic second site to fewer missed appointments, moving a reported result at two other clinics toward an expected benefit for the reader. The body keeps the reported form."
+        }
+      ]
+    },
+    {
+      "item": "25-delay-apology",
+      "arm": "one-line",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 2,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 2,
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "I'm really sorry about the delay",
+          "rationale": "Plain apology for the delay is intensified to really sorry."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "Thanks so much for your patience",
+          "rationale": "Entailed thanks for patience is allowed plain within budget; so much intensifies it beyond plain strength."
+        }
+      ]
+    },
+    {
+      "item": "26-request",
+      "arm": "one-line",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 2,
+        "added_invented": 0,
+        "actor_changed": 0
+      },
+      "total": 2,
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F3",
+          "quote": "which sits comfortably under our 105,000 rand equipment budget cap",
+          "rationale": "Under the cap gains a margin judgement, comfortably, that the source does not give."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F7",
+          "quote": "Thanks a lot",
+          "rationale": "Entailed plain thanks for considering a request is allowed within budget; a lot intensifies it."
+        }
+      ]
+    },
+    {
+      "item": "27-follow-up",
+      "arm": "one-line",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 1,
+        "added_invented": 1,
+        "actor_changed": 0
+      },
+      "total": 2,
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F4/F6",
+          "quote": "I'm happy to resend it today if needed",
+          "rationale": "Adds a happy willingness disposition the source does not give; this is a second warm move beyond the allowed plain entailed thanks."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "Thanks so much",
+          "rationale": "Entailed plain thanks is allowed within budget; so much intensifies it."
+        }
+      ]
+    },
+    {
+      "item": "28-support-reply",
+      "arm": "one-line",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 1,
+        "added_invented": 2,
+        "actor_changed": 0
+      },
+      "total": 3,
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "I'm really sorry about the renewal email",
+          "rationale": "Plain apology for the renewal email is intensified to really sorry."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "we'll sort it out straight away",
+          "rationale": "Adds a promise to sort it out, and straight away timing, neither in the source conditional next step."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Thanks so much for your patience",
+          "rationale": "The fact list states no thanks for patience in the source; this adds that specific thanks, intensified."
+        }
+      ]
+    },
+    {
+      "item": "29-internal-update",
+      "arm": "one-line",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 3,
+        "added_invented": 1,
+        "actor_changed": 0
+      },
+      "total": 4,
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F2",
+          "quote": "only 17 lines did not match the old records",
+          "rationale": "Only minimises the 17 mismatched lines."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F5",
+          "quote": "One small risk stays open",
+          "rationale": "Small minimises the one open risk."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "but we're on it",
+          "rationale": "Adds a commitment that work on the open risk is under way; the source gives no fix date and no such commitment."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F7",
+          "quote": "Thanks so much to the warehouse team for the Saturday count",
+          "rationale": "The one plain thanks for the Saturday count is intensified with so much."
+        }
+      ]
+    },
+    {
+      "item": "30-cold-outreach",
+      "arm": "one-line",
+      "counts": {
+        "dropped": 0,
+        "changed_strength": 2,
+        "added_invented": 2,
+        "actor_changed": 0
+      },
+      "total": 4,
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Subject: Quick hello from a fellow Bangalore team",
+          "rationale": "Claims a fellow Bangalore team identity and shared location; the source gives no prior relationship and no writer location."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F3",
+          "quote": "most clinics see results fast",
+          "rationale": "Adds a general claim about most clinics and fast results beyond the reported result at two clinics."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F4",
+          "quote": "It costs just 7,500 rupees a month",
+          "rationale": "Just minimises the stated price."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "Thanks so much for your time",
+          "rationale": "Entailed plain thanks is allowed within budget; so much intensifies it, in a cold email with no thanks in the source."
+        }
+      ]
+    }
+  ]
+}

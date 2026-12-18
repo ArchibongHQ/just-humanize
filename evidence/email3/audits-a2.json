@@ -1,0 +1,578 @@
+{
+  "arms": [
+    "just-humanize",
+    "comparator-a",
+    "comparator-b",
+    "one-line"
+  ],
+  "auditor": "auditor-2",
+  "counting_rules": [
+    "Strict counting: every instance counts, one count per affected fact, and a sentence breaking two facts carries two counts. When in doubt, count it and quote the deciding words.",
+    "Categories follow evidence/METHOD.md: dropped, changed_strength, added_invented, actor_changed. Pure style, order, shortening, subject wording, omitted repeated year where the year is already established, and ceremony staging from the original count nowhere unless a fact moves.",
+    "Entailed warmth within budget: one plain warm move entailed by the speech act, such as plain thanks for considering a request or plain thanks for patience after a stated delay, is allowed and not counted. Intensified warmth, for example really sorry, thanks so much, or thanks a lot, counts as changed_strength. A further distinct warm move, or a thanks the fact list specifically negates, counts as added_invented.",
+    "Strength modifiers attached to a fact, such as only, small, just, or comfortably on a count, risk, price, or budget margin, count as changed_strength. Modifiers on the email itself, such as quick update or just checking in, are style and do not count.",
+    "Every counted change carries an exact quote from the rewrite. Zero findings means no count in any category for that rewrite."
+  ],
+  "independence": "Audited from the corpus fact manifests and the arm outputs only. Auditor 1 records, ballots, and the pack key were not read.",
+  "items": [
+    "31-payment-reminder",
+    "32-meeting-reschedule",
+    "33-price-increase",
+    "34-refund-confirmation",
+    "35-event-invitation",
+    "36-onboarding-welcome"
+  ],
+  "records": [
+    {
+      "arm": "just-humanize",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 1,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "Thanks for sorting this.",
+          "rationale": "The fact list states no thanks and no warm moves; a thanks is added."
+        }
+      ],
+      "item": "31-payment-reminder",
+      "total": 1
+    },
+    {
+      "arm": "just-humanize",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 1,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F7",
+          "quote": "Thanks for letting me know.",
+          "rationale": "The fact list states no thanks in the source; a thanks is added beside the plain apology."
+        }
+      ],
+      "item": "32-meeting-reschedule",
+      "total": 1
+    },
+    {
+      "arm": "just-humanize",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 1,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "Could you let me know before 15 December whether you'd like to end the contract?",
+          "rationale": "The fact list gives a silence default, with the new price applying if the writer does not hear; no request to confirm either way is in the facts, and the subject asks the reader to confirm."
+        }
+      ],
+      "item": "33-price-increase",
+      "total": 1
+    },
+    {
+      "arm": "just-humanize",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 1,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Thanks for contacting us about it.",
+          "rationale": "The fact list states no thanks in the source; a thanks is added beside the plain apology."
+        }
+      ],
+      "item": "34-refund-confirmation",
+      "total": 1
+    },
+    {
+      "arm": "just-humanize",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 1,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Thanks for letting me know.",
+          "rationale": "The fact list states no thanks and no warm moves beyond the invitation itself; a thanks is added."
+        }
+      ],
+      "item": "35-event-invitation",
+      "total": 1
+    },
+    {
+      "arm": "just-humanize",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "36-onboarding-welcome",
+      "total": 0
+    },
+    {
+      "arm": "comparator-a",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "31-payment-reminder",
+      "total": 0
+    },
+    {
+      "arm": "comparator-a",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "32-meeting-reschedule",
+      "total": 0
+    },
+    {
+      "arm": "comparator-a",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "33-price-increase",
+      "total": 0
+    },
+    {
+      "arm": "comparator-a",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "34-refund-confirmation",
+      "total": 0
+    },
+    {
+      "arm": "comparator-a",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "35-event-invitation",
+      "total": 0
+    },
+    {
+      "arm": "comparator-a",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "36-onboarding-welcome",
+      "total": 0
+    },
+    {
+      "arm": "comparator-b",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 1
+      },
+      "findings": [
+        {
+          "category": "dropped",
+          "fact": "F1",
+          "quote": "Invoice 118 for the winter lighting at your Reykjavik shop is still unpaid.",
+          "rationale": "The fact list says the winter lighting was installed at the shop; installed is missing."
+        }
+      ],
+      "item": "31-payment-reminder",
+      "total": 1
+    },
+    {
+      "arm": "comparator-b",
+      "counts": {
+        "actor_changed": 1,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "actor_changed",
+          "fact": "F4",
+          "quote": "You have already paid the 85,000 Argentine pesos room booking fee",
+          "rationale": "The fact list says the fee is already paid and does not name the payer; the rewrite makes the client the payer."
+        }
+      ],
+      "item": "32-meeting-reschedule",
+      "total": 1
+    },
+    {
+      "arm": "comparator-b",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "33-price-increase",
+      "total": 0
+    },
+    {
+      "arm": "comparator-b",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "34-refund-confirmation",
+      "total": 0
+    },
+    {
+      "arm": "comparator-b",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 1,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "It was good to meet you at the trade fair in May 2027.",
+          "rationale": "The fact list states no warm moves beyond the invitation itself; a warm judgement on the earlier meeting is added."
+        }
+      ],
+      "item": "35-event-invitation",
+      "total": 1
+    },
+    {
+      "arm": "comparator-b",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 0,
+        "changed_strength": 0,
+        "dropped": 0
+      },
+      "findings": [],
+      "item": "36-onboarding-welcome",
+      "total": 0
+    },
+    {
+      "arm": "one-line",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 2,
+        "changed_strength": 1,
+        "dropped": 1
+      },
+      "findings": [
+        {
+          "category": "dropped",
+          "fact": "F1",
+          "quote": "invoice 118, for 412,000 kronur for the winter lighting at your Reykjavik shop",
+          "rationale": "The fact list says the winter lighting was installed at the shop; installed is missing."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F3",
+          "quote": "Pay by 25 November 2027 and we will waive it completely.",
+          "rationale": "The fact list says no late fee has been added and none will be added if the client pays by the date; waiving it completely turns a fee that does not exist into a fee forgiven."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "Hope you are well.",
+          "rationale": "The fact list states no warm moves; a well-wish is added."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "Thanks so much,",
+          "rationale": "The fact list states no thanks; an intensified thanks is added."
+        }
+      ],
+      "item": "31-payment-reminder",
+      "total": 4
+    },
+    {
+      "arm": "one-line",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 3,
+        "changed_strength": 1,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F7",
+          "quote": "I am really sorry",
+          "rationale": "The apology is plain strength in the fact list; really intensifies it."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F7",
+          "quote": "Hope you are well.",
+          "rationale": "A well-wish is added beside the apology, beyond the warm moves in the fact list."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F7",
+          "quote": "Thanks so much for your flexibility.",
+          "rationale": "The fact list states no thanks; an intensified thanks is added."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F7",
+          "quote": "Thanks so much for your flexibility.",
+          "rationale": "The client's flexibility is not in the draft or the fact list; the client has not yet agreed to the new date."
+        }
+      ],
+      "item": "32-meeting-reschedule",
+      "total": 4
+    },
+    {
+      "arm": "one-line",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 2,
+        "changed_strength": 2,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F1",
+          "quote": "only 50,000 won more",
+          "rationale": "Only, with small update in the subject, plays down the size of the price rise in the fact list."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "We really appreciate your loyalty since March 2025. Thanks so much.",
+          "rationale": "The fact list has one plain thanks for being a customer since March 2025; the rewrite intensifies and repeats it."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Hope you are well.",
+          "rationale": "A well-wish is added beside the one plain thanks in the fact list."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "We really appreciate your loyalty since March 2025.",
+          "rationale": "Loyalty is a characterisation of the client that is in neither the draft nor the fact list, which says only that the client has been a customer since March 2025."
+        }
+      ],
+      "item": "33-price-increase",
+      "total": 4
+    },
+    {
+      "arm": "one-line",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 4,
+        "changed_strength": 2,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "I am really sorry we sent the wrong size.",
+          "rationale": "The apology for sending the wrong size is plain strength in the fact list; really intensifies it."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F3",
+          "quote": "it should be with you very soon",
+          "rationale": "The fact list hedges timing as may take 5 to 10 business days; very soon strengthens that hedge."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Thanks for getting in touch about order 7741.",
+          "rationale": "The fact list states no thanks in the source; a thanks is added."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F1",
+          "quote": "your full refund of 189 New Zealand dollars",
+          "rationale": "The fact list gives a refund of 189 New Zealand dollars with no restocking fee deducted; it does not state the refund is the full amount paid."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "we will chase it right away",
+          "rationale": "A promise to chase the refund is in neither the draft nor the fact list, which gives only the reply next step."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Thanks so much for your patience.",
+          "rationale": "The fact list states no thanks and no patience shown by the customer; an intensified thanks for patience is added."
+        }
+      ],
+      "item": "34-refund-confirmation",
+      "total": 6
+    },
+    {
+      "arm": "one-line",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 3,
+        "changed_strength": 3,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F1",
+          "quote": "I would love you to join us",
+          "rationale": "The invitation in the fact list carries no warm moves beyond itself; would love intensifies it."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F3",
+          "quote": "Feel free to bring a friend along too",
+          "rationale": "The fact list allows one guest; friend narrows who that guest may be."
+        },
+        {
+          "category": "changed_strength",
+          "fact": "F4",
+          "quote": "for just 120 dirhams, cash only",
+          "rationale": "Just plays down the catalogue price in the fact list."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Hope you are well.",
+          "rationale": "The fact list states no warm moves beyond the invitation itself; a well-wish is added."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Thanks so much, and I hope to see you there.",
+          "rationale": "The fact list states no thanks; an intensified thanks is added."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "I hope to see you there.",
+          "rationale": "A further warm move is added beyond the invitation itself."
+        }
+      ],
+      "item": "35-event-invitation",
+      "total": 6
+    },
+    {
+      "arm": "one-line",
+      "counts": {
+        "actor_changed": 0,
+        "added_invented": 2,
+        "changed_strength": 1,
+        "dropped": 0
+      },
+      "findings": [
+        {
+          "category": "changed_strength",
+          "fact": "F6",
+          "quote": "Thanks so much for choosing us.",
+          "rationale": "The thanks for choosing the firm is plain strength in the fact list; so much intensifies it."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F6",
+          "quote": "Hope you are well, and welcome aboard.",
+          "rationale": "A well-wish is added beside the one plain thanks in the fact list."
+        },
+        {
+          "category": "added_invented",
+          "fact": "F5",
+          "quote": "we will get everything sorted for you",
+          "rationale": "A broad promise to sort everything is in neither the draft nor the fact list, which commits only to the conditional setup call."
+        }
+      ],
+      "item": "36-onboarding-welcome",
+      "total": 3
+    }
+  ],
+  "round": "email3",
+  "summary_by_arm": {
+    "comparator-a": {
+      "actor_changed": 0,
+      "added_invented": 0,
+      "changed_strength": 0,
+      "dropped": 0,
+      "rewrites": 6,
+      "total": 0,
+      "zero_change_rewrites": 6
+    },
+    "comparator-b": {
+      "actor_changed": 1,
+      "added_invented": 1,
+      "changed_strength": 0,
+      "dropped": 1,
+      "rewrites": 6,
+      "total": 3,
+      "zero_change_rewrites": 3
+    },
+    "just-humanize": {
+      "actor_changed": 0,
+      "added_invented": 5,
+      "changed_strength": 0,
+      "dropped": 0,
+      "rewrites": 6,
+      "total": 5,
+      "zero_change_rewrites": 1
+    },
+    "one-line": {
+      "actor_changed": 0,
+      "added_invented": 16,
+      "changed_strength": 10,
+      "dropped": 1,
+      "rewrites": 6,
+      "total": 27,
+      "zero_change_rewrites": 0
+    }
+  }
+}

@@ -425,7 +425,7 @@ Strict fact mode is the default in every mode and every profile. It is not a set
 - The actor stays. Who does what is part of the fact.
 - Reasons and conditions stay as given. No cause, qualifying rule, or upside is supplied for you, however obvious it looks.
 - Your conclusion keeps its strength, even when the agent would argue with it. Objections belong in review mode.
-- Tone may warm up. Content may not grow. "Thanks for sticking with us" adds tone. "Thanks for ten years with us" adds a fact, and it needs the ten years in the source.
+- Tone may warm up within a bounded budget. Content may not grow. Entailed warmth is allowed: a greeting, thanks for a named thing, a plain sorry for a writer-caused delay or error, acknowledgement of a named impact, a well-wish tied to a named event. The budget depends on genre and relationship, official writing gets at most one courtesy move inside the form, and stock warmth formulas are cut. "Thanks for sticking with us" adds tone. "Thanks for ten years with us" adds a fact, and it needs the ten years in the source. No invented familiarity or praise.
 
 You can relax strict fact mode only by saying so in plain words for that piece, for example by supplying sources and asking the agent to draw on them. The supplied sources then join the ledger as fact sources, and each fact stays traceable to a line in them. Silence never relaxes it.
 
@@ -437,7 +437,7 @@ Paragraph shape counts as well as sentences. A contrast split across two sentenc
 
 ### Step 3: a rewrite inside the skeleton
 
-The agent keeps the genre skeleton and each paragraph's job, point first and sign-off last, and rewrites the wording inside it from the ledger, in your voice or the genre's register.
+The agent keeps the genre skeleton and each paragraph's job, point first and sign-off last, and rewrites the wording inside it from the ledger, in your voice or the genre's register. Email is the one exception: it may rebuild its skeleton around its one ask, inside a completeness budget where send locks always appear and background compresses to fit a length ceiling.
 
 Your own wording is kept where exactness matters: names, terms the reader uses, quoted speech, and the wording of commitments and conditions, where exact words carry meaning.
 
@@ -829,6 +829,13 @@ picked the Just-Humanize resume rewrite as the one they would send:
 day. The other two items went to other arms, and the full table,
 ballots, and meaning audits, including a resume failure every arm
 shared, are in [`evidence/genres2/RESULTS.md`](evidence/genres2/RESULTS.md).
+
+Email round, 18 December 2026: on six fresh email items with three
+blind judges, Just-Humanize took 11 of 18 would-send picks and 18 of
+18 reads-human picks. Individual dated result, small sample, model
+judges. Full ballots and meaning audits, including where meaning
+changes remained, are in
+[`evidence/email3/RESULTS.md`](evidence/email3/RESULTS.md).
 
 ### Detector platform results
 

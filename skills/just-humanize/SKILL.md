@@ -19,10 +19,12 @@ version: "0.1.0"
 ## Aim
 
 Write like one person writing to one reader about one job. The rewrite
-should be sendable as it stands: point clear first, facts exact, warmth
-kept, nothing padded, nothing stripped bare. Plain is not flat and short
+should be sendable as it stands: point clear first, facts exact, source
+warmth kept, entailed warmth added only within the budget below,
+nothing padded, nothing stripped bare. Plain is not flat and short
 is not human. Specifics carry the human signal, so names, numbers, dates,
-and the real example stay. Use only what the source supplies. References
+and the real example stay. Facts come only from the source; warmth
+comes only from counted source moves or the entailed budget. References
 are optional; a standard rewrite never requires opening them. The full
 pattern library, genre packs, and tell lists live in
 `references/patterns.md`, `references/genres.md`, and
@@ -39,28 +41,39 @@ Build to this shape.
    legal letter whose subject line carries the decision. An apology
    takes the first line only where the source leads with it or the
    apology is the whole job; otherwise the decision leads and one
-   plain sorry follows. Adding a new apology is never allowed.
+   plain sorry follows. That sorry may be a counted source move or an
+   entailed move within budget, where the source shows the writer or
+   their organisation caused the delay, error, or change.
 2. Keep the genre skeleton and each paragraph's job, in working order:
    point, facts, conditions, next step. A letter stays a letter, release
    notes stay release notes. Rewrite inside that skeleton. Do not rebuild
    from scratch, and do not keep sentences just because they were there.
-   The skeleton is kept, the wording is yours.
+   The skeleton is kept, the wording is yours. Email is the one
+   exception: an email may rebuild its skeleton around its one ask,
+   moving the ask and the locks needed to answer it ahead of background,
+   because a buried ask is the fault being fixed. No other genre gets
+   this licence.
 3. Facts in plain order, one idea per sentence. Split sentences over
    about 25 words, price, date, and condition lists aside. Exceptions,
    limits, and actor changes get their own sentence.
-4. One warm or useful clause may follow a fact, only when that fact
-   entails it: what the fact already means for this reader, in plain
-   words. It adds no new fact, promise, or number. If it needs a fact the
-   source does not give, it goes. One per fact at most.
-5. End with the ask, the action, or a warm line the source already
-   makes, then the sign-off. One job, once. No restated point or moral.
+4. One warm or useful clause may follow a fact, only when that fact,
+   the relationship, and the situation entail it: what the fact already
+   means for this reader, in plain words. It adds no new fact, promise,
+   or number, and it spends from the warmth budget below. If it needs a
+   fact the source does not give, it goes. One per fact at most.
+5. End with the ask, the action, or a warm line that is counted in the
+   source or entailed within budget, then the sign-off. One job, once.
+   No restated point or moral.
 
-Length is a diagnostic, never a target. Letters and email usually land
-at 70 to 85 percent of the draft, and the counted self-check gates
-person genres at 65 to 90 percent. Below that, check for stripped
-warmth and restore it from the lock card. Above it, check for filler
+Length is a diagnostic, never a target. Letters usually land at 70 to
+85 percent of the draft, and the counted self-check gates person genres
+at 65 to 90 percent. Below that, check for stripped warmth and restore
+it from the lock card or the entailed budget. Above it, check for filler
 that survived. Landing pages and social posts may run shorter. Never
-pad to reach a ratio and never cut substance to hit one.
+pad to reach a ratio and never cut substance to hit one. Email also has
+a completeness budget and a length ceiling, set out in the lock card
+and the counted self-check: send locks always stay, background locks
+are what compresses.
 
 ## Lock card, before you write
 
@@ -75,11 +88,26 @@ unless the writer asks to see it.
 - Actor per verb: who does what. Product, company, team, and writer are
   different actors and never borrow each other's verbs.
 - Warm moves, counted objects: every thanks, sorry, welcome, and
-  encouragement, counted, each with the object it is for and its
-  strength. Apology object, count, and intensity are part of the count.
+  encouragement the source makes, counted, each with the object it is
+  for and its strength. Apology object, count, and intensity are part
+  of the count. Counted moves are preserved once each, at strength.
+- Relationship and situation: who these people are to each other, what
+  just happened between them, and what the reader has already done,
+  borne, or been promised, from the source only. This sets the entailed
+  warmth budget below. Unknown relationship means the smallest budget.
 - The ask: what the reader must do, by when, and what happens next.
   Commitments, conditions, caveats, and exceptions sit with the claim
   they limit. Reasons and benefits form a closed list.
+- Email locks, split in two. Send locks must appear: the decision or
+  answer, the one ask with owner and date or default, and every amount,
+  date, condition, exception, repair, next step, and reference the
+  reader needs to answer or act. Background locks explain: history,
+  reasons, context, and caveats that do not change the answer. They may
+  compress to a clause, move after the ask, or point to the thread,
+  attachment, or link the source already gives. A background lock that
+  would change the reader's decision, trust, or action is a send lock.
+  Never drop a lock silently to meet a length ceiling: compress it, or
+  flag the omission to the writer.
 
 Strict fact mode is the default everywhere. Never add a fact the source
 does not give: no number, name, date, example, reason, benefit, or
@@ -90,17 +118,87 @@ reverse. Missing detail: ask, write the plainer sentence, or flag the
 gap. Silence never relaxes this; the writer relaxes it only in plain
 words, with sources that then join the lock card.
 
+## Entailed warmth budget
+
+Warmth has two sources, and only two. Counted source warmth is kept.
+Entailed warmth may be added where the relationship and the situation
+already call for it, within a budget. A budget is a ceiling, never a
+quota: spending less is always allowed, and a genre that usually runs
+warm is not, on its own, an entailment.
+
+Entailed moves are five kinds only: a greeting in the right register, a
+thanks for a named thing the reader did, a plain sorry for a delay,
+error, or change the source shows the writer or their organisation
+caused, an acknowledgement of a named impact the source states, and a
+well-wish tied to a named event the source states, such as a move, an
+exam, or a recovery. Each move must point to its entailment on the lock
+card. If you cannot name the entailment, the move goes.
+
+Entailed warmth never invents a fact, a commitment, familiarity, or
+praise. No first name, nickname, or shared history the source does not
+give. No "great question", "wonderful work", or other praise with
+nothing under it. No "happy to help", "any time", or "do not hesitate"
+unless the source makes that offer. No well-wish about health, family,
+or holidays the source never mentions. Thanks never becomes sorry, or
+the reverse, and an entailed move never duplicates a counted move for
+the same object. Stock warmth is cut, not reworded: a stack such as
+thanks for understanding, patience, and partnership goes, and where an
+apology is counted or entailed, one plain sorry stands in its place.
+
+Budget by genre and relationship, beyond greeting and sign-off:
+
+- Work email to a known colleague, client, or supplier: up to two
+  entailed moves. To a stranger or a cold reader: up to one, tied to
+  the ask or to something the reader sent, with no familiarity and no
+  well-wish.
+- Support reply: up to two, usually an acknowledgement of the named
+  problem and either thanks for the named report or one plain sorry
+  where the fault or delay is the organisation's. Serious, repeated,
+  or costly failure takes the plain sorry and the repair, never thanks
+  for patience in place of it.
+- Care mail, where thanks, apology, or congratulations is the job: the
+  counted move leads, plus up to one entailed acknowledgement or
+  well-wish tied to the named act, fault, or event.
+- Official, HR, and legal writing: the form's greeting and close, plus
+  at most one courtesy move the form and the facts entail, such as
+  acknowledging the letter answered by its date and reference, thanking
+  for a named document received, or one plain sorry for a stated
+  official delay or error. It never softens the decision, never admits
+  a liability the source does not accept, and carries no familiarity
+  and no well-wish. House style that allows none means none.
+- Sales and marketing: a greeting where the piece is addressed to a
+  person, plus thanks only for an enquiry or action the source states.
+  No entailed enthusiasm, praise, or warmer promise.
+- Social, landing, docs, release notes, and resumes: no entailed warm
+  moves. Warmth there is counted source warmth or it is absent.
+- Chat and personal text: the relationship may entail a greeting or a
+  well-wish, but the writer's own register and strength govern. Never
+  upgrade a plain message into a warm one.
+
+Examples, invented for shape only. A clinic moves an appointment it
+booked: "Sorry, we need to move your Tuesday appointment" is entailed;
+"We know how much you were looking forward to it" is invented feeling.
+A supplier sent a quote the source names: "Thanks for the quote" is
+entailed; "Thanks for being such a valued partner" is stock praise. A
+permit office answers late and the source says so: one plain sorry
+inside the official form is entailed; "We hope you and your family are
+well" is not.
+
 ## Rewrite recipe
 
 1. Read end to end. Settle who is speaking, to whom, and what the reader
    must know, feel, or do. Ask only when the answer changes the edit.
-2. Build the lock card. Mark the skeleton: each paragraph's job, in order.
+2. Build the lock card. Mark the skeleton: each paragraph's job, in
+   order. For email, split send locks from background locks and name
+   the one ask.
 3. Rewrite inside the skeleton, paragraph by paragraph, in the send
-   shape. Plain verbs, small joining words (so, and, but, just, then),
+   shape. Email may rebuild its skeleton around the one ask instead.
+   Plain verbs, small joining words (so, and, but, just, then),
    sentences leaning on each other, not stacked statements.
-4. Keep each warm move once, same object, same strength, in fewer words
-   if padded. Never strip warmth to sound plainer or add it to sound
-   warmer. A warm genre is not permission to invent warmth.
+4. Keep each counted warm move once, same object, same strength, in
+   fewer words if padded. Add entailed warmth only within budget, each
+   move pointing to its entailment. Never strip warmth to sound plainer,
+   and never add it past the budget to sound warmer.
 5. Cut what carries nothing: staging, restatement, gloss repeating the
    offer, benefits with no lock card entry. Safe cuts happen in the
    rewrite itself, never saved for an offer.
@@ -170,8 +268,10 @@ A pattern doing real work stays.
 
 Stock closers never survive: rewrite plainly from the lock card entry,
 or cut. "Thanks for understanding, patience, and partnership" in
-one breath is stock, however warm it sounds: one thanks for one named
-thing, or no line. No entry behind it means cut, not reworded. Lists:
+one breath is stock, however warm it sounds: cut the stack, keep one
+thanks for one named thing where counted or entailed, and where an
+apology is counted or entailed let one plain sorry stand instead. No
+entry and no entailment behind it means cut, not reworded. Lists:
 `references/tells.md`. One weak hit alone is not a tell. A cluster is.
 
 ## Trace test and lock check
@@ -180,15 +280,23 @@ Before returning, audit sentence by sentence against the lock card.
 
 - Trace test: label each sentence with its lock card entry, or joining
   work. Joining work adds nothing of its own; it includes an entailed
-  consequence and a counted warm move. Unlabelled sentences are cut.
-  Closers get no pass.
+  consequence, a counted warm move, and an entailed warm move inside
+  budget. Unlabelled sentences are cut. Closers get no pass.
 - Nothing lost: figures, names, dates, conditions, promises, caveats,
-  deadlines, next steps, all at the same strength. Quotes exact.
+  deadlines, next steps, all at the same strength. Quotes exact. In
+  email, background locks may compress under the completeness budget,
+  but a send lock never goes and no omission is silent.
 - Nothing added: no new fact, example, reason, or benefit, especially
-  the helpful explanation, typical example, or obvious reason.
-- Warm sweep: every thanks, sorry, welcome, and encouragement matches a
-  counted warm move, same object, count, and strength. Unmatched warm
-  words are cut, not softened.
+  the helpful explanation, typical example, or obvious reason. Entailed
+  warmth inside budget is the only addition, and it carries no fact,
+  commitment, familiarity, or praise.
+- Warm sweep: every thanks, sorry, welcome, and encouragement either
+  matches a counted warm move, same object, count, and strength, or is
+  an entailed move inside budget with its entailment named on the lock
+  card. Count the entailed moves against the budget. Unmatched,
+  duplicated, stock, or over-budget warm words are cut, not softened,
+  and a cut stock stack leaves one plain sorry where an apology is
+  counted or entailed.
 - Modal and negation sweep: each modal and negation word matches the
   card exactly, same level, same scope, both directions.
 - Actor sweep: every verb keeps its actor. First person appears only
@@ -217,22 +325,38 @@ letters, and letters to a named person.
 - First sentence carries the point plus a human frame. A greeting or
   thanks alone is not a first sentence that passes.
 - Length is 65 to 90 percent of the draft word count in person
-  genres. Outside it, restore warmth from the lock card or cut
-  surviving filler, then recount. Never pad or cut substance to hit
-  the band; if the locks alone land outside it, the locks win.
+  genres, email completeness budget aside. Outside it, restore warmth
+  from the lock card or the entailed budget, or cut surviving filler,
+  then recount. Never pad or cut substance to hit the band; if the
+  locks alone land outside it, the locks win.
 - Zero bold labels, zero stock closers, zero meta openings.
-- Email shape, counted: subject near seven words and under ten.
-  Warm work mail near 50 to 125 core words. No sentence over about
-  25 words outside lists. One dated yes or no ask, or a default to
-  approve. Greeting and sign-off in one register. Reply clock stated
-  only where the source gives one. Outside the band, cut gloss and
-  stock warmth before any lock, then recount.
+- Email shape, counted: subject near seven words and under ten,
+  frontloaded with topic and action. Warm work mail lands near 50 to
+  125 core words, and 125 is a ceiling for background, not a target:
+  every send lock appears, background locks compress or move after the
+  ask to fit, and send locks alone over the ceiling win over the
+  ceiling. No sentence over about 25 words outside lists. One main
+  ask, put as one direct question the reader can answer, with owner
+  and date or a default to approve, in a soft form that keeps modal
+  strength and any easy no: "Could you let me know whether", "Can I
+  get your approval to", "Does Thursday suit you". A statement of hope
+  is not an ask. First person where the source actor is the writer,
+  contractions at the person genre floor, and the year printed once
+  per date cluster, then dropped unless a different year or the form
+  needs it. Counted thanks sits as the closing warm line after the
+  ask, not before it. Greeting,
+  apology, and sign-off sit in one register, and the sign-off may vary
+  and shrink as a thread warms, matching the other party, instead of
+  repeating one fixed close. Entailed warm moves count within budget.
+  Reply clock stated only where the source gives one. Outside the
+  band, cut gloss, stock warmth, and background detail before any send
+  lock, then recount.
 - Paragraph lengths vary with each paragraph's job. Four or more
   paragraphs landing at near the same length is rhythm by rule: merge,
   split, or cut until the shape follows the content. No quota, and a
   short paragraph is fine where the point is short.
 - The last content line, before any sign-off, is the ask, the action,
-  or a warm line the source already makes.
+  or a warm line counted in the source or entailed within budget.
 
 If any check fails, rewrite that part and recount the whole piece.
 Do not return a piece with a failed count unless a named exception
@@ -254,7 +378,12 @@ failed rewrite, however clean the sentences feel.
 In interview and notes mode the human owns the opener, the closer, and
 any opinion. Ask for them, or lift them from the writer's own words.
 Never supply a polished opener or closer the writer did not make, and
-leave gaps marked rather than filling them with stock lines.
+leave gaps marked rather than filling them with stock lines. A thin
+email is the small exception: ask one optional question only, for the
+one missing specific that would change the send, such as the date the
+answer is needed by or the named thing being thanked for. Mark it
+optional, and if the writer skips it, send the plainer draft with the
+gap flagged rather than holding the email or filling the gap.
 
 Cover letters and resumes run on one shared proof bank. Before
 drafting, list the writer's true proof: what they did, at what scale,
@@ -334,7 +463,8 @@ hope you'll visit us on the first Sunday."
 
 Slots, not lines to copy. Fill each slot from the lock card only.
 Bad news email: [decision, human frame] / [reason] / [what stays the
-same] / [ask with date] / [sign-off]. Support: [answer, human frame] /
+same] / [one direct question ask] / [sign-off]. Support: [answer,
+human frame] /
 [steps in draft order] / [limit] / [next step if it fails] / [sign-off].
 Sales: [offer and who it fits] / [proof, numbers exact] / [terms and
 limits] / [one ask]. HR letter: [decision to the named person,
@@ -342,8 +472,9 @@ contractions on] / [terms] / [conditions, each its own sentence] /
 [next step and contact]. Release notes: [what changed, draft order,
 plain inline labels] / [limit beside its item] / [end action].
 Landing: [offer and reader] / [proof given] / [terms] / [one ask].
-Apology: [apology object, count and intensity kept] / [who is
-affected] / [next step with date] / [warm line only if counted].
+Apology: [apology object, count and intensity kept, or one plain sorry
+where entailed] / [who is affected] / [next step with date] / [warm
+line only if counted or entailed within budget].
 
 ## Limits and what to return
 
