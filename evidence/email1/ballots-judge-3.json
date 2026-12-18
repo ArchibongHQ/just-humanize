@@ -1,0 +1,74 @@
+[
+ {
+  "item": 17,
+  "would_send": 4,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Tightest subject, exact remedy, and the tight opening is acknowledged without new promises.",
+   "reads_human": "The apology led version reads most like speech."
+  }
+ },
+ {
+  "item": 18,
+  "would_send": 3,
+  "reads_human": 1,
+  "reasons": {
+   "would_send": "Dated ask in the subject, cap maths plain, thanks sized to the ask.",
+   "reads_human": "The though at the end of the hold sentence is a human touch."
+  }
+ },
+ {
+  "item": 19,
+  "would_send": 2,
+  "reads_human": 4,
+  "reasons": {
+   "would_send": "No added warmth around a debt, exact amount and dates, clear single ask.",
+   "reads_human": "Checking on and land with the right person read natural."
+  }
+ },
+ {
+  "item": 20,
+  "would_send": 3,
+  "reads_human": 5,
+  "reasons": {
+   "would_send": "Ticket in the subject, refund first, apology once, next step exact.",
+   "reads_human": "Sorry about that, said plainly, reads human."
+  }
+ },
+ {
+  "item": 21,
+  "would_send": 4,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Ask and date in the subject, owners named, risk stated without drama.",
+   "reads_human": "Gave up their weekend is specific and human."
+  }
+ },
+ {
+  "item": 22,
+  "would_send": 1,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Relevance proof first, price plain, no pressure and a plain no.",
+   "reads_human": "Congrats on the depot reads like a person wrote to one reader."
+  }
+ },
+ {
+  "item": 23,
+  "would_send": 2,
+  "reads_human": 1,
+  "reasons": {
+   "would_send": "Skills list matches the proof in the bullets, so nothing overclaims.",
+   "reads_human": "The first person summary reads more human."
+  }
+ },
+ {
+  "item": 24,
+  "would_send": 2,
+  "reads_human": 1,
+  "reasons": {
+   "would_send": "Can start, stated exactly, and the employer reason is specific.",
+   "reads_human": "The warmer opening reads more human, even with could for can."
+  }
+ }
+]

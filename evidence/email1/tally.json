@@ -1,0 +1,48 @@
+{
+ "email": {
+  "would_send": {
+   "jh-warmth": 11,
+   "comparator-b": 6,
+   "jh-current": 1
+  },
+  "reads_human": {
+   "comparator-b": 13,
+   "one-line": 5
+  }
+ },
+ "regression": {
+  "would_send": {
+   "jh-current": 4,
+   "comparator-b": 2
+  },
+  "reads_human": {
+   "comparator-b": 6
+  }
+ },
+ "audits-a1.json": {
+  "email": {
+   "comparator-a": 0,
+   "comparator-b": 8,
+   "jh-current": 0,
+   "jh-warmth": 0,
+   "one-line": 16
+  },
+  "regression": {
+   "comparator-b": 6,
+   "jh-current": 2
+  }
+ },
+ "audits-a2.json": {
+  "email": {
+   "comparator-a": 0,
+   "comparator-b": 4,
+   "jh-current": 0,
+   "jh-warmth": 0,
+   "one-line": 6
+  },
+  "regression": {
+   "comparator-b": 5,
+   "jh-current": 2
+  }
+ }
+}

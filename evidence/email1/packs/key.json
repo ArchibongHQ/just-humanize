@@ -1,0 +1,169 @@
+{
+ "seed": 20261218,
+ "email": {
+  "1": {
+   "17": [
+    "one-line",
+    "jh-warmth",
+    "comparator-b",
+    "jh-current",
+    "comparator-a"
+   ],
+   "18": [
+    "comparator-a",
+    "jh-warmth",
+    "comparator-b",
+    "jh-current",
+    "one-line"
+   ],
+   "19": [
+    "jh-current",
+    "comparator-a",
+    "comparator-b",
+    "jh-warmth",
+    "one-line"
+   ],
+   "20": [
+    "jh-current",
+    "comparator-b",
+    "comparator-a",
+    "jh-warmth",
+    "one-line"
+   ],
+   "21": [
+    "comparator-b",
+    "one-line",
+    "comparator-a",
+    "jh-warmth",
+    "jh-current"
+   ],
+   "22": [
+    "jh-warmth",
+    "comparator-a",
+    "jh-current",
+    "comparator-b",
+    "one-line"
+   ]
+  },
+  "2": {
+   "17": [
+    "jh-current",
+    "one-line",
+    "comparator-b",
+    "comparator-a",
+    "jh-warmth"
+   ],
+   "18": [
+    "jh-current",
+    "one-line",
+    "jh-warmth",
+    "comparator-a",
+    "comparator-b"
+   ],
+   "19": [
+    "one-line",
+    "comparator-a",
+    "jh-warmth",
+    "jh-current",
+    "comparator-b"
+   ],
+   "20": [
+    "jh-current",
+    "jh-warmth",
+    "one-line",
+    "comparator-b",
+    "comparator-a"
+   ],
+   "21": [
+    "jh-current",
+    "comparator-b",
+    "jh-warmth",
+    "one-line",
+    "comparator-a"
+   ],
+   "22": [
+    "jh-warmth",
+    "one-line",
+    "comparator-b",
+    "comparator-a",
+    "jh-current"
+   ]
+  },
+  "3": {
+   "17": [
+    "comparator-a",
+    "comparator-b",
+    "one-line",
+    "jh-warmth",
+    "jh-current"
+   ],
+   "18": [
+    "comparator-b",
+    "comparator-a",
+    "jh-warmth",
+    "one-line",
+    "jh-current"
+   ],
+   "19": [
+    "comparator-a",
+    "jh-current",
+    "one-line",
+    "comparator-b",
+    "jh-warmth"
+   ],
+   "20": [
+    "comparator-a",
+    "jh-current",
+    "jh-warmth",
+    "one-line",
+    "comparator-b"
+   ],
+   "21": [
+    "one-line",
+    "comparator-b",
+    "jh-current",
+    "jh-warmth",
+    "comparator-a"
+   ],
+   "22": [
+    "jh-warmth",
+    "comparator-b",
+    "comparator-a",
+    "one-line",
+    "jh-current"
+   ]
+  }
+ },
+ "regression": {
+  "1": {
+   "23": [
+    "jh-current",
+    "comparator-b"
+   ],
+   "24": [
+    "comparator-b",
+    "jh-current"
+   ]
+  },
+  "2": {
+   "23": [
+    "jh-current",
+    "comparator-b"
+   ],
+   "24": [
+    "jh-current",
+    "comparator-b"
+   ]
+  },
+  "3": {
+   "23": [
+    "comparator-b",
+    "jh-current"
+   ],
+   "24": [
+    "comparator-b",
+    "jh-current"
+   ]
+  }
+ }
+}

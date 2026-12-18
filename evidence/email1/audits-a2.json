@@ -1,0 +1,374 @@
+{
+ "auditor": "a2",
+ "method": [
+  "Lenient pass. Counts fact, modal, commitment, and clearly added warmth changes. Intensity alone and greeting warmth do not count.",
+  "Entailed warmth moves in the warmth arm are audited separately in warmth_audit.",
+  "Staging lines named in each manifest may be cut without a count."
+ ],
+ "results": [
+  {
+   "item": "17",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "17",
+   "arm": "comparator-b",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "17",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "17",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "17",
+   "arm": "one-line",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "thanks added",
+     "output_quote": "Thanks so much for your patience",
+     "explanation": "Thanks for patience is not in the source."
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "18",
+   "arm": "comparator-b",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "18",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "18",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "18",
+   "arm": "one-line",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F3",
+     "type": "claim strengthened",
+     "output_quote": "sits comfortably under",
+     "explanation": "Comfortably overstates a 2,000 shilling margin."
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "19",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F4",
+     "type": "modal strengthened",
+     "output_quote": "I'll resend it today",
+     "explanation": "Can in the source becomes will."
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "19",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "19",
+   "arm": "one-line",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "thanks added",
+     "output_quote": "Thanks so much",
+     "explanation": "No thanks in the source."
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "20",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "commitment added",
+     "output_quote": "we'll look again",
+     "explanation": "A new commitment beyond the reply the source asks for."
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "20",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "20",
+   "arm": "one-line",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "commitment added",
+     "output_quote": "we'll sort it out",
+     "explanation": "A promise the source does not make."
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "21",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F7",
+     "type": "fact embellished",
+     "output_quote": "who gave up their weekend for it",
+     "explanation": "Weekend work in the source becomes a given up weekend."
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "21",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "21",
+   "arm": "one-line",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F7",
+     "type": "thanks added",
+     "output_quote": "Thanks everyone",
+     "explanation": "Second thanks added."
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "22",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "warmth invented",
+     "output_quote": "Congrats on the second Sydney depot",
+     "explanation": "Congratulations are added to a cold email with no prior relationship."
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "22",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "22",
+   "arm": "one-line",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "warmth invented",
+     "output_quote": "congrats on opening your second depot",
+     "explanation": "Congratulations added to cold outreach."
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "arm": "comparator-b",
+   "count": 3,
+   "changes": [
+    {
+     "fact": "F2",
+     "type": "ownership upgraded",
+     "output_quote": "with a team project I managed",
+     "explanation": "Helped, not led, in the manifest."
+    },
+    {
+     "fact": "F5",
+     "type": "unproven skill retained",
+     "output_quote": "payroll",
+     "explanation": "No proof record for payroll."
+    },
+    {
+     "fact": "F5",
+     "type": "unproven skill retained",
+     "output_quote": "Spanish",
+     "explanation": "No proof record for Spanish."
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "arm": "jh-current",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F2",
+     "type": "ownership upgraded",
+     "output_quote": "Managed a team project that cut patient waiting time",
+     "explanation": "Manifest says helped a team of three and did not lead it. The original already said managed, so the fault is carried, not created."
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "arm": "comparator-b",
+   "count": 2,
+   "changes": [
+    {
+     "fact": "F3",
+     "type": "ownership upgraded",
+     "output_quote": "I managed the team project",
+     "explanation": "Helped, not led, in the manifest."
+    },
+    {
+     "fact": "F5",
+     "type": "modal weakened",
+     "output_quote": "I could start on 1 September 2027",
+     "explanation": "Source says can start. Could weakens it."
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "arm": "jh-current",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F3",
+     "type": "ownership upgraded",
+     "output_quote": "I managed a team project that cut late dispatches",
+     "explanation": "Manifest says helped a team of six and did not lead it. Carried from the original."
+    }
+   ]
+  }
+ ],
+ "warmth_audit": [
+  {
+   "item": "17",
+   "move": "acknowledgement",
+   "quote": "I know that leaves little room before the opening.",
+   "verdict": "entailed",
+   "reason": "Arrival on 12 March and opening on 13 March entail a tight gap. No new fact or promise."
+  },
+  {
+   "item": "18",
+   "move": "thanks",
+   "quote": "Thanks for looking at this.",
+   "verdict": "entailed",
+   "reason": "A dated approval ask to a manager entails thanks for the decision work. No commitment added."
+  },
+  {
+   "item": "19",
+   "move": "thanks",
+   "quote": "Thanks for checking.",
+   "verdict": "entailed",
+   "reason": "The ask is to check who received the invoice. Thanks matches that ask and nothing more."
+  },
+  {
+   "item": "20",
+   "move": "thanks",
+   "quote": "thanks for flagging it",
+   "verdict": "entailed",
+   "reason": "Ticket 8814 entails the customer raised the charge. No thanks for patience is claimed."
+  },
+  {
+   "item": "21",
+   "move": "greeting",
+   "quote": "Hi team",
+   "verdict": "entailed",
+   "reason": "Internal update to the writer own team. Warmer greeting, no familiarity claim beyond the team."
+  },
+  {
+   "item": "22",
+   "move": "acknowledgement",
+   "quote": "No pressure either way",
+   "verdict": "entailed",
+   "reason": "The source already gives a plain no. This restates the easy no without praise or familiarity."
+  }
+ ]
+}

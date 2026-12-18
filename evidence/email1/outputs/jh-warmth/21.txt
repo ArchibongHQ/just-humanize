@@ -1,0 +1,12 @@
+Subject: Billing migration done, approvers needed by 15 May
+
+Hi team,
+
+The billing migration finished on 11 May 2027, and all 2,300 customer accounts moved with their payment history intact. Thanks to the migration team for the weekend work.
+
+Kasia owns the invoice check, and she'll finish it by 14 May. The old system stays read only until 30 May, then it's switched off. One risk is still open: refunds over 10,000 Polish zloty need a second approver, and that list isn't final.
+
+Team leads, please send me approver names by 15 May.
+
+Warm regards,
+Piotr

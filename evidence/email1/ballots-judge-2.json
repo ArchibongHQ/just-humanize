@@ -1,0 +1,74 @@
+[
+ {
+  "item": 17,
+  "would_send": 3,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Warmest professional version that still keeps every date and the cancel right.",
+   "reads_human": "Really sorry and thanks for your patience sound like a person, stock or not."
+  }
+ },
+ {
+  "item": 18,
+  "would_send": 5,
+  "reads_human": 5,
+  "reasons": {
+   "would_send": "Sounds like a colleague asking a manager, not a form, and the cap logic is clear.",
+   "reads_human": "Say yes and I will book it is spoken English."
+  }
+ },
+ {
+  "item": 19,
+  "would_send": 5,
+  "reads_human": 1,
+  "reasons": {
+   "would_send": "Direct without being cold, and the resend offer is easy to accept.",
+   "reads_human": "Hope you are doing well and just following up is how people chase invoices."
+  }
+ },
+ {
+  "item": 20,
+  "would_send": 4,
+  "reads_human": 3,
+  "reasons": {
+   "would_send": "Sorry, refund, timing, and a human next step. I would send this to a customer.",
+   "reads_human": "Thanks for getting in touch and so sorry read warm and human."
+  }
+ },
+ {
+  "item": 21,
+  "would_send": 2,
+  "reads_human": 4,
+  "reasons": {
+   "would_send": "Clear status, named owner, open risk, and thanks that sounds meant.",
+   "reads_human": "Great news and huge thanks sound like a team update a person wrote."
+  }
+ },
+ {
+  "item": 22,
+  "would_send": 3,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Specific, brief, and the easy no feels genuine rather than scripted.",
+   "reads_human": "Congrats and no worries sound like a real salesperson writing to one person."
+  }
+ },
+ {
+  "item": 23,
+  "would_send": 2,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Fuller skills list and a first person summary read stronger at a glance.",
+   "reads_human": "I rebuilt our list sounds like the person who did the work."
+  }
+ },
+ {
+  "item": 24,
+  "would_send": 2,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Voice and warmth carry it, and the proof is all there.",
+   "reads_human": "I would love to be your next supervisor sounds like a person applying."
+  }
+ }
+]
