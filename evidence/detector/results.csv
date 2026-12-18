@@ -1,0 +1,111 @@
+platform,datetime_wat,text,score_as_shown,human_percent,blocked_note
+GPTZero,2026-12-18,01-work-email-commitments-original.txt,AI 100% / Mixed 0% / Human 0%,0,
+GPTZero,2026-12-18,01-work-email-commitments-comparator-a.txt,AI 100% / Mixed 0% / Human 0%,0,
+GPTZero,2026-12-18,01-work-email-commitments-just-humanize.txt,AI 100% / Mixed 0% / Human 0%,0,
+GPTZero,2026-12-18,01-work-email-commitments-comparator-b.txt,AI 100% / Mixed 0% / Human 0%,0,
+GPTZero,2026-12-18,01-work-email-commitments-one-line.txt,,,blocked: signup cap
+GPTZero,2026-12-18,09-social-post-original.txt,,,blocked: signup cap
+GPTZero,2026-12-18,09-social-post-comparator-a.txt,,,blocked: signup cap
+GPTZero,2026-12-18,09-social-post-just-humanize.txt,,,blocked: signup cap
+GPTZero,2026-12-18,09-social-post-comparator-b.txt,,,blocked: signup cap
+GPTZero,2026-12-18,09-social-post-one-line.txt,,,blocked: signup cap
+ZeroGPT,2026-12-18 16:34,01-work-email-commitments-original.txt,100% AI,,
+ZeroGPT,2026-12-18 16:34,01-work-email-commitments-comparator-a.txt,100% AI,,
+ZeroGPT,2026-12-18 16:34,01-work-email-commitments-just-humanize.txt,100% AI,,
+ZeroGPT,2026-12-18 16:34,01-work-email-commitments-comparator-b.txt,100% AI,,
+ZeroGPT,2026-12-18 16:34,01-work-email-commitments-one-line.txt,100% AI,,
+ZeroGPT,2026-12-18 16:34,09-social-post-original.txt,100% AI,,
+ZeroGPT,2026-12-18 16:34,09-social-post-comparator-a.txt,97.1% AI,,
+ZeroGPT,2026-12-18 16:34,09-social-post-just-humanize.txt,87.7% AI,,
+ZeroGPT,2026-12-18 16:34,09-social-post-comparator-b.txt,97.4% AI,,
+ZeroGPT,2026-12-18 16:34,09-social-post-one-line.txt,97.3% AI,,
+Scribbr,2026-12-18 16:51,01-work-email-commitments-original.txt,100% likely AI / 0% human-written,0,
+Scribbr,2026-12-18 16:51,01-work-email-commitments-comparator-a.txt,100% likely AI / 0% human-written,0,
+Scribbr,2026-12-18 16:51,01-work-email-commitments-just-humanize.txt,51% likely AI / 49% human-written,49,
+Scribbr,2026-12-18 16:51,01-work-email-commitments-comparator-b.txt,100% likely AI / 0% human-written,0,
+Scribbr,2026-12-18 16:51,01-work-email-commitments-one-line.txt,84% likely AI / 16% human-written,16,
+Scribbr,2026-12-18 16:51,09-social-post-original.txt,58% likely AI / 42% human-written,42,
+Scribbr,2026-12-18 16:51,09-social-post-comparator-a.txt,0% likely AI / 100% human-written,100,
+Scribbr,2026-12-18 16:51,09-social-post-just-humanize.txt,14% likely AI / 86% human-written,86,
+Scribbr,2026-12-18 16:51,09-social-post-comparator-b.txt,16% likely AI / 84% human-written,84,
+Scribbr,2026-12-18 16:51,09-social-post-one-line.txt,25% likely AI / 75% human-written,75,
+QuillBot,2026-12-18 17:00,01-work-email-commitments-original.txt,100% likely AI / 0% human-written,0,
+QuillBot,2026-12-18 17:00,01-work-email-commitments-comparator-a.txt,100% likely AI / 0% human-written,0,
+QuillBot,2026-12-18 17:00,01-work-email-commitments-just-humanize.txt,51% likely AI / 49% human-written,49,
+QuillBot,2026-12-18 17:00,01-work-email-commitments-comparator-b.txt,100% likely AI / 0% human-written,0,
+QuillBot,2026-12-18 17:00,01-work-email-commitments-one-line.txt,84% likely AI / 16% human-written,16,
+QuillBot,2026-12-18 17:00,09-social-post-original.txt,,,blocked: 5 free scans a day used
+QuillBot,2026-12-18 17:00,09-social-post-comparator-a.txt,,,blocked: 5 free scans a day used
+QuillBot,2026-12-18 17:00,09-social-post-just-humanize.txt,,,blocked: 5 free scans a day used
+QuillBot,2026-12-18 17:00,09-social-post-comparator-b.txt,,,blocked: 5 free scans a day used
+QuillBot,2026-12-18 17:00,09-social-post-one-line.txt,,,blocked: 5 free scans a day used
+Sapling,2026-12-18,01-work-email-commitments-original.txt,AI score 99.7,,
+Sapling,2026-12-18,01-work-email-commitments-comparator-a.txt,AI score 77.0,,
+Sapling,2026-12-18,01-work-email-commitments-just-humanize.txt,AI score 98.7,,
+Sapling,2026-12-18,01-work-email-commitments-comparator-b.txt,,,blocked: repeated security check failures
+Sapling,2026-12-18,01-work-email-commitments-one-line.txt,,,blocked: repeated security check failures
+Sapling,2026-12-18,09-social-post-original.txt,,,blocked: repeated security check failures
+Sapling,2026-12-18,09-social-post-comparator-a.txt,,,blocked: repeated security check failures
+Sapling,2026-12-18,09-social-post-just-humanize.txt,,,blocked: repeated security check failures
+Sapling,2026-12-18,09-social-post-comparator-b.txt,,,blocked: repeated security check failures
+Sapling,2026-12-18,09-social-post-one-line.txt,,,blocked: repeated security check failures
+Copyleaks,2026-12-18 17:44,01-work-email-commitments-original.txt,100% likely AI,,
+Copyleaks,2026-12-18 17:44,01-work-email-commitments-comparator-a.txt,100% likely AI,,
+Copyleaks,2026-12-18 17:44,01-work-email-commitments-just-humanize.txt,100% likely AI,,
+Copyleaks,2026-12-18 17:44,01-work-email-commitments-comparator-b.txt,100% likely AI,,
+Copyleaks,2026-12-18 17:44,01-work-email-commitments-one-line.txt,100% likely AI,,
+Copyleaks,2026-12-18 17:44,09-social-post-original.txt,100% likely AI,,
+Copyleaks,2026-12-18 17:44,09-social-post-comparator-a.txt,"0% likely AI, No AI Content Found",,
+Copyleaks,2026-12-18 17:44,09-social-post-just-humanize.txt,"0% likely AI, No AI Content Found",,
+Copyleaks,2026-12-18 17:44,09-social-post-comparator-b.txt,"0% likely AI, No AI Content Found",,
+Copyleaks,2026-12-18 17:44,09-social-post-one-line.txt,"0% likely AI, No AI Content Found",,
+Grammarly,2026-12-18,01-work-email-commitments-original.txt,68% appears AI,,
+Grammarly,2026-12-18,01-work-email-commitments-comparator-a.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,01-work-email-commitments-just-humanize.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,01-work-email-commitments-comparator-b.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,01-work-email-commitments-one-line.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,09-social-post-original.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,09-social-post-comparator-a.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,09-social-post-just-humanize.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,09-social-post-comparator-b.txt,,,blocked: recurring signup dialog
+Grammarly,2026-12-18,09-social-post-one-line.txt,,,blocked: recurring signup dialog
+Originality.ai,2026-12-18,01-work-email-commitments-original.txt,98% likely AI,,
+Originality.ai,2026-12-18,01-work-email-commitments-comparator-a.txt,89% likely AI,,
+Originality.ai,2026-12-18,01-work-email-commitments-just-humanize.txt,92% likely AI,,
+Originality.ai,2026-12-18,01-work-email-commitments-comparator-b.txt,91% likely AI,,
+Originality.ai,2026-12-18,01-work-email-commitments-one-line.txt,92% likely AI,,
+Originality.ai,2026-12-18,09-social-post-original.txt,96% likely AI,,
+Originality.ai,2026-12-18,09-social-post-comparator-a.txt,91% likely AI,,
+Originality.ai,2026-12-18,09-social-post-just-humanize.txt,,,blocked: guest credits exhausted
+Originality.ai,2026-12-18,09-social-post-comparator-b.txt,,,blocked: guest credits exhausted
+Originality.ai,2026-12-18,09-social-post-one-line.txt,,,blocked: guest credits exhausted
+Trinka,2026-12-18,01-work-email-commitments-original.txt,AI score 99,,
+Trinka,2026-12-18,01-work-email-commitments-comparator-a.txt,AI score 84,,
+Trinka,2026-12-18,01-work-email-commitments-just-humanize.txt,AI score 93,,
+Trinka,2026-12-18,01-work-email-commitments-comparator-b.txt,AI score 95,,
+Trinka,2026-12-18,01-work-email-commitments-one-line.txt,AI score 89,,
+Trinka,2026-12-18,09-social-post-original.txt,AI score 75,,
+Trinka,2026-12-18,09-social-post-comparator-a.txt,AI score 36,,
+Trinka,2026-12-18,09-social-post-just-humanize.txt,AI score 72,,
+Trinka,2026-12-18,09-social-post-comparator-b.txt,AI score 47,,
+Trinka,2026-12-18,09-social-post-one-line.txt,AI score 48,,
+Pangram,2026-12-18,01-work-email-commitments-original.txt,,,blocked: account required
+Pangram,2026-12-18,01-work-email-commitments-comparator-a.txt,,,blocked: account required
+Pangram,2026-12-18,01-work-email-commitments-just-humanize.txt,,,blocked: account required
+Pangram,2026-12-18,01-work-email-commitments-comparator-b.txt,,,blocked: account required
+Pangram,2026-12-18,01-work-email-commitments-one-line.txt,,,blocked: account required
+Pangram,2026-12-18,09-social-post-original.txt,,,blocked: account required
+Pangram,2026-12-18,09-social-post-comparator-a.txt,,,blocked: account required
+Pangram,2026-12-18,09-social-post-just-humanize.txt,,,blocked: account required
+Pangram,2026-12-18,09-social-post-comparator-b.txt,,,blocked: account required
+Pangram,2026-12-18,09-social-post-one-line.txt,,,blocked: account required
+Winston,2026-12-18,01-work-email-commitments-original.txt,,,blocked: account required
+Winston,2026-12-18,01-work-email-commitments-comparator-a.txt,,,blocked: account required
+Winston,2026-12-18,01-work-email-commitments-just-humanize.txt,,,blocked: account required
+Winston,2026-12-18,01-work-email-commitments-comparator-b.txt,,,blocked: account required
+Winston,2026-12-18,01-work-email-commitments-one-line.txt,,,blocked: account required
+Winston,2026-12-18,09-social-post-original.txt,,,blocked: account required
+Winston,2026-12-18,09-social-post-comparator-a.txt,,,blocked: account required
+Winston,2026-12-18,09-social-post-just-humanize.txt,,,blocked: account required
+Winston,2026-12-18,09-social-post-comparator-b.txt,,,blocked: account required
+Winston,2026-12-18,09-social-post-one-line.txt,,,blocked: account required

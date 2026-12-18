@@ -1,6 +1,7 @@
 # Detector evidence slice: browser brief
 
-Status: prepared, not started. This slice needs a live browser agent.
+Status: run on 18 December 2026. Results are in `RESULTS.md` and
+`results.csv` in this folder. This brief is kept as the frozen method.
 Corpus texts only. No private writing. Texts in `texts/` were written for
 this test and may be submitted to third-party detector sites. That fact
 must be stated in the published method.
