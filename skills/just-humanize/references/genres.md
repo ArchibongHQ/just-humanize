@@ -43,21 +43,45 @@ stop at the edge of the source.
 Job: get a decision, an answer, or an action from a busy reader who may
 only read the first three lines.
 
-- Subject names topic and action, frontloaded, with a date where a reply
-  date matters, because phone inboxes cut the tail. "Quick question",
+- Subject names topic and action in near seven words, frontloaded,
+  with a short date where a reply date matters, because phone inboxes
+  cut the tail: "June roster approval by Fri", "Hall booking moves to
+  21 Mar". Over nine words is a self-check fail. "Quick question",
   "Update", and "Hello" are not subjects. Never fake Re, Fwd, or urgency
   the body cannot prove. Internal labels such as ACTION or DECISION
   only where team norm already uses them, and the label must match.
 - Lead with the decision, answer, or ask. The first body line is the
   preview line, so spend it on the point, not ceremony. Background the
-  reader already has is cut, not replayed.
-- Length is a guardrail, not a law: warm work mail often lands near 50
-  to 125 words, cold mail under 100 where the job allows, support as
-  long as the steps need. Under about 25 words to a stranger needs
-  shared context or it reads curt. Long mail earns length with structure.
-- One email, one main ask, made cheap to answer: a default to approve,
-  a yes or no question, or numbered asks the reader can answer by
-  number. Name who owns it and by when.
+  reader already has is cut, not replayed. An apology does not take
+  the first line unless the source leads with it or the apology is the
+  whole job: decision first, then one plain sorry. Formal intensifiers
+  land plain: sincerely apologise becomes sorry, never really sorry.
+  A really sorry the source itself makes is counted intensity and
+  stays once. No sorry in the source means none added.
+- Length is a counted self-check, not a vibe: warm work mail lands
+  near 50 to 125 core words, cold mail under 100 where the job allows,
+  support as long as the steps need. Count before returning. Over the
+  band, cut gloss riders, restatement, and stock warmth first, never
+  a locked fact, condition, or warm move. Under about 25 words to a
+  stranger needs shared context or it reads curt. Long mail earns
+  length with structure and a reason the locks need it.
+- Split any sentence over about 25 words, price, date, and condition
+  lists aside. One locked fact per sentence in email: packing two or
+  three facts into one long sentence is the shape that reads built,
+  however warm the words are.
+- Cut gloss riders after facts: a trailing clause that explains what
+  the fact just said, with no lock and no warmth in it, goes. The fact
+  stands, then the next fact or the ask.
+- One email, one main ask, made cheap to answer: one dated yes or no
+  question, or a default to approve ("Reply yes by Thursday, or I
+  will book the smaller hall"), or numbered asks the reader can
+  answer by number. "Your thoughts as soon as you can" is not an ask.
+  Name who owns it and by when, from the source only.
+- State the reply clock only where the source gives one, deadline or
+  no rush alike: "No reply needed before Monday" stays visible near
+  the ask when the source says it. Where the source gives neither,
+  invent neither false urgency nor false calm. Ask, or leave the
+  clock unstated.
 - Commitments are exact: who promised what, by when, under what
   condition. The fact ledger matters most here, because email wording is
   where promises are made by accident.
@@ -67,10 +91,27 @@ only read the first three lines.
   it or ask for the true detail. Skip "I hope this email finds you
   well" and praise anyone could have written. Internal mail instead owes
   decision, owner, and date. Support owes status, repair, update time.
+- Greeting, sign-off, titles, directness, and apology count form one
+  politeness bundle: pick the register from the relationship and the
+  reader's norm, then keep every part in it. Hi with Warm regards, or
+  Dear Dr Morgan with chatty small talk and a bare thanks, fails the
+  read aloud step. Do not flatten a formal writer into friendly, or a
+  friendly writer into formal, to chase a house style.
 - Sign-off decays as a thread warms. First contact keeps name and needed
   role or contact. A warm thread may shrink to a name or nothing,
   matching the other party. Thanks is sized to the ask and stays real:
   "thanks in advance" fits small clear asks only, never as pressure.
+- Stock closers are cut, not kept word for word because they sound
+  warm. "Thanks for your understanding, patience, and partnership",
+  in any order, is stock: keep at most one thanks, for one named thing
+  the source counts, or cut the line. Continued partnership with no
+  lock card entry behind it goes the same way.
+- Care mail, where the job is thanks, apology, congratulations, or
+  feedback, needs one sender specific line from the source: the named
+  act, the named fault and repair, the named achievement. A thank-you
+  with no named act reads templated however it is worded. Strict fact
+  mode holds: ask for the specific, or write shorter and plainer.
+  Never invent it, and never fill the gap with stock warmth.
 - Tone lands flatter and colder than meant. State intent in plain
   words, cut sarcasm and jokes that need voice, and do not fix tone with
   exclamation marks. Make warmth the source already has legible. Never
@@ -103,10 +144,16 @@ happens next, in that order.
   refunded the extra charge" beats any passive version. The product,
   the company, the team, and the writer are different actors; first
   person appears only where the source speaker acts. An apology the
-  source makes names the specific harm, at the same count and
-  intensity, without grovelling or blaming the reader. No source
-  apology means no apology in the reply, and thanks for patience never
-  becomes sorry for the wait.
+  source makes names the specific harm, at the same count, in one
+  plain sorry, formal intensifiers landed plain and a source really
+  sorry kept once as counted intensity, without grovelling
+  or blaming the reader. No source apology means no apology in the
+  reply, and thanks for patience never becomes sorry for the wait.
+  Thanks for patience itself fits only a minor failure, a short wait
+  the reader actually bore, where the source supports it. A serious,
+  repeated, or costly failure keeps its plain sorry and repair:
+  thanks never replaces sorry to dodge responsibility, and a reader
+  who already complained twice is never thanked for patience.
 - Give the next step, who owns it, and when the reader will hear more.
   Dates and amounts come from the source only. If the source has no date,
   flag the gap instead of promising one.

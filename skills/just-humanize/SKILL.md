@@ -36,8 +36,10 @@ Build to this shape.
 1. First sentence: the point, plus a human frame. Decision, answer, ask,
    or thing apologised for goes first, as the writer would say it to this
    reader. No meta opening announcing the letter. Exception: a formal
-   legal letter whose subject line carries the decision. Moving an
-   existing apology first is allowed. Adding a new one is not.
+   legal letter whose subject line carries the decision. An apology
+   takes the first line only where the source leads with it or the
+   apology is the whole job; otherwise the decision leads and one
+   plain sorry follows. Adding a new apology is never allowed.
 2. Keep the genre skeleton and each paragraph's job, in working order:
    point, facts, conditions, next step. A letter stays a letter, release
    notes stay release notes. Rewrite inside that skeleton. Do not rebuild
@@ -167,7 +169,9 @@ A pattern doing real work stays.
 12. Chat residue, knowledge-limit disclaimers, and engagement-bait closers.
 
 Stock closers never survive: rewrite plainly from the lock card entry,
-or cut. No entry behind it means cut, not reworded. Lists:
+or cut. "Thanks for understanding, patience, and partnership" in
+one breath is stock, however warm it sounds: one thanks for one named
+thing, or no line. No entry behind it means cut, not reworded. Lists:
 `references/tells.md`. One weak hit alone is not a tell. A cluster is.
 
 ## Trace test and lock check
@@ -217,6 +221,12 @@ letters, and letters to a named person.
   surviving filler, then recount. Never pad or cut substance to hit
   the band; if the locks alone land outside it, the locks win.
 - Zero bold labels, zero stock closers, zero meta openings.
+- Email shape, counted: subject near seven words and under ten.
+  Warm work mail near 50 to 125 core words. No sentence over about
+  25 words outside lists. One dated yes or no ask, or a default to
+  approve. Greeting and sign-off in one register. Reply clock stated
+  only where the source gives one. Outside the band, cut gloss and
+  stock warmth before any lock, then recount.
 - Paragraph lengths vary with each paragraph's job. Four or more
   paragraphs landing at near the same length is rhythm by rule: merge,
   split, or cut until the shape follows the content. No quota, and a
@@ -286,11 +296,11 @@ will be carried to the next class on 21 March, and you do not need to
 pay again. I sincerely apologise for this change. Please reply to this
 email if the new date does not work for you. Kind regards, Ana"
 
-Bad news email, rewrite. "Hi Mrs Garcia, I'm really sorry, but your
-Saturday class on 14 March can't go ahead because the hall will be
-closed for repairs. Your fee of 40 euros will be carried over to the
-next class on 21 March, so you don't need to pay again. If that date
-doesn't work for you, reply to this email. Kind regards, Ana"
+Bad news email, rewrite. "Dear Mrs Garcia, your Saturday class on
+14 March can't go ahead because the hall will be closed for repairs.
+Sorry about the change. Your fee of 40 euros will be carried over to
+the next class on 21 March, so you don't need to pay again. If that
+date doesn't work for you, reply to this email. Kind regards, Ana"
 
 Support reply, draft. "Dear Kenji, thank you for contacting us in
 relation to your password reset. I am writing to confirm that the
