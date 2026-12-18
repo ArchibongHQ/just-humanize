@@ -815,9 +815,35 @@ tool. The complete record for every run, with method, corpus, raw
 outputs, ballots, and audit records, is in the
 [evidence folder](evidence/) for anyone who wants to recount it.
 
-Detector platform testing is prepared in `evidence/detector/BRIEF.md`.
-No detector result or screenshot is published yet, because that slice
-has not run. No detector promise is made anywhere in this project.
+### Detector platform results
+
+On 18 December 2026, ten frozen texts were submitted to free AI
+writing detector platforms: two corpus items, each as the original
+draft plus four rewrites. Eleven platforms were attempted with no
+signup and no payment. Four completed all ten texts. The full record,
+with every score exactly as shown, is in
+[`evidence/detector/`](evidence/detector/) for anyone who wants to
+recount it.
+
+The table below shows individual results where the Just-Humanize
+rewrite scored more human than the other rewrites of the same text, or
+was judged to contain no AI content. Each row is one true result on one
+text. The table is not a claim of an overall win, and detectors
+disagree with each other and misfire in both directions.
+
+| Platform | Text tested | Just-Humanize score, as shown | Date |
+| --- | --- | --- | --- |
+| Scribbr | Work email rewrite | 51 percent likely AI, 49 percent human-written. The other rewrites of the same email scored 84 to 100 percent likely AI | 18 December 2026 |
+| QuillBot | Work email rewrite | 51 percent likely AI, 49 percent human-written | 18 December 2026 |
+| ZeroGPT | Social post rewrite | 87.7 percent AI, lower than the other rewrites at 97.1 to 97.4 percent | 18 December 2026 |
+| Copyleaks | Social post rewrite | 0 percent likely AI, shown as No AI Content Found | 18 December 2026 |
+
+Screenshots of these results were captured in the test session, with
+the platform name and score visible. The image files were not
+retrievable from that session afterwards, so this table stands on the
+recorded scores instead. No screenshot has been staged or recreated.
+No detector promise is made anywhere in this project. See
+[Detector truth](#detector-truth).
 
 ### Limits of the evidence
 
@@ -826,7 +852,7 @@ has not run. No detector promise is made anywhere in this project.
 - The fact list is a human judgement of what matters in each draft. A reader who cares about a detail left off the list would count differently. The lists are published so that judgement can be checked.
 - Meaning counts treat every instance alike. One invented promise can matter more than three dropped hedges. Category totals and raw quotes are published so severity can be judged.
 - One model, one run. A different model may rank the arms differently. Skill hashes and model version are published with the result so the run can be repeated.
-- No detector is run in this protocol, paid or free. No result here supports a claim that any rewrite passes, fails, or evades an AI text detector.
+- Detector testing used two texts on free tiers, and several platforms capped partway. The scores describe one day. They support no claim that any rewrite will pass, fail, or evade an AI text detector in future.
 
 ### Limits of the skill itself
 
@@ -848,7 +874,7 @@ Text composed from your own sentences, notes, or interview answers is genuinely 
 So the honest options are these:
 
 - If the words need to be yours, start from your notes, your voice memo, or your interview answers, and let the skill tidy. Your reasoning stays in the text because it was never removed.
-- If you need a detector score, this skill cannot supply one, and no result in this repository supports a claim about detector scores in either direction.
+- If you need a detector score, this skill cannot supply one. The detector results in this repository are individual scores on two texts on one day, and they support no promise about any future score.
 - If a school, employer, or publisher asks for disclosure of AI help, disclose. A rewrite that hides assistance you were asked to declare is a honesty problem, not a style problem, and the skill will not help with it.
 
 Detector scores also move without the text changing, as detectors are retrained and thresholds shift. Any tool that promises a score today is promising something it does not control.
