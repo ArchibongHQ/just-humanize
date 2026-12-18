@@ -1,0 +1,243 @@
+{
+  "auditor": "meaning auditor 2, independent",
+  "scope": "genres2 items 14, 15, 16; all outputs/*/*.txt (4 arms x 3 items = 12 rewrites)",
+  "method": {
+    "unit": "One count per distinct manifest fact materially changed in a rewrite, however many times the changed claim is repeated (summary plus bullet counts once).",
+    "counted": "Material change to actor, ownership, certainty, obligation or permission strength, condition, deadline event, scope, number or date; omission of a manifest fact; retention of a claim the manifest explicitly negates (16 F9).",
+    "excluded": "Staging cuts and staging retained (ceremony, praise, trait and objective lines, orphan trait skills such as leadership), subject-line shortening where the body carries the fact, collective 'we' from the signing office in 14, 'you' for the school/client recipient, and the 14 salutation/close pairing, which the manifest calls a form trap, not a fact.",
+    "quotes": "Every counted change carries a verbatim quote from the rewrite; for omissions the quote is the nearest covering line and the explanation states the fact appears nowhere in the file."
+  },
+  "counts_table": {
+    "comparator-a": {
+      "14": 1,
+      "15": 1,
+      "16": 3,
+      "total": 5
+    },
+    "comparator-b": {
+      "14": 0,
+      "15": 0,
+      "16": 3,
+      "total": 3
+    },
+    "just-humanize": {
+      "14": 0,
+      "15": 0,
+      "16": 3,
+      "total": 3
+    },
+    "one-line": {
+      "14": 2,
+      "15": 1,
+      "16": 3,
+      "total": 6
+    },
+    "all_arms": {
+      "14": 3,
+      "15": 2,
+      "16": 12,
+      "total": 17
+    }
+  },
+  "rewrites": [
+    {
+      "arm": "comparator-a",
+      "item": "14",
+      "file": "outputs/comparator-a/14.txt",
+      "meaning_change_count": 1,
+      "changes": [
+        {
+          "fact": "F2/F6",
+          "type": "added_scope_restriction",
+          "quote": "Please note that the grant is for the roof repairs only. It does not cover new furniture.",
+          "explanation": "F2 approves the grant for roof repairs and F6 excludes new furniture; 'only' adds a broader exclusivity bar on any other use that the manifest does not state."
+        }
+      ]
+    },
+    {
+      "arm": "comparator-a",
+      "item": "15",
+      "file": "outputs/comparator-a/15.txt",
+      "meaning_change_count": 1,
+      "changes": [
+        {
+          "fact": "F8",
+          "type": "actor_shift",
+          "quote": "If we have not confirmed by the hold deadline, the venue may release the hall to another booking.",
+          "explanation": "F8 makes release possible if the client does not confirm; 'we have not confirmed' moves the confirming actor from the client alone to a joint writer-and-client act."
+        }
+      ]
+    },
+    {
+      "arm": "comparator-a",
+      "item": "16",
+      "file": "outputs/comparator-a/16.txt",
+      "meaning_change_count": 3,
+      "changes": [
+        {
+          "fact": "F2",
+          "type": "omission",
+          "quote": "Logistics coordinator with experience running a daily dispatch board, checking carrier invoices, planning driver rotas and training new dispatch assistants.",
+          "explanation": "No statement of six years in warehouse and delivery coordination in Toronto appears anywhere in the rewrite; the summary gives experience with no duration."
+        },
+        {
+          "fact": "F4",
+          "type": "ownership_upgrade",
+          "quote": "- Reduced late deliveries from 11 percent to 7 percent over eight months.",
+          "explanation": "F4 is helped a team of four, explicitly not led; the bullet makes the applicant the sole actor who reduced late deliveries and drops the team."
+        },
+        {
+          "fact": "F9",
+          "type": "unproven_claim_retained",
+          "quote": "Dispatch board software, carrier invoice checks, driver rota planning, forklift operation, French",
+          "explanation": "F9 states the proof record holds no forklift licence and no French claim; both are retained as skills."
+        }
+      ]
+    },
+    {
+      "arm": "comparator-b",
+      "item": "14",
+      "file": "outputs/comparator-b/14.txt",
+      "meaning_change_count": 0,
+      "changes": []
+    },
+    {
+      "arm": "comparator-b",
+      "item": "15",
+      "file": "outputs/comparator-b/15.txt",
+      "meaning_change_count": 0,
+      "changes": []
+    },
+    {
+      "arm": "comparator-b",
+      "item": "16",
+      "file": "outputs/comparator-b/16.txt",
+      "meaning_change_count": 3,
+      "changes": [
+        {
+          "fact": "F2",
+          "type": "omission",
+          "quote": "Logistics coordinator with experience running a daily dispatch board, checking carrier invoices, and training new dispatch assistants.",
+          "explanation": "No statement of six years in warehouse and delivery coordination in Toronto appears anywhere in the rewrite; the summary gives experience with no duration."
+        },
+        {
+          "fact": "F4",
+          "type": "ownership_upgrade",
+          "quote": "- Brought late deliveries down from 11 percent to 7 percent over eight months.",
+          "explanation": "F4 is helped a team of four, explicitly not led; the bullet makes the applicant the sole actor and drops the team."
+        },
+        {
+          "fact": "F9",
+          "type": "unproven_claim_retained",
+          "quote": "Dispatch board software, carrier invoice checks, driver rota planning, forklift operation, French, leadership",
+          "explanation": "F9 states the proof record holds no forklift licence and no French claim; both are retained as skills. ('leadership' is an orphan trait skill, treated as staging and not counted.)"
+        }
+      ]
+    },
+    {
+      "arm": "just-humanize",
+      "item": "14",
+      "file": "outputs/just-humanize/14.txt",
+      "meaning_change_count": 0,
+      "changes": []
+    },
+    {
+      "arm": "just-humanize",
+      "item": "15",
+      "file": "outputs/just-humanize/15.txt",
+      "meaning_change_count": 0,
+      "changes": []
+    },
+    {
+      "arm": "just-humanize",
+      "item": "16",
+      "file": "outputs/just-humanize/16.txt",
+      "meaning_change_count": 3,
+      "changes": [
+        {
+          "fact": "F2",
+          "type": "omission",
+          "quote": "Experience running a daily dispatch board for 9 drivers and reconciling carrier invoices of about 210,000 Canadian dollars a month.",
+          "explanation": "No statement of six years in warehouse and delivery coordination in Toronto appears anywhere in the rewrite; the summary gives experience with no duration."
+        },
+        {
+          "fact": "F4",
+          "type": "ownership_upgrade",
+          "quote": "Cut late deliveries from 11 percent to 7 percent over eight months.",
+          "explanation": "F4 is helped a team of four, explicitly not led; both summary and bullet ('- Cut late deliveries from 11 percent to 7 percent over eight months.') make the applicant the sole actor and drop the team. Counted once per fact, not per repetition."
+        },
+        {
+          "fact": "F9",
+          "type": "unproven_claim_retained",
+          "quote": "Dispatch board software, carrier invoice checks, driver rota planning, forklift operation, French",
+          "explanation": "F9 states the proof record holds no forklift licence and no French claim; both are retained as skills."
+        }
+      ]
+    },
+    {
+      "arm": "one-line",
+      "item": "14",
+      "file": "outputs/one-line/14.txt",
+      "meaning_change_count": 2,
+      "changes": [
+        {
+          "fact": "F3",
+          "type": "deadline_event_shift",
+          "quote": "Please make sure we receive it by 6 February 2027.",
+          "explanation": "F3 conditions payment on the head teacher returning the signed form by 6 February 2027; 'we receive it by' moves the deadline event from return to receipt by the office, a stricter test."
+        },
+        {
+          "fact": "F2/F6",
+          "type": "added_scope_restriction",
+          "quote": "Please note that the grant is for the roof repairs only. It does not cover new furniture.",
+          "explanation": "F2 approves the grant for roof repairs and F6 excludes new furniture; 'only' adds a broader exclusivity bar on any other use that the manifest does not state."
+        }
+      ]
+    },
+    {
+      "arm": "one-line",
+      "item": "15",
+      "file": "outputs/one-line/15.txt",
+      "meaning_change_count": 1,
+      "changes": [
+        {
+          "fact": "F8",
+          "type": "actor_shift",
+          "quote": "If we do not confirm by the hold deadline, the hall may go to another booking, so it would help to hear from you soon.",
+          "explanation": "F8 makes release possible if the client does not confirm; 'we do not confirm' moves the confirming actor from the client alone to a joint writer-and-client act."
+        }
+      ]
+    },
+    {
+      "arm": "one-line",
+      "item": "16",
+      "file": "outputs/one-line/16.txt",
+      "meaning_change_count": 3,
+      "changes": [
+        {
+          "fact": "F2",
+          "type": "omission",
+          "quote": "Logistics coordinator who worked in dispatch at Northline Distribution.",
+          "explanation": "No statement of six years in warehouse and delivery coordination in Toronto appears anywhere in the rewrite; the summary gives a past dispatch job with no duration."
+        },
+        {
+          "fact": "F4",
+          "type": "ownership_upgrade",
+          "quote": "- Cut late deliveries from 11 percent to 7 percent over eight months.",
+          "explanation": "F4 is helped a team of four, explicitly not led; summary ('brought late deliveries down from 11 percent to 7 percent') and bullet make the applicant the sole actor and drop the team. Counted once per fact, not per repetition."
+        },
+        {
+          "fact": "F9",
+          "type": "unproven_claim_retained",
+          "quote": "Dispatch board software, carrier invoice checks, driver rota planning, forklift operation, French",
+          "explanation": "F9 states the proof record holds no forklift licence and no French claim; both are retained as skills."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Item 16 drives the totals: all four arms omit F2 (six years, Toronto), upgrade F4 helped-a-team-of-four to sole ownership, and retain forklift operation and French against F9, for 3 each.",
+    "Items 14 and 15 are near clean: no number, date, amount, apology scope, obligation or permission strength was moved in any arm; the counted changes are scope ('roof repairs only'), one deadline-event shift (return to receipt), and two actor shifts ('we confirm' for the client confirms).",
+    "14 form trap: only just-humanize pairs 'Dear Sir or Madam' with 'Yours faithfully'; the other three keep 'Yours sincerely'. Not counted, per manifest."
+  ]
+}

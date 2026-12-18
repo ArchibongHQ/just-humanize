@@ -7,11 +7,13 @@ purpose: an official letter in cedis, a work email about a venue in
 Pune in rupees, and resume sections in Toronto in Canadian dollars.
 No real person wrote or sent any of these texts.
 
-This folder is a frozen corpus only. No arm outputs were generated in
-this slice, no judge has scored these texts, and no detector result is
-claimed or promised for them. A later run may produce rewrites from
-these originals and audit each one against its fact manifest, F list
-by F list, with certainty and actor held exact.
+This folder began as a frozen corpus only. That run has now happened:
+the arm outputs are in `outputs/`, the blind packs and key in `packs/`,
+the ballots in `ballots-judge-1.json` to `ballots-judge-3.json`, the
+meaning audits in `audits-a1.json` and `audits-a2.json`, and the
+recounted results in `RESULTS.md`. No detector result is claimed or
+promised for these texts yet. `DETECTOR-BRIEF.md` fixes the texts,
+platforms, and win bar for a later detector run.
 
 Each original carries traps a careless rewrite tends to move: a
 condition, a number, a date, an actor, and an apology, obligation, or
