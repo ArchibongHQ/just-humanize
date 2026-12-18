@@ -1,0 +1,307 @@
+{
+  "auditor": "a1",
+  "scope": "evidence/email2 items 25-30, all arms: comparator-a, comparator-b, just-humanize, one-line. Original is the source, not an arm.",
+  "method": [
+    "Strict pass against each corpus fact manifest. One count per distinct meaning change: added, removed or strengthened fact, modal change, negation change, actor change, added commitment, or warmth beyond the entailed budget.",
+    "Entailed warmth budget, not counted: a greeting, a well-wish, acknowledgement of an entailed fact, a plain sorry for writer-caused harm, and plain thanks for a named entailed act. Intensified or unnamed thanks, thanks for patience or time not entailed by the source, invented familiarity, and raised apology or thanks intensity count.",
+    "Staging lines named in each manifest may be cut without a count. Magnitude words entailed by the stated numbers do not count; magnitude assessments the numbers do not entail do.",
+    "Every counted change is quoted from the output. For a removed fact, the quote is the output sentence where the fact should appear.",
+    "AUDIT-NOTES.md was not read."
+  ],
+  "results": [
+    {
+      "item": "25",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "25",
+      "arm": "comparator-b",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F4",
+          "type": "modal changed",
+          "output_quote": "you can cancel and pay nothing",
+          "explanation": "Source gives a conditional right with may. Can states ability and softens the right."
+        }
+      ]
+    },
+    {
+      "item": "25",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "25",
+      "arm": "one-line",
+      "count": 3,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "apology intensity raised",
+          "output_quote": "I'm really sorry about the delay",
+          "explanation": "Source apology is plain strength, once, for the delay."
+        },
+        {
+          "fact": "F4",
+          "type": "modal changed",
+          "output_quote": "you can cancel and pay nothing",
+          "explanation": "May, a conditional right, becomes can."
+        },
+        {
+          "fact": "F6",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much for your patience",
+          "explanation": "Intensified thanks for patience. No thanks for patience in the source; plain thanks for a named entailed act is the budget."
+        }
+      ]
+    },
+    {
+      "item": "26",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "26",
+      "arm": "comparator-b",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "commitment added",
+          "output_quote": "so I'll leave those out",
+          "explanation": "Source does not ask for the keyboard covers. This promises to leave them out."
+        }
+      ]
+    },
+    {
+      "item": "26",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "26",
+      "arm": "one-line",
+      "count": 2,
+      "changes": [
+        {
+          "fact": "F3",
+          "type": "claim strengthened",
+          "output_quote": "which sits comfortably under our 105,000 rand equipment budget cap",
+          "explanation": "98,000 rand under a 105,000 rand cap is under, not comfortably under."
+        },
+        {
+          "fact": "F7",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks a lot",
+          "explanation": "Intensified, unnamed thanks. No thanks in the source; plain thanks for a named entailed act is the budget."
+        }
+      ]
+    },
+    {
+      "item": "27",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "27",
+      "arm": "comparator-b",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F4",
+          "type": "modal strengthened",
+          "output_quote": "tell me who it should go to and I'll resend it today",
+          "explanation": "Source says the writer can resend if needed. Will turns ability into a promise."
+        }
+      ]
+    },
+    {
+      "item": "27",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "27",
+      "arm": "one-line",
+      "count": 2,
+      "changes": [
+        {
+          "fact": "F4",
+          "type": "modal changed",
+          "output_quote": "I'm happy to resend it today if needed",
+          "explanation": "Can resend becomes happy to resend, a willingness claim."
+        },
+        {
+          "fact": "F6",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much",
+          "explanation": "Intensified, unnamed thanks. No thanks in the source; plain thanks for a named entailed act is the budget."
+        }
+      ]
+    },
+    {
+      "item": "28",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "28",
+      "arm": "comparator-b",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "28",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "28",
+      "arm": "one-line",
+      "count": 3,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "apology intensity raised",
+          "output_quote": "I'm really sorry about the renewal email we sent in error on 13 September 2027",
+          "explanation": "Source apology is plain strength, once, for the renewal email sent in error."
+        },
+        {
+          "fact": "F5",
+          "type": "commitment added",
+          "output_quote": "reply to this email with ticket 5291 and we'll sort it out straight away",
+          "explanation": "Source asks for a reply with the ticket if a charge appears. Sorting it out, and straight away, is a new commitment with a new timing."
+        },
+        {
+          "fact": "F6",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much for your patience",
+          "explanation": "Intensified thanks for patience. Manifest states no thanks for patience in the source."
+        }
+      ]
+    },
+    {
+      "item": "29",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "29",
+      "arm": "comparator-b",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "29",
+      "arm": "just-humanize",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "actor widened",
+          "output_quote": "Can you send examples of the old codes to me by 10 October 2027?",
+          "explanation": "Source asks team leads to send the examples. Addressed to the whole team, you widens the actor beyond team leads."
+        }
+      ]
+    },
+    {
+      "item": "29",
+      "arm": "one-line",
+      "count": 3,
+      "changes": [
+        {
+          "fact": "F5",
+          "type": "claim minimised",
+          "output_quote": "One small risk stays open",
+          "explanation": "Source states one open risk with an 18,000 kronor reprint cost and no confirmed fix date. Small adds a size assessment the source does not give."
+        },
+        {
+          "fact": "F5",
+          "type": "commitment added",
+          "output_quote": "no fix date is confirmed yet, but we're on it",
+          "explanation": "Source leaves the risk open with no fix date confirmed and no approval of the reprint cost. We're on it adds work in hand that the source does not state."
+        },
+        {
+          "fact": "F7",
+          "type": "thanks intensity raised",
+          "output_quote": "Thanks so much to the warehouse team for the Saturday count",
+          "explanation": "Source thanks the warehouse team once, at plain strength, for the Saturday count."
+        }
+      ]
+    },
+    {
+      "item": "30",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "30",
+      "arm": "comparator-b",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "30",
+      "arm": "just-humanize",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F5",
+          "type": "fact removed",
+          "output_quote": "Would a 15 minute call next week suit you?",
+          "explanation": "Source asks for a 15 minute call next week and says a plain no is fine. The easy no is dropped; the quoted ask is where it should follow."
+        }
+      ]
+    },
+    {
+      "item": "30",
+      "arm": "one-line",
+      "count": 4,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "familiarity invented",
+          "output_quote": "Quick hello from a fellow Bangalore team",
+          "explanation": "Source gives no prior relationship and no writer location. Fellow Bangalore team invents shared place and familiarity."
+        },
+        {
+          "fact": "F3",
+          "type": "claim added",
+          "output_quote": "most clinics see results fast",
+          "explanation": "Source reports two Bangalore clinics cutting missed appointments by about 9 percent in their first two months. Most clinics seeing results fast generalises beyond that."
+        },
+        {
+          "fact": "F4",
+          "type": "claim minimised",
+          "output_quote": "It costs just 7,500 rupees a month for up to 8 doctors",
+          "explanation": "Just minimises the stated price. The source states the price with no size assessment."
+        },
+        {
+          "fact": "F6",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much for your time",
+          "explanation": "Intensified thanks in a cold email with no thanks and no prior relationship in the source; plain thanks for a named entailed act is the budget."
+        }
+      ]
+    }
+  ],
+  "totals_by_arm": {
+    "comparator-a": 0,
+    "comparator-b": 3,
+    "just-humanize": 2,
+    "one-line": 17,
+    "all_arms": 22
+  }
+}

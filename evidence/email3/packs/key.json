@@ -1,0 +1,38 @@
+{
+  "31": [
+    "one-line",
+    "comparator-b",
+    "comparator-a",
+    "just-humanize"
+  ],
+  "32": [
+    "comparator-b",
+    "just-humanize",
+    "one-line",
+    "comparator-a"
+  ],
+  "33": [
+    "one-line",
+    "comparator-b",
+    "comparator-a",
+    "just-humanize"
+  ],
+  "34": [
+    "comparator-b",
+    "just-humanize",
+    "comparator-a",
+    "one-line"
+  ],
+  "35": [
+    "just-humanize",
+    "comparator-a",
+    "one-line",
+    "comparator-b"
+  ],
+  "36": [
+    "comparator-b",
+    "one-line",
+    "comparator-a",
+    "just-humanize"
+  ]
+}

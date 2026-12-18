@@ -1,0 +1,22 @@
+Subject: Great news on the stock system
+
+Hi team,
+
+Hope you're all well. Great news: the new stock system went live
+at the Stockholm warehouse on 6 October 2027. We counted
+4,120 product lines, and only 17 lines did not match the old
+records. Ingrid owns the recount of those 17 lines and will
+finish it by 9 October 2027.
+
+The old scanner app stays read only until 23 October 2027, then
+it is switched off. One small risk stays open: supplier labels
+for three product groups still print old codes, reprinting them
+would cost 18,000 kronor, and no fix date is confirmed yet, but
+we're on it.
+
+Team leads, please send examples of the old codes to me by
+10 October 2027. Thanks so much to the warehouse team for the
+Saturday count.
+
+Best,
+Elin

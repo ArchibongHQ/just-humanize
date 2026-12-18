@@ -1,0 +1,47 @@
+{
+  "judge": 3,
+  "items": [
+    {
+      "item": 25,
+      "would_send": 2,
+      "would_send_reason": "Clear subject, direct apology, and all dates, price, cancellation term, and gate request are easy to scan.",
+      "reads_human": 1,
+      "reads_human_reason": "The opening apology and varied sentence shapes sound like a person giving bad news plainly, without stock filler."
+    },
+    {
+      "item": 26,
+      "would_send": 3,
+      "would_send_reason": "Subject carries the deadline, and the cost, cap, excluded covers, and same-day order promise are all explicit.",
+      "reads_human": 4,
+      "reads_human_reason": "Natural workplace phrasing such as asking for approval and saying the covers will be left out feels unforced."
+    },
+    {
+      "item": 27,
+      "would_send": 3,
+      "would_send_reason": "Shortest clear follow-up, with quote details up front and a direct request for the right contact.",
+      "reads_human": 3,
+      "reads_human_reason": "Contractions and the plain closing question sound like a normal sales follow-up rather than a template."
+    },
+    {
+      "item": 28,
+      "would_send": 1,
+      "would_send_reason": "Subject states the key reassurance, and it preserves the Mexico City account detail alongside dates, amount, and ticket instruction.",
+      "reads_human": 2,
+      "reads_human_reason": "Opening with that renewal email and using short reassuring sentences sounds most like a support agent writing to one person."
+    },
+    {
+      "item": 29,
+      "would_send": 3,
+      "would_send_reason": "Subject flags the recount deadline, ownership and risk are clear, and the request is correctly addressed to team leads.",
+      "reads_human": 1,
+      "reads_human_reason": "Phrases such as Ingrid being on the recount and the app then going off have a natural internal-update voice."
+    },
+    {
+      "item": 30,
+      "would_send": 1,
+      "would_send_reason": "Specific opening, relevant proof, clear price, short call request, and an easy plain-no exit without added claims.",
+      "reads_human": 1,
+      "reads_human_reason": "I saw and the compact second paragraph sound like a person writing a brief outreach note, not padded sales copy."
+    }
+  ]
+}

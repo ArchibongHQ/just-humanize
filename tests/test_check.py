@@ -665,5 +665,171 @@ class EmailPackRound1Tests(unittest.TestCase):
         self.assertNotIn("email-sentence-length", checks(text, "work"))
 
 
+class EmailEthosTests(unittest.TestCase):
+    """Coldness, stock warmth, core-word overrun, register mismatch.
+
+    All warn only in every profile. Subject length is already covered
+    by EmailPackRound1Tests (over nine words flags, nine is quiet);
+    here it is only rechecked for severity.
+    """
+
+    def assert_warns(self, text, name):
+        found = [f for f in findings(text, "work") if f["check"] == name]
+        self.assertTrue(found, name)
+        self.assertTrue(all(f["severity"] == "warning" for f in found))
+        return found
+
+    @staticmethod
+    def body_words(count):
+        # Sentences of ten plain words, no warm move anywhere, so the
+        # core word count is exact and only the flag under test moves.
+        tokens = ("clinic rota payment friday confirmed team office "
+                  "hall booking driver").split()
+        words = [tokens[n % len(tokens)] for n in range(count)]
+        sentences = [" ".join(words[n:n + 10]).capitalize() + "."
+                     for n in range(0, count, 10)]
+        return " ".join(sentences)
+
+    def test_cold_email_over_fifty_core_words_flagged(self):
+        text = ("Subject: Invoice 184,000 yen, payment date\n\n"
+                "Hi Kenji,\n\n" + self.body_words(60) + "\n\nRegards,\nMarta")
+        self.assert_warns(text, "email-coldness")
+
+    def test_cold_official_letter_flagged_without_subject(self):
+        sentence = ("The fee of 2,400 cedis is due on 3 April 2027 "
+                    "for the hall booking. ")
+        text = ("Dear Ms Okafor,\n\n" + sentence * 4
+                + "\n\nYours sincerely,\nAmina")
+        self.assert_warns(text, "email-coldness")
+
+    def test_warm_move_or_please_quiets_coldness(self):
+        for opener in ("Thanks for sending the signed form on Tuesday. ",
+                       "Sorry the 1,840 rand refund landed two days late. ",
+                       "Please confirm the loading bay opens at eight. ",
+                       "Welcome to the Accra clinic team, starting Monday. "):
+            text = ("Subject: Hall booking moves to 21 March\n\n"
+                    "Hi Ana,\n\n" + opener + self.body_words(60)
+                    + "\n\nRegards,\nSam")
+            self.assertNotIn("email-coldness", checks(text, "work"), opener)
+
+    def test_short_transactional_email_quiet(self):
+        text = ("Subject: Roster for June\n\nHi Mateusz,\n\n"
+                + self.body_words(20) + "\n\nRegards,\nEwa")
+        self.assertNotIn("email-coldness", checks(text, "work"))
+
+    def test_long_non_email_without_warmth_quiet(self):
+        self.assertNotIn("email-coldness",
+                         checks(self.body_words(80), "work"))
+
+    def test_stock_warmth_phrases_flagged_in_email_shape(self):
+        phrases = (
+            "I hope you are doing well.",
+            "I hope all is well with you.",
+            "Wishing you all the best with the move to Hamilton.",
+            "Thank you so much for your continued support.",
+            "Your loyalty means the world to us.",
+            "We truly value your business.",
+            "Please do not hesitate to contact me.",
+            "Please reply at your earliest convenience.",
+        )
+        for phrase in phrases:
+            text = ("Subject: Invoice 18,400 rupees, payment date\n\n"
+                    "Hi Priya,\n\nThe invoice total stands at 18,400 "
+                    "rupees for June. " + phrase + "\n\nRegards,\nJonas")
+            self.assert_warns(text, "stock-warmth")
+
+    def test_specific_thanks_and_quoted_stock_warmth_quiet(self):
+        specific = ("Subject: Hall booking moves to 21 March\n\n"
+                    "Hi Ana,\n\nThanks for unlocking the hall at seven "
+                    "on Saturday. The class moves to 21 March."
+                    "\n\nRegards,\nSam")
+        quoted = ("Subject: Draft wording for review\n\nHi Ana,\n\n"
+                  'The draft says "wishing you all the best" again. '
+                  "Cut it.\n\nRegards,\nSam")
+        for text in (specific, quoted):
+            self.assertNotIn("stock-warmth", checks(text, "work"), text)
+
+    def test_hesitate_with_contact_detail_quiet(self):
+        text = ("Subject: Clinic rota for June\n\nHi Priya,\n\n"
+                "Please do not hesitate to contact me at "
+                "priya@example.org or on the clinic desk line."
+                "\n\nRegards,\nJonas")
+        self.assertNotIn("stock-warmth", checks(text, "work"))
+
+    def test_stock_warmth_outside_email_shape_quiet(self):
+        text = ("Wishing you all the best on your birthday, Lucia. "
+                "The garden party starts at four and the cake is "
+                "already in the fridge at home.")
+        self.assertNotIn("stock-warmth", checks(text, "work"))
+
+    def test_core_words_over_band_flagged_at_126_quiet_at_125(self):
+        warm = "Thanks for the signed form. "
+        for count, flagged in ((120, False), (121, True)):
+            # Five warm words plus the filler puts core at 125, then 126.
+            text = ("Subject: June roster approval by Friday\n\n"
+                    "Hi Ana,\n\n" + warm + self.body_words(count)
+                    + "\n\nRegards,\nSam")
+            if flagged:
+                found = self.assert_warns(text, "email-length-overrun")
+                self.assertIn("126", found[0]["message"])
+                self.assertIn("125", found[0]["message"])
+            else:
+                self.assertNotIn("email-length-overrun",
+                                 checks(text, "work"))
+
+    def test_long_letter_without_subject_no_overrun_flag(self):
+        text = ("Dear Ms Okafor,\n\nThanks for the signed form. "
+                + self.body_words(140) + "\n\nYours sincerely,\nAmina")
+        self.assertNotIn("email-length-overrun", checks(text, "work"))
+
+    def test_register_mismatch_greeting_signoff_flagged(self):
+        cases = (
+            "Hi Priya,\n\nThe 900 shillings fee is due Friday."
+            "\n\nWarm regards,\nJonas",
+            "Hey Jonas,\n\nThe hall opens at seven on Saturday."
+            "\n\nYours faithfully,\nPriya",
+            "Dear Dr Haddad,\n\nThe clinic rota starts on Monday."
+            "\n\nCheers,\nSam",
+            "Dear Professor Tan,\n\nThe fee is 450 dollars for June."
+            "\n\nThanks!\nMarta",
+            "Dear Sir or Madam,\n\nThe fee is 2,400 cedis for June."
+            "\n\nBest,\nAmina",
+        )
+        for text in cases:
+            self.assert_warns(text, "register-mismatch")
+
+    def test_matched_registers_quiet(self):
+        cases = (
+            "Hi Priya,\n\nThe fee is due Friday.\n\nBest,\nJonas",
+            "Hi Mateusz,\n\nThe roster is attached.\n\nKind regards,\nEwa",
+            "Hello Lucia,\n\nThe chairs arrive Tuesday.\n\nRegards,\nSam",
+            "Dear Ana,\n\nThe class moves to 21 March."
+            "\n\nWarm regards,\nSam",
+            "Dear Ms Okafor,\n\nThe fee is due.\n\nYours sincerely,\nAmina",
+        )
+        for text in cases:
+            self.assertNotIn("register-mismatch", checks(text, "work"), text)
+
+    def test_email_ethos_flags_warn_only_in_every_profile(self):
+        text = ("Subject: Please approve the June roster for the "
+                "Accra clinic team today\n\nHi Priya,\n\n"
+                "I hope you are doing well. " + self.body_words(130)
+                + "\n\nWarm regards,\nJonas")
+        names = {"email-coldness", "stock-warmth", "email-length-overrun",
+                 "register-mismatch", "long-subject"}
+        for profile in check.PROFILES:
+            found = [f for f in findings(text, profile)
+                     if f["check"] in names]
+            present = {f["check"] for f in found}
+            # Stock warmth counts as attempted warmth, so coldness may
+            # stay quiet here; the rest must fire and only ever warn.
+            self.assertTrue(
+                {"stock-warmth", "email-length-overrun",
+                 "register-mismatch", "long-subject"}.issubset(present),
+                (profile, present))
+            self.assertTrue(
+                all(f["severity"] == "warning" for f in found), profile)
+
+
 if __name__ == "__main__":
     unittest.main()

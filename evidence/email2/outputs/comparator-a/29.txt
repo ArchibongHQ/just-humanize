@@ -1,0 +1,20 @@
+Subject: Stock system live in Stockholm, recount due 9 October
+
+Dear team,
+
+The new stock system went live at the Stockholm warehouse on
+6 October 2027. We counted 4,120 product lines, and 17 lines did
+not match the old records. Ingrid owns the recount of those
+17 lines and will finish it by 9 October 2027.
+
+The old scanner app stays read only until 23 October 2027, then
+it is switched off. One risk stays open: supplier labels for
+three product groups still print old codes, reprinting them
+would cost 18,000 kronor, and no fix date is confirmed.
+
+Team leads, please send examples of the old codes to me by
+10 October 2027. Thank you to the warehouse team for the
+Saturday count.
+
+Warm regards,
+Elin

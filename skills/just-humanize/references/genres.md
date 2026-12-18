@@ -15,12 +15,16 @@ headings and prose.
 
 Two rules hold in every pack. Genre conventions are not tells: a list in
 release notes, a sign-off in a letter, and fragments in chat are normal
-and stay. And no pack licenses a new fact. No pack licenses a warm move
-the source does not make, either: warmth in a support reply stays only
-when the source is warm, with the same object, count, and strength. A
-genre that usually runs warm is not permission to invent thanks, a
-sorry, a welcome, or encouragement. Enthusiasm, warmth, and polish all
-stop at the edge of the source.
+and stay. And no pack licenses a new fact. Warmth has two sources in
+every pack: counted source warmth, kept once at the same object, count,
+and strength, and entailed warmth within the budget in the main skill,
+where the relationship and the situation already call for a greeting, a
+thanks for a named thing, a plain sorry, an acknowledgement, or a
+well-wish tied to a named event. A genre that usually runs warm is not
+on its own an entailment, and no budget licenses invented familiarity,
+praise, enthusiasm, or a commitment. Each pack below states its budget;
+where a pack is silent, the budget is zero beyond the form's greeting
+and close.
 
 | Pack | Point goes | Default profile |
 |---|---|---|
@@ -52,19 +56,37 @@ only read the first three lines.
   only where team norm already uses them, and the label must match.
 - Lead with the decision, answer, or ask. The first body line is the
   preview line, so spend it on the point, not ceremony. Background the
-  reader already has is cut, not replayed. An apology does not take
-  the first line unless the source leads with it or the apology is the
-  whole job: decision first, then one plain sorry. Formal intensifiers
-  land plain: sincerely apologise becomes sorry, never really sorry.
-  A really sorry the source itself makes is counted intensity and
-  stays once. No sorry in the source means none added.
+  reader already has is cut, not replayed. Email may rebuild its
+  skeleton around its one ask: subject, greeting, point and ask early,
+  the send locks needed to answer, background compressed after, then
+  the sign-off. This rebuild licence is email only. An apology does not
+  take the first line unless the source leads with it or the apology is
+  the whole job: decision first, then one plain sorry. Formal
+  intensifiers land plain: sincerely apologise becomes sorry, never
+  really sorry. A really sorry the source itself makes is counted
+  intensity and stays once. Where no sorry is counted, one plain sorry
+  may still be entailed when the source shows the writer or their
+  organisation caused the delay, error, or change. An adverse decision
+  on its own entails no apology.
+- Completeness budget, then length. Split the lock card into send
+  locks and background locks before drafting. Send locks always
+  appear: decision or answer, the one ask, and every amount, date,
+  condition, exception, and reference the reader needs to answer.
+  Background locks, such as history, reasons, and context that do not
+  change the answer, compress to a clause, move after the ask, or point
+  to the thread, attachment, or link the source already gives. A
+  background lock that would change the decision, trust, or action is
+  a send lock, and no lock is dropped silently: compress it or flag
+  the omission to the writer.
 - Length is a counted self-check, not a vibe: warm work mail lands
   near 50 to 125 core words, cold mail under 100 where the job allows,
-  support as long as the steps need. Count before returning. Over the
-  band, cut gloss riders, restatement, and stock warmth first, never
-  a locked fact, condition, or warm move. Under about 25 words to a
-  stranger needs shared context or it reads curt. Long mail earns
-  length with structure and a reason the locks need it.
+  support as long as the steps need. The top of the band is a ceiling
+  on background, not a target to fill. Count before returning. Over
+  the ceiling, cut gloss riders, restatement, stock warmth, and
+  background detail first, never a send lock or a counted warm move.
+  Send locks alone over the ceiling win, with structure to carry them.
+  Under about 25 words to a stranger needs shared context or it reads
+  curt.
 - Split any sentence over about 25 words, price, date, and condition
   lists aside. One locked fact per sentence in email: packing two or
   three facts into one long sentence is the shape that reads built,
@@ -72,11 +94,16 @@ only read the first three lines.
 - Cut gloss riders after facts: a trailing clause that explains what
   the fact just said, with no lock and no warmth in it, goes. The fact
   stands, then the next fact or the ask.
-- One email, one main ask, made cheap to answer: one dated yes or no
-  question, or a default to approve ("Reply yes by Thursday, or I
-  will book the smaller hall"), or numbered asks the reader can
-  answer by number. "Your thoughts as soon as you can" is not an ask.
-  Name who owns it and by when, from the source only.
+- One email, one main ask, made cheap to answer, put as one direct
+  question: "Can you approve the June roster by Friday?" or "Does
+  Tuesday at 10 suit you, or is Thursday better?" A dated default to
+  approve also works where the source gives one ("Reply yes by
+  Thursday, or I will book the smaller hall"). "Your thoughts as soon
+  as you can" and "I hope you can look at this" are not asks. Name who
+  owns it and by when, from the source only. Several independent asks
+  that one answer cannot cover are flagged for splitting into separate
+  emails, never bundled under one vague question. Steps the reader
+  follows in support mail are instructions, not extra asks.
 - State the reply clock only where the source gives one, deadline or
   no rush alike: "No reply needed before Monday" stays visible near
   the ask when the source says it. Where the source gives neither,
@@ -91,41 +118,61 @@ only read the first three lines.
   it or ask for the true detail. Skip "I hope this email finds you
   well" and praise anyone could have written. Internal mail instead owes
   decision, owner, and date. Support owes status, repair, update time.
-- Greeting, sign-off, titles, directness, and apology count form one
-  politeness bundle: pick the register from the relationship and the
-  reader's norm, then keep every part in it. Hi with Warm regards, or
-  Dear Dr Morgan with chatty small talk and a bare thanks, fails the
-  read aloud step. Do not flatten a formal writer into friendly, or a
-  friendly writer into formal, to chase a house style.
-- Sign-off decays as a thread warms. First contact keeps name and needed
-  role or contact. A warm thread may shrink to a name or nothing,
-  matching the other party. Thanks is sized to the ask and stays real:
-  "thanks in advance" fits small clear asks only, never as pressure.
+- Greeting, apology, sign-off, titles, and directness form one
+  politeness bundle in one register: pick the register from the
+  relationship and the reader's norm, then keep every part in it. A
+  formal greeting with a breezy sorry and a chatty close, or a bare
+  first name greeting with a stiff formal close, fails the read aloud
+  step. Names and titles come from the source only; an entailed
+  greeting never upgrades familiarity. Do not flatten a formal writer
+  into friendly, or a friendly writer into formal, to chase a house
+  style.
+- Sign-off decays and varies as a thread warms. First contact keeps
+  name and needed role or contact. A warm thread may shrink to a name
+  or nothing and vary its close from message to message, matching the
+  other party, instead of repeating one fixed sign-off. Variation
+  stays inside the one register. Thanks is sized to the ask and stays
+  real: "thanks in advance" fits small clear asks only, never as
+  pressure, and only where the ask is small, clear, and already made.
+- Warmth budget in this pack: beyond greeting and sign-off, up to two
+  entailed moves to a known colleague, client, or supplier, and up to
+  one to a stranger or cold reader, tied to the ask or to something
+  the reader sent. A coach moving a class the source says the hall
+  closure forced may add one plain sorry about the change. A buyer
+  answering a named quote may add thanks for that quote. Neither may
+  add praise, shared history, or a well-wish the source never states.
 - Stock closers are cut, not kept word for word because they sound
   warm. "Thanks for your understanding, patience, and partnership",
-  in any order, is stock: keep at most one thanks, for one named thing
-  the source counts, or cut the line. Continued partnership with no
-  lock card entry behind it goes the same way.
+  in any order, is stock: cut the stack, keep at most one thanks for
+  one named thing counted or entailed, and where an apology is counted
+  or entailed let one plain sorry stand instead of the stack. Continued
+  partnership with no lock card entry behind it goes the same way.
 - Care mail, where the job is thanks, apology, congratulations, or
   feedback, needs one sender specific line from the source: the named
   act, the named fault and repair, the named achievement. A thank-you
   with no named act reads templated however it is worded. Strict fact
   mode holds: ask for the specific, or write shorter and plainer.
-  Never invent it, and never fill the gap with stock warmth.
+  Never invent it, and never fill the gap with stock warmth. A thin
+  care email, or any thin email missing the one specific that would
+  change the send, gets one optional interview question, marked
+  optional; a skipped question means the plainer draft goes with the
+  gap flagged.
 - Tone lands flatter and colder than meant. State intent in plain
   words, cut sarcasm and jokes that need voice, and do not fix tone with
-  exclamation marks. Make warmth the source already has legible. Never
-  add warmth, thanks, or sorry the source does not make.
+  exclamation marks. Make counted warmth legible, and spend entailed
+  warmth within budget where the relationship and situation call for
+  it. Warmth past the budget, or with no entailment named, is cut.
 - Thread discipline: same topic, same thread. New topic, new thread.
   Trim quotes to the point answered and keep qualifiers inside quotes.
   Follow list or team quoting norm where that is the genre.
 - A PS, where the source has one, is one true specific line. No new ask,
   no hidden date, charge, or condition, no repeated pitch. If it
   matters, it belongs in the body.
-- Protect: the writer's relationship with the reader. Warmth the
-  source already has stays once, plainly, toward the same object. A
-  real thank-you names what the person did. No thank-you is invented
-  because email usually has one.
+- Protect: the writer's relationship with the reader. Counted warmth
+  stays once, plainly, toward the same object, and entailed warmth
+  stays inside budget. A real thank-you names what the person did. No
+  thank-you is added merely because email usually has one; it needs a
+  named act or a named thing received.
 - Traps, as a cluster, one sign proves nothing: ceremonial opener,
   compliment with no detail, adjective stack, triads, even paragraphs,
   hedge stack around a clear ask, mirror close such as "do not hesitate
@@ -147,13 +194,19 @@ happens next, in that order.
   source makes names the specific harm, at the same count, in one
   plain sorry, formal intensifiers landed plain and a source really
   sorry kept once as counted intensity, without grovelling
-  or blaming the reader. No source apology means no apology in the
-  reply, and thanks for patience never becomes sorry for the wait.
-  Thanks for patience itself fits only a minor failure, a short wait
-  the reader actually bore, where the source supports it. A serious,
-  repeated, or costly failure keeps its plain sorry and repair:
-  thanks never replaces sorry to dodge responsibility, and a reader
-  who already complained twice is never thanked for patience.
+  or blaming the reader. Where no apology is counted, one plain sorry
+  is entailed when the source shows the organisation caused the fault,
+  delay, or double charge. Thanks for patience never becomes sorry for
+  the wait, and sorry never becomes thanks. Thanks for patience itself
+  fits only a minor failure, a short wait the reader actually bore,
+  where the source supports it. A serious, repeated, or costly failure
+  keeps its plain sorry and repair: thanks never replaces sorry to
+  dodge responsibility, stock thanks stacks are cut to that plain
+  sorry, and a reader who already complained twice is never thanked
+  for patience. Budget beyond greeting and sign-off: up to two
+  entailed moves, usually an acknowledgement of the named problem and
+  either thanks for the named report or the plain sorry, never both
+  stacked on the same object unless the source counts both.
 - Give the next step, who owns it, and when the reader will hear more.
   Dates and amounts come from the source only. If the source has no date,
   flag the gap instead of promising one.
@@ -161,10 +214,12 @@ happens next, in that order.
   step, in the order they will do them.
 - Keep ticket, order, or account identity in the subject and first
   lines where the source gives it. Do not rename the thread mid repair.
-- Apology order where the source apologises: responsibility, repair,
-  brief explanation, regret once, in one clear sorry near the top.
-  Asking forgiveness is optional and weakest. No source apology means
-  no apology added, and thanks for patience never becomes sorry.
+- Apology order where an apology is counted or entailed:
+  responsibility, repair, brief explanation, regret once, in one clear
+  sorry near the top, in the same register as greeting and sign-off.
+  Asking forgiveness is optional and weakest. No counted apology and
+  no entailed fault means no apology, and thanks for patience never
+  becomes sorry.
 - Repeated sorry or thanks is a thread health signal, not a style fix.
   Fix status, owner, and update time first, then let one sorry stand.
 - Saved wording may carry stable steps and policy facts. The first line
@@ -189,7 +244,9 @@ Job: help a defined reader see a concrete outcome and take one next step.
 - Enthusiasm the source already has is kept, attached to the specific
   claims it was attached to, not spread over the whole piece. The pack
   does not license new enthusiasm, a new benefit, or a warmer promise
-  than the source makes. One call to action, stated once clearly, may
+  than the source makes. Entailed warmth here is narrow: a greeting
+  where the piece addresses a person, and thanks only for an enquiry
+  or action the source states. No entailed praise or familiarity. One call to action, stated once clearly, may
   repeat at the end of a long piece.
 - Comparisons name what is compared and on what measure. Rankings and
   ties survive the edit exactly. A claim the source hedges stays hedged.
@@ -217,6 +274,10 @@ where they stand, with wording that holds up later.
 - Protect: names, dates, amounts, notice periods, and every cross
   reference, copied exactly. Quotes from policy or law are direct quotes
   and are never restyled.
+- Warmth budget here is the official one below: the form's greeting
+  and close, plus at most one courtesy move the form and facts entail.
+  It never softens the decision and never admits a liability, ground,
+  or fault the source does not accept.
 - Traps: passive voice hiding who decided, hedge stacks that blur a
   deadline, warmth formulas that read as promises, and any edit that
   changes who bears an obligation. When wording looks legally risky,
@@ -274,11 +335,20 @@ and never demand casual register in this genre.
   differently, and circulars and memoranda may take neither. Find a
   name before an unnamed greeting where the system allows it. "To whom
   it may concern" belongs on a general reference, not a letter.
-- Courtesy with content. Acknowledge the letter answered by date and
-  reference. Thank or apologise only where the source does, for the
-  named thing, once, at full strength. Keep the convention, cut the
-  padding inside it: wind-up openers and empty closers go. End with
-  next step, owner, date, and how to reply, quoting the reference.
+- Courtesy with content, inside a small budget. Beyond the form's
+  salutation and close, at most one entailed courtesy move: acknowledge
+  the letter answered by date and reference, thank for a named document
+  received, or one plain sorry for a stated official delay or error.
+  Counted thanks or apology in the source is kept for the named thing,
+  once, at full strength, and is not duplicated by an entailed move for
+  the same object. The budget never adds familiarity, a well-wish, or
+  praise, never softens the decision, and never admits a liability the
+  source does not accept. House style or the form allowing no courtesy
+  move means none. Greeting, any apology, and close stay in the one
+  register the form sets. Keep the convention, cut the padding inside
+  it: wind-up openers and empty closers go, and stock thanks stacks
+  are cut to the one plain move or to nothing. End with next step,
+  owner, date, and how to reply, quoting the reference.
 - Report shape. Summary or recommendation first for a decision report,
   then background, findings, options where the source gives them,
   recommendation, actions with owners and dates. Findings and opinion
@@ -412,9 +482,10 @@ Job: a fast, clear message between people who share context.
   it is already human. Act only when two unrelated problems appear
   together or a chat wrapper has slipped in, and fix just that passage.
 - Keep anger, humour, warmth, and bluntness at the strength the writer
-  chose, toward the same object. Politeness and warmth are rephrased
-  only where the source already has them; the pack never adds a warm
-  move the source does not make.
+  chose, toward the same object. The relationship may entail a greeting
+  or a well-wish tied to a named event, but the writer's register and
+  strength govern the budget here: never upgrade a plain message into
+  a warm one, and never add familiarity the thread does not show.
 - A plain "let me know" with a deadline or condition is normal speech.
   It stays.
 - Traps: over-editing, formal transitions in a casual thread, exclamation

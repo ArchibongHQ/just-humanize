@@ -1,0 +1,13 @@
+Subject: Invoice 118 is still open
+
+Dear Tomas,
+
+Invoice 118 for the winter lighting at your Reykjavik shop is still
+unpaid. It is 412,000 kronur and was due on 4 November 2027.
+
+We have not added a late fee yet, and we will not add one if you pay
+by 25 November 2027. If you have already paid, send me the payment
+date and I will match it to the invoice.
+
+Warm regards,
+Sigrid

@@ -1,0 +1,355 @@
+{
+  "auditor": "a1",
+  "scope": "evidence/email3 items 31-36, all arms: comparator-a, comparator-b, just-humanize, one-line. Original is the source, not an arm.",
+  "method": [
+    "Strict pass against each corpus fact manifest. One count per distinct meaning change: added, removed or strengthened fact, modal change, negation or condition change, actor change, added commitment, minimising or intensifying assessment, or warmth beyond the entailed budget. The same framing repeated in a subject and body is counted once; one sentence can carry two counts if it breaks two facts.",
+    "Entailed warmth budget, not counted: a greeting, a well-wish, acknowledgement of an entailed fact at plain strength, a plain sorry for writer-caused harm, and plain thanks for a named entailed act. Intensified or unnamed thanks, thanks for patience, flexibility or time not entailed by the source, invented familiarity, and raised apology, thanks or invitation intensity count.",
+    "Staging lines named in each manifest may be cut without a count. A year, currency qualifier or descriptor that the surrounding text fixes is not a dropped fact. Magnitude words entailed by the stated numbers do not count; magnitude assessments the numbers do not entail do.",
+    "Every counted change is quoted from the output. For a removed fact, the quote is the output sentence where the fact should appear.",
+    "Packs and any other auditor record were not used; arms were audited from corpus and outputs as briefed."
+  ],
+  "results": [
+    {
+      "item": "31",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "31",
+      "arm": "comparator-b",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F4",
+          "type": "modal strengthened",
+          "output_quote": "send me the payment date and I will match it to the invoice",
+          "explanation": "Source asks for the payment date so the writer can match it. Will turns ability into a promise."
+        }
+      ]
+    },
+    {
+      "item": "31",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "31",
+      "arm": "one-line",
+      "count": 2,
+      "changes": [
+        {
+          "fact": "F3",
+          "type": "commitment changed",
+          "output_quote": "Pay by 25 November 2027 and we will waive it completely",
+          "explanation": "Source says no late fee has been added yet and none will be added if the client pays by 25 November 2027. Waive it completely implies a fee to waive and widens the commitment."
+        },
+        {
+          "fact": "F5",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much",
+          "explanation": "Intensified, unnamed thanks. Source has no thanks; plain thanks for a named entailed act is the budget."
+        }
+      ]
+    },
+    {
+      "item": "32",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "32",
+      "arm": "comparator-b",
+      "count": 3,
+      "changes": [
+        {
+          "fact": "F1",
+          "type": "fact removed",
+          "output_quote": "Building power maintenance on 14 October 2027 means your team training session in Buenos Aires will move to 21 October 2027 at 10:00",
+          "explanation": "Source session was booked for 14 October 2027 at 10:00. The original 10:00 start is dropped; the quoted sentence is where it should appear."
+        },
+        {
+          "fact": "F4",
+          "type": "actor added",
+          "output_quote": "You have already paid the 85,000 Argentine pesos room booking fee",
+          "explanation": "Source says the room booking fee is already paid and does not name the payer. This assigns payment to the client."
+        },
+        {
+          "fact": "F5",
+          "type": "modal changed",
+          "output_quote": "you can choose a refund of 85,000 Argentine pesos or a credit for a later session",
+          "explanation": "Source gives a conditional right with may if the new date does not work. Can states ability and softens the right."
+        }
+      ]
+    },
+    {
+      "item": "32",
+      "arm": "just-humanize",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F5",
+          "type": "condition added",
+          "output_quote": "Could you confirm by 8 October whether 21 October suits you, or tell me which option you'd prefer if it doesn't?",
+          "explanation": "Source asks for confirmation by 8 October 2027 and gives a may choice of refund or credit if the new date does not work, with no date on that choice. This puts the 8 October date on telling the writer the preferred option too."
+        }
+      ]
+    },
+    {
+      "item": "32",
+      "arm": "one-line",
+      "count": 4,
+      "changes": [
+        {
+          "fact": "F1",
+          "type": "claim minimised",
+          "output_quote": "A quick change to your training session",
+          "explanation": "Source moves the session a week because of building power maintenance. Quick adds a speed and ease assessment the source does not give."
+        },
+        {
+          "fact": "F7",
+          "type": "apology intensity raised",
+          "output_quote": "I am really sorry",
+          "explanation": "Source apology is once, for the change, at plain strength."
+        },
+        {
+          "fact": "F5",
+          "type": "modal changed",
+          "output_quote": "you can choose a refund of 85,000 Argentine pesos or a credit for a later session",
+          "explanation": "Source gives a conditional right with may if the new date does not work. Can states ability and softens the right."
+        },
+        {
+          "fact": "F7",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much for your flexibility",
+          "explanation": "Intensified thanks for flexibility. Source has no thanks and the client has not yet agreed to the new date."
+        }
+      ]
+    },
+    {
+      "item": "33",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "33",
+      "arm": "comparator-b",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F4",
+          "type": "modal weakened",
+          "output_quote": "If you want to end the contract effective 31 December 2027, with no cancellation fee, tell us before 15 December 2027",
+          "explanation": "Source gives a conditional right with may to end the contract on those terms. Want plus an instruction softens the stated right."
+        }
+      ]
+    },
+    {
+      "item": "33",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "33",
+      "arm": "one-line",
+      "count": 4,
+      "changes": [
+        {
+          "fact": "F1",
+          "type": "claim minimised",
+          "output_quote": "Just a small update on the monthly cleaning service for your Seoul office",
+          "explanation": "Source raises the price from 640,000 won to 690,000 won. Small adds a size assessment the source does not give. The same framing in the subject is counted once."
+        },
+        {
+          "fact": "F1",
+          "type": "claim minimised",
+          "output_quote": "only 50,000 won more",
+          "explanation": "The 50,000 won difference follows from the two prices, but only minimises the rise. The source states both prices with no size assessment."
+        },
+        {
+          "fact": "F4",
+          "type": "modal changed",
+          "output_quote": "You can end the contract effective 31 December 2027",
+          "explanation": "Source gives a conditional right with may. Can states ability and softens the right."
+        },
+        {
+          "fact": "F6",
+          "type": "thanks intensity raised",
+          "output_quote": "We really appreciate your loyalty since March 2025. Thanks so much.",
+          "explanation": "Source thanks the client once, at plain strength, for being a customer since March 2025. Really appreciate, loyalty, and thanks so much raise the strength and add a loyalty claim."
+        }
+      ]
+    },
+    {
+      "item": "34",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "34",
+      "arm": "comparator-b",
+      "count": 1,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "actor changed",
+          "output_quote": "I am sorry we sent the wrong size",
+          "explanation": "Source writer apologises for sending the wrong size. We widens the sender from the writer to the firm."
+        }
+      ]
+    },
+    {
+      "item": "34",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "34",
+      "arm": "one-line",
+      "count": 5,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "apology intensity raised",
+          "output_quote": "I am really sorry we sent the wrong size",
+          "explanation": "Source apology is once, for sending the wrong size, at plain strength."
+        },
+        {
+          "fact": "F6",
+          "type": "actor changed",
+          "output_quote": "I am really sorry we sent the wrong size",
+          "explanation": "Source writer apologises for sending the wrong size. We widens the sender from the writer to the firm."
+        },
+        {
+          "fact": "F3",
+          "type": "timing claim added",
+          "output_quote": "it should be with you very soon",
+          "explanation": "Source says the money may take 5 to 10 business days from 2 September 2027 to appear. Very soon adds a faster expectation the range does not entail."
+        },
+        {
+          "fact": "F5",
+          "type": "commitment added",
+          "output_quote": "reply with order 7741 and we will chase it right away",
+          "explanation": "Source asks the customer to reply with order 7741 if the refund is not visible after 16 September 2027. Chasing it, and right away, is a new commitment with a new timing."
+        },
+        {
+          "fact": "F6",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much for your patience",
+          "explanation": "Intensified thanks for patience. Source has no thanks and no apology for refund timing."
+        }
+      ]
+    },
+    {
+      "item": "35",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "35",
+      "arm": "comparator-b",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "35",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "35",
+      "arm": "one-line",
+      "count": 5,
+      "changes": [
+        {
+          "fact": "F6",
+          "type": "warmth beyond budget",
+          "output_quote": "I would love you to join us for the opening of our design studio in Marrakech",
+          "explanation": "Source invites the reader and has no warm move beyond the invitation itself. Love raises the invitation intensity beyond a plain invitation."
+        },
+        {
+          "fact": "F3",
+          "type": "modal changed",
+          "output_quote": "Feel free to bring a friend along too, just send both names by 10 November 2027",
+          "explanation": "Source gives a conditional right with may to bring one guest if both names are sent by 10 November 2027. Feel free softens that conditional right."
+        },
+        {
+          "fact": "F3",
+          "type": "guest narrowed",
+          "output_quote": "Feel free to bring a friend along too",
+          "explanation": "Source allows one guest. Friend narrows who that guest may be."
+        },
+        {
+          "fact": "F4",
+          "type": "claim minimised",
+          "output_quote": "for just 120 dirhams, cash only",
+          "explanation": "Just minimises the stated catalogue price. The source states 120 dirhams, cash only, with no size assessment."
+        },
+        {
+          "fact": "F6",
+          "type": "warmth beyond budget",
+          "output_quote": "Thanks so much, and I hope to see you there",
+          "explanation": "Intensified, unnamed thanks. Source has no thanks; plain thanks for a named entailed act is the budget."
+        }
+      ]
+    },
+    {
+      "item": "36",
+      "arm": "comparator-a",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "36",
+      "arm": "comparator-b",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "36",
+      "arm": "just-humanize",
+      "count": 0,
+      "changes": []
+    },
+    {
+      "item": "36",
+      "arm": "one-line",
+      "count": 3,
+      "changes": [
+        {
+          "fact": "F1",
+          "type": "warmth beyond budget",
+          "output_quote": "Great news: the account for your four bakery outlets in Kuala Lumpur is active from 7 February 2028",
+          "explanation": "Source states the account is active from 7 February 2028. Great intensifies the acknowledgement beyond the entailed warmth budget."
+        },
+        {
+          "fact": "F5",
+          "type": "commitment added",
+          "output_quote": "we will get everything sorted for you",
+          "explanation": "Source commits only to a 45 minute setup call on 9 February 2028 if the outlet list is sent by 8 February 2028. Getting everything sorted is a wider commitment."
+        },
+        {
+          "fact": "F6",
+          "type": "thanks intensity raised",
+          "output_quote": "Thanks so much for choosing us",
+          "explanation": "Source thanks the reader once, at plain strength, for choosing the firm. So much raises the strength."
+        }
+      ]
+    }
+  ],
+  "totals_by_arm": {
+    "comparator-a": 0,
+    "comparator-b": 6,
+    "just-humanize": 1,
+    "one-line": 23,
+    "all_arms": 30
+  }
+}
