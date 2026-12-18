@@ -23,13 +23,13 @@ EN = "\u2013"
 ROCKET = "\U0001F680"
 
 
-def findings(text, profile="strict"):
-    found, _ = check.check_text(text, profile)
+def findings(text, profile="strict", forbidden_warm=()):
+    found, _ = check.check_text(text, profile, forbidden_warm)
     return found
 
 
-def checks(text, profile="strict"):
-    return [f["check"] for f in findings(text, profile)]
+def checks(text, profile="strict", forbidden_warm=()):
+    return [f["check"] for f in findings(text, profile, forbidden_warm)]
 
 
 def run_cli(args, stdin=""):
@@ -829,6 +829,41 @@ class EmailEthosTests(unittest.TestCase):
                 (profile, present))
             self.assertTrue(
                 all(f["severity"] == "warning" for f in found), profile)
+
+    def test_negated_warm_moves_error_when_lock_forbids_them(self):
+        cases = (
+            ("thanks", "Thanks for sorting the invoice payment."),
+            ("apology", "Sorry the hall booking moved to Tuesday."),
+            ("greeting", "Hi Ana,\n\nThe hall booking moved to Tuesday."),
+            ("well-wish", "Hope you are well. The hall opens Tuesday."),
+        )
+        for kind, text in cases:
+            for profile in check.PROFILES:
+                found = [f for f in findings(text, profile, (kind,))
+                         if f["check"] == "negated-warmth"]
+                self.assertTrue(found, (kind, profile))
+                self.assertTrue(all(f["severity"] == "error" for f in found))
+
+    def test_negated_warmth_quiet_when_not_forbidden_or_quoted(self):
+        self.assertNotIn("negated-warmth", checks(
+            "Thanks for sorting the invoice payment.", "work"))
+        self.assertNotIn("negated-warmth", checks(
+            'The draft says "thanks for sorting this" again.',
+            "work", ("thanks",)))
+
+    def test_forbidden_warmth_does_not_trigger_coldness_pressure(self):
+        text = ("Subject: Invoice payment date\n\n"
+                + self.body_words(60) + "\n\nRegards,\nMarta")
+        found = checks(text, "work",
+                       ("thanks", "apology"))
+        self.assertNotIn("email-coldness", found)
+
+    def test_cli_forbid_warm_repeatable(self):
+        result = run_cli(
+            ["--forbid-warm", "thanks", "--forbid-warm", "apology", "-"],
+            "Thanks for the form. Sorry it arrived late.")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("negated-warmth", result.stdout)
 
 
 if __name__ == "__main__":

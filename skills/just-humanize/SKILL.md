@@ -87,15 +87,26 @@ unless the writer asks to see it.
   directly, with the claim each one governs.
 - Actor per verb: who does what. Product, company, team, and writer are
   different actors and never borrow each other's verbs.
-- Warm moves, counted objects: every thanks, sorry, welcome, and
-  encouragement the source makes, counted, each with the object it is
-  for and its strength. Apology object, count, and intensity are part
-  of the count. Counted moves are preserved once each, at strength.
+- Warm moves, counted and negated: every thanks, apology, greeting,
+  well-wish, welcome, and encouragement the source makes, counted,
+  each with the object it is for and its strength. Apology object,
+  count, and intensity are part of the count. Counted moves are
+  preserved once each, at strength. Record negated moves just as
+  plainly: where the source, the writer, or the fact list says no
+  thanks, no apology, no greeting, or no well-wish, or sets warm
+  moves to none for that kind or object, write that negation on the
+  card. A negated kind has a warmth budget of zero. Absence that the
+  source states as a limit is a lock, never a gap entailed warmth may
+  fill.
 - Relationship and situation: who these people are to each other, what
   just happened between them, and what the reader has already done,
   borne, or been promised, from the source only. This sets the entailed
   warmth budget below. Unknown relationship means the smallest budget.
 - The ask: what the reader must do, by when, and what happens next.
+  A silence default is a lock: where no reply means the stated thing
+  happens, do not invent a confirm-either-way request or a subject
+  line asking for confirmation. Restate the default and the date the
+  reader may act by, and stop there.
   Commitments, conditions, caveats, and exceptions sit with the claim
   they limit. Reasons and benefits form a closed list.
 - Email locks, split in two. Send locks must appear: the decision or
@@ -133,6 +144,15 @@ caused, an acknowledgement of a named impact the source states, and a
 well-wish tied to a named event the source states, such as a move, an
 exam, or a recovery. Each move must point to its entailment on the lock
 card. If you cannot name the entailment, the move goes.
+
+A negated warm move blocks entailment for that kind and object,
+whatever the genre budget says. If the card says no thanks, no
+entailed thanks is added for sorting, replying, contacting, patience,
+or anything else. The same zero budget holds for a negated apology,
+greeting, or well-wish. Only the writer lifting the lock in plain
+words changes it. When you run the checker, pass each negated kind
+with --forbid-warm, repeated per kind, so the sweep errors on a hit
+instead of warning.
 
 Entailed warmth never invents a fact, a commitment, familiarity, or
 praise. No first name, nickname, or shared history the source does not
@@ -296,7 +316,9 @@ Before returning, audit sentence by sentence against the lock card.
   card. Count the entailed moves against the budget. Unmatched,
   duplicated, stock, or over-budget warm words are cut, not softened,
   and a cut stock stack leaves one plain sorry where an apology is
-  counted or entailed.
+  counted or entailed. Check negated kinds separately: any thanks,
+  apology, greeting, or well-wish the card negates is cut, however
+  warm or entailed it feels.
 - Modal and negation sweep: each modal and negation word matches the
   card exactly, same level, same scope, both directions.
 - Actor sweep: every verb keeps its actor. First person appears only

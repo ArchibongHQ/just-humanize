@@ -15,7 +15,10 @@ headings and prose.
 
 Two rules hold in every pack. Genre conventions are not tells: a list in
 release notes, a sign-off in a letter, and fragments in chat are normal
-and stay. And no pack licenses a new fact. Warmth has two sources in
+and stay. And no pack licenses a new fact. A warm move the lock card
+negates has a budget of zero in every pack: no thanks, apology,
+greeting, or well-wish of that kind is added as entailed warmth.
+Warmth has two sources in
 every pack: counted source warmth, kept once at the same object, count,
 and strength, and entailed warmth within the budget in the main skill,
 where the relationship and the situation already call for a greeting, a

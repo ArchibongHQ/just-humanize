@@ -189,6 +189,22 @@ WARM_MOVE = re.compile(
     r"glad|pleased|congratulations|well done|good luck|take care|"
     r"hope you|hope all|wishing|warm regards|warmly|best wishes|"
     r"enjoy)\b", re.I)
+# Warm moves a lock card may negate. The checker cannot see the
+# source, so the writer or agent passes the negated kinds in with
+# --forbid-warm. A hit is then a lock violation, not a style warning:
+# entailed warmth never overrides an explicit no-thanks, no-apology,
+# no-greeting, or no-well-wish lock.
+WARM_KINDS = ("thanks", "apology", "greeting", "well-wish")
+NEGATED_WARM_PATTERNS = {
+    "thanks": r"\b(?:thank|thanks|thank you|grateful|appreciat\w+)\b",
+    "apology": r"\b(?:sorry|apolog\w+|regret)\b",
+    "greeting": r"(?im)^[ \t]*(?:hi|hey|hello|dear|good (?:morning|"
+                r"afternoon|evening))\b[^,\n:]{0,40}[, :]",
+    "well-wish": r"\b(?:hope you(?:'re| are)? (?:well|doing well)|"
+                 r"hope all is well|best wishes|wishing you|"
+                 r"good luck|take care|get well soon|happy birthday|"
+                 r"congratulations)\b",
+}
 GREETING_RE = re.compile(
     r"(?im)^[ \t]*((?:hi|hey|hello|dear)\s+[^,\n:]{1,40})[, :]")
 SIGNOFF_RE = re.compile(
@@ -289,7 +305,7 @@ def severity_for(check, profile):
     # formulaic writing, including patterns common for writers in a
     # second language, is a warning at most. Only chat residue, the
     # opt-in strict dash ban, and technical sentence limits error.
-    if check == "chat-residue":
+    if check in ("chat-residue", "negated-warmth"):
         return "error"
     if check == "banned-dash":
         # Only the opt-in strict profile bans dashes. Everywhere else
@@ -301,10 +317,14 @@ def severity_for(check, profile):
     return "warning"
 
 
-def check_text(text, profile=DEFAULT_PROFILE):
+def check_text(text, profile=DEFAULT_PROFILE, forbidden_warm=()):
     """Run every check. Return (findings, stats)."""
     if profile not in PROFILES:
         raise ValueError("unknown profile: %s" % profile)
+    forbidden_warm = tuple(forbidden_warm or ())
+    unknown_warm = [k for k in forbidden_warm if k not in WARM_KINDS]
+    if unknown_warm:
+        raise ValueError("unknown warm kind: %s" % ", ".join(unknown_warm))
     limits = THRESHOLDS[profile]
     structural = mask(text, mask_quotes=False)
     vocab = mask(text, mask_quotes=True)
@@ -324,6 +344,17 @@ def check_text(text, profile=DEFAULT_PROFILE):
 
     def density(count):
         return count * 100.0 / word_count
+
+    # Negated warm moves from the lock card. Vocab masking keeps a
+    # quoted tell from being charged to the writer.
+    for kind in forbidden_warm:
+        for match in re.finditer(NEGATED_WARM_PATTERNS[kind], vocab,
+                                 flags=re.I):
+            add("negated-warmth", line_of(vocab, match.start()),
+                "lock card negates %s, so entailed warmth cannot add "
+                "it: %s; cut the move or get the writer to lift the lock"
+                % (kind, " ".join(match.group(0).split())[:60]),
+                match.start())
 
     # Dash characters used as prose punctuation. Strict bans them all,
     # including en dash ranges, which strict writes with "to". Other
@@ -769,7 +800,10 @@ def check_text(text, profile=DEFAULT_PROFILE):
                                      ).start()) if ethos_greeting \
             or ethos_signoff else 1
 
-        if core_words >= 50 and not WARM_MOVE.search(
+        # No coldness pressure where the lock negates both main
+        # entailed moves, thanks and apology.
+        if core_words >= 50 and not {"thanks", "apology"}.issubset(
+                forbidden_warm) and not WARM_MOVE.search(
                 core_text + " " + (ethos_signoff.group(1)
                                    if ethos_signoff else "")):
             add("email-coldness", shape_line,
@@ -888,6 +922,9 @@ Limits, stated plainly:
   check. Double-quoted spans are ignored by vocabulary checks, so a
   quoted tell is not charged to the writer. Single quotes are not
   treated as quotation, because apostrophes make them unreliable.
+  A warm move passed with --forbid-warm is a lock-card negation and
+  errors in every profile. Without that flag the checker cannot know
+  a move was negated, so ordinary thanks or sorry stays quiet.
   Email and official shape flags (coldness, stock warmth, core
   length over the band, greeting and sign-off register) warn in
   every profile and never error.
@@ -909,6 +946,11 @@ def main(argv=None):
                         default=DEFAULT_PROFILE,
                         help="severity profile (default: work; strict is "
                              "the opt-in dash ban)")
+    parser.add_argument("--forbid-warm", action="append", default=[],
+                        choices=WARM_KINDS, metavar="kind",
+                        help="warm move the lock card negates; repeat "
+                             "for each kind (thanks, apology, greeting, "
+                             "well-wish). A hit is an error")
     parser.add_argument("--json", action="store_true",
                         help="print a machine-readable JSON report")
     parser.add_argument("files", nargs="*", metavar="file",
@@ -930,7 +972,7 @@ def main(argv=None):
                             "findings": [], "summary": {}})
             worst = 2
             continue
-        findings, stats = check_text(text, args.profile)
+        findings, stats = check_text(text, args.profile, args.forbid_warm)
         results.append({"file": name, "findings": findings, "summary": stats})
         if stats["errors"]:
             worst = max(worst, 2)
@@ -943,7 +985,8 @@ def main(argv=None):
         "files": len(results),
     }
     if args.json:
-        print(json.dumps({"profile": args.profile, "files": results,
+        print(json.dumps({"profile": args.profile, "forbidden_warm": args.forbid_warm,
+                          "files": results,
                           "summary": totals}, indent=2))
     else:
         for result in results:

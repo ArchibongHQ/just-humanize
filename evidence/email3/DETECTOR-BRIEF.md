@@ -2,6 +2,13 @@
 
 Parent Chrome or managed browser. Scribbr, Copyleaks, ZeroGPT, QuillBot priority JH/comparators. No signup payment codes OTP pause stop cap exact scores WAT win screenshots tie not win.
 
+Final texts, updated 18 December 2026 after the negated-warmth fix.
+Just-Humanize items 31 to 35 below are the fixed texts from
+outputs/just-humanize-fixed/. The earlier Just-Humanize texts in
+outputs/just-humanize/31.txt to 35.txt are superseded and must not
+be tested. Item 36 is unchanged. Win bar per item per platform:
+Just-Humanize more human than both comparators, tie is not a win.
+
 ## 31-just-humanize
 
 ```text
@@ -13,7 +20,6 @@ Invoice 118 for the winter lighting installed at your Reykjavik shop is still un
 
 Could you pay it by then, or send me the payment date if you've already paid so I can match it to invoice 118?
 
-Thanks for sorting this.
 
 Best,
 Sigrid
@@ -32,7 +38,6 @@ The room booking fee of 85,000 Argentine pesos is already paid. The venue will m
 
 Could you confirm by 8 October whether 21 October suits you, or tell me which option you'd prefer if it doesn't?
 
-Thanks for letting me know.
 
 Best,
 Mateo
@@ -41,15 +46,13 @@ Mateo
 ## 33-just-humanize
 
 ```text
-Subject: Cleaning price from 1 January: please confirm
+Subject: Cleaning price rises on 1 January
 
 Hi Jiwoo,
 
-The monthly cleaning price for your Seoul office will rise from 640,000 won to 690,000 won on 1 January 2028. So I wanted to give you time to decide. That's because supplier charges for cleaning materials have risen. Your current price holds through 31 December 2027, and it won't change before then.
+The monthly cleaning price for your Seoul office will rise from 640,000 won to 690,000 won on 1 January 2028. That's because supplier charges for cleaning materials have risen. Your current price holds through 31 December 2027, and it won't change before then.
 
-You may end the contract effective 31 December, with no cancellation fee, if you tell us before 15 December. If we don't hear from you, the new price will apply from the January invoice.
-
-Could you let me know before 15 December whether you'd like to end the contract?
+You may end the contract effective 31 December 2027, with no cancellation fee, if you tell us before 15 December 2027. If we don't hear from you, the new price will apply from the January invoice.
 
 Thanks for being our customer since March 2025.
 
@@ -70,7 +73,6 @@ No restocking fee was deducted, and the money will go to your original payment c
 
 Could you reply with order 7741 if the refund isn't visible after 16 September?
 
-Thanks for contacting us about it.
 
 Best,
 Hana
@@ -83,13 +85,11 @@ Subject: Studio opening 18 November: can you come?
 
 Hi Yasmine,
 
-I'd like to invite you to the opening of our design studio in Marrakech on 18 November 2027 at 18:30. We met at the trade fair in May, and it would be good to see you there.
+I'd like to invite you to the opening of our design studio in Marrakech on 18 November 2027 at 18:30. We met at the trade fair in May 2027.
 
-It's free to enter, but places are limited to 60 guests, so an RSVP is needed. You may bring one guest if you send both names by 10 November. We'll have a printed catalogue on sale at the opening for 120 dirhams, cash only.
+It's free to enter, but places are limited to 60 guests, so an RSVP is needed. You may bring one guest if you send both names by 10 November 2027. We'll have a printed catalogue on sale at the opening for 120 dirhams, cash only.
 
-Could you reply by 10 November to say whether you can come, and send both names if you're bringing a guest?
-
-Thanks for letting me know.
+Could you reply by 10 November 2027 to say whether you can come, and send both names if you're bringing a guest?
 
 Best,
 Omar

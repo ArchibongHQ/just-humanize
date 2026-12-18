@@ -328,6 +328,9 @@ cat draft.md | python3 skills/just-humanize/check.py -
 # The opt-in strict profile, only where a zero dash count is your rule
 python3 skills/just-humanize/check.py --profile strict --json draft.md
 
+# Warm moves the lock card negates, repeated per kind; a hit errors
+python3 skills/just-humanize/check.py --forbid-warm thanks --forbid-warm apology email.txt
+
 # Full help, including profile definitions and limits
 python3 skills/just-humanize/check.py --help
 ```
@@ -344,6 +347,7 @@ python3 skills/just-humanize/check.py --help
 - Semicolon density, triad density, and exclamation count. Density checks need repeat hits, so one natural instance stays quiet.
 - Repeated sentence openers and a uniform sentence length band.
 - Genre flags, warn only in every profile: ceremonial email openers, vague subject lines where a Subject line is present, repeated sorries, wind-up official openers, a salutation and close that do not pair, a bare numeric date that reads two ways across borders, duty-label resume bullets, repeated bullet opening verbs in one list, and trait stacks in a summary. Form varies by country and house style, so the writer decides. No detector, readability, or keyword match score is produced.
+- Negated warm moves, only where you pass them in: `--forbid-warm thanks`, `apology`, `greeting`, or `well-wish`, repeated per kind. A hit is an error in every profile, because entailed warmth never overrides a lock that says no thanks or no apology. Without the flag, ordinary thanks or sorry stays quiet.
 - In the technical profile, sentence length limits: instructions at 20 words, descriptions at 25 words. A sentence counts as an instruction when it is a list item or opens with an imperative verb.
 
 ### Checker profiles
@@ -351,7 +355,7 @@ python3 skills/just-humanize/check.py --help
 | Profile | Dash rule | Severity shape | Pick it for |
 | --- | --- | --- | --- |
 | `strict` (opt-in) | Banned dashes are errors. Zero is the gate | Density thresholds at their lowest | Only where a zero-count dash rule is your own house style, named by you |
-| `work` (default) | No dash ban. Density warns | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue is an error | Work email, support replies, HR and legal letters, official writing, job applications, resumes and CVs. A check must never pressure a writer to soften a date, price, or promise to pass |
+| `work` (default) | No dash ban. Density warns | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue and a negated warm move you pass in are errors | Work email, support replies, HR and legal letters, official writing, job applications, resumes and CVs. A check must never pressure a writer to soften a date, price, or promise to pass |
 | `voice` | No dash ban. Density warns, sample rate guides | Other checks still apply | Personal essays and informal text where the writer's own sample sets the register |
 | `technical` | No dash ban. Density warns | Sentence length limits on top of the shared checks | Docs, release notes, and technical prose |
 
