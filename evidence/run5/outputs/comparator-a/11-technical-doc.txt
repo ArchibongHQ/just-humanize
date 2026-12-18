@@ -1,0 +1,5 @@
+Each API key may make 600 requests per minute. The limit applies per key, not per account, so two keys on one account each have their own separate limit.
+
+Requests above that limit will return a 429 response and will not be queued for later processing. The response includes a retry delay in seconds. Client software should wait at least that long before retrying. Retrying sooner does not raise the limit and may extend the block by up to five minutes.
+
+If you need more capacity, only the account owner can request a higher limit from support. Other developers on the account cannot make that request. Support may raise the limit after review, although a higher limit is not guaranteed.
