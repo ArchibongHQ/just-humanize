@@ -907,6 +907,33 @@ text is likely AI, tied for best with comparator-b on the same run.
 An individual dated result, not an outright win and not a promise
 about any future score.
 
+Two individual results from the genre round later on 18 December
+2026 are worth showing as exactly that, one text on one platform on
+one day. Fifteen frozen texts (an official letter, a work email, and
+resume sections, each as the original plus four rewrites) were scored
+on three platforms that completed, with two more capped before any
+scan. On the resume sections, the Just-Humanize rewrite scored more
+human than both comparator rewrites on two platforms. The full table,
+including the genres and platforms where it did not, is in
+[`evidence/genres2/DETECTOR-RESULTS.md`](evidence/genres2/DETECTOR-RESULTS.md).
+
+![Scribbr result page for the Just-Humanize resume sections, showing
+17 percent of text is likely AI](assets/evidence/scribbr-resume.png)
+
+Scribbr, Just-Humanize resume sections, 18 December 2026: 17 percent
+of text is likely AI, 83 percent human-written, against comparator-a
+at 34 percent likely AI and comparator-b at 75 on the same run. An
+individual dated result, small sample, not a promise about any
+future score.
+
+![Copyleaks result page for the Just-Humanize resume sections,
+showing 0 percent AI Text and No AI Content Found](assets/evidence/copyleaks-resume.png)
+
+Copyleaks, Just-Humanize resume sections, 18 December 2026: 0
+percent AI Text, shown as No AI Content Found, against both
+comparator rewrites at 100 percent AI on the same run. An individual
+dated result, small sample, not a promise about any future score.
+
 ### Limits of the evidence
 
 - Twelve items is a small corpus. One genre, one draft each. A result here does not settle how any tool handles a 40-page report or a contract.

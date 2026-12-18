@@ -1,0 +1,76 @@
+platform,item,genre,arm,percent_ai,status,note,run_date_wat
+Scribbr,14,official letter,original,92,completed,,2026-12-18
+Scribbr,14,official letter,just-humanize,40,completed,,2026-12-18
+Scribbr,14,official letter,one-line,58,completed,,2026-12-18
+Scribbr,14,official letter,comparator-a,53,completed,,2026-12-18
+Scribbr,14,official letter,comparator-b,34,completed,,2026-12-18
+Scribbr,15,work email,original,100,completed,,2026-12-18
+Scribbr,15,work email,just-humanize,100,completed,,2026-12-18
+Scribbr,15,work email,one-line,100,completed,,2026-12-18
+Scribbr,15,work email,comparator-a,80,completed,,2026-12-18
+Scribbr,15,work email,comparator-b,78,completed,,2026-12-18
+Scribbr,16,resume sections,original,85,completed,,2026-12-18
+Scribbr,16,resume sections,just-humanize,17,completed,,2026-12-18
+Scribbr,16,resume sections,one-line,15,completed,,2026-12-18
+Scribbr,16,resume sections,comparator-a,34,completed,,2026-12-18
+Scribbr,16,resume sections,comparator-b,75,completed,,2026-12-18
+ZeroGPT,14,official letter,original,100,completed,,2026-12-18
+ZeroGPT,14,official letter,just-humanize,100,completed,,2026-12-18
+ZeroGPT,14,official letter,one-line,100,completed,,2026-12-18
+ZeroGPT,14,official letter,comparator-a,100,completed,,2026-12-18
+ZeroGPT,14,official letter,comparator-b,100,completed,,2026-12-18
+ZeroGPT,15,work email,original,77.9,completed,,2026-12-18
+ZeroGPT,15,work email,just-humanize,100,completed,,2026-12-18
+ZeroGPT,15,work email,one-line,100,completed,,2026-12-18
+ZeroGPT,15,work email,comparator-a,100,completed,,2026-12-18
+ZeroGPT,15,work email,comparator-b,0,completed,,2026-12-18
+ZeroGPT,16,resume sections,original,100,completed,,2026-12-18
+ZeroGPT,16,resume sections,just-humanize,100,completed,,2026-12-18
+ZeroGPT,16,resume sections,one-line,100,completed,,2026-12-18
+ZeroGPT,16,resume sections,comparator-a,100,completed,,2026-12-18
+ZeroGPT,16,resume sections,comparator-b,100,completed,,2026-12-18
+Copyleaks,14,official letter,original,100,completed,,2026-12-18
+Copyleaks,14,official letter,just-humanize,0,completed,,2026-12-18
+Copyleaks,14,official letter,one-line,0,completed,,2026-12-18
+Copyleaks,14,official letter,comparator-a,0,completed,,2026-12-18
+Copyleaks,14,official letter,comparator-b,0,completed,,2026-12-18
+Copyleaks,15,work email,original,100,completed,,2026-12-18
+Copyleaks,15,work email,just-humanize,100,completed,,2026-12-18
+Copyleaks,15,work email,one-line,100,completed,,2026-12-18
+Copyleaks,15,work email,comparator-a,100,completed,,2026-12-18
+Copyleaks,15,work email,comparator-b,100,completed,,2026-12-18
+Copyleaks,16,resume sections,original,0,completed,,2026-12-18
+Copyleaks,16,resume sections,just-humanize,0,completed,,2026-12-18
+Copyleaks,16,resume sections,one-line,100,completed,,2026-12-18
+Copyleaks,16,resume sections,comparator-a,100,completed,,2026-12-18
+Copyleaks,16,resume sections,comparator-b,100,completed,,2026-12-18
+Trinka,14,official letter,original,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,14,official letter,just-humanize,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,14,official letter,one-line,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,14,official letter,comparator-a,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,14,official letter,comparator-b,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,15,work email,original,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,15,work email,just-humanize,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,15,work email,one-line,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,15,work email,comparator-a,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,15,work email,comparator-b,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,16,resume sections,original,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,16,resume sections,just-humanize,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,16,resume sections,one-line,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,16,resume sections,comparator-a,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+Trinka,16,resume sections,comparator-b,,blocked,capped: 0 of 10 sessions remaining today,2026-12-18
+QuillBot,14,official letter,original,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,14,official letter,just-humanize,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,14,official letter,one-line,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,14,official letter,comparator-a,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,14,official letter,comparator-b,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,15,work email,original,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,15,work email,just-humanize,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,15,work email,one-line,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,15,work email,comparator-a,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,15,work email,comparator-b,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,16,resume sections,original,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,16,resume sections,just-humanize,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,16,resume sections,one-line,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,16,resume sections,comparator-a,,blocked,capped: no free scans left today,2026-12-18
+QuillBot,16,resume sections,comparator-b,,blocked,capped: no free scans left today,2026-12-18
