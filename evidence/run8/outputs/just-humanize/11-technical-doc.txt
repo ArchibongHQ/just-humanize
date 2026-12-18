@@ -1,0 +1,5 @@
+An uploaded file can be at most 25 megabytes. Files are scanned for viruses after upload, and a file isn't available for download until its scan passes.
+
+Scan results usually arrive within two minutes, although that timing isn't guaranteed, so client software should poll the file status or listen for the scan webhook rather than assuming a file is clean on upload. A clear pending state for users and a retry path for stale status checks help while you wait.
+
+A file that fails scanning is quarantined and can't be downloaded by any user. Only a workspace admin can delete a quarantined file, and the uploader cannot make that change. Support cannot bypass scanning or release a quarantined file, even if the file looks harmless, because the quarantine protects every workspace on the platform.
