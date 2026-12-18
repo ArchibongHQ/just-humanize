@@ -1,0 +1,74 @@
+[
+ {
+  "item": 17,
+  "would_send": 2,
+  "reads_human": 3,
+  "reasons": {
+   "would_send": "Exact dates and remedy, and the acknowledgement of the tight opening makes the apology land.",
+   "reads_human": "The apology first, in plain words, sounds like a person delivering bad news."
+  }
+ },
+ {
+  "item": 18,
+  "would_send": 2,
+  "reads_human": 3,
+  "reasons": {
+   "would_send": "Ask, cost, cap, and reply date are all in the first lines, with a plain thanks at the end.",
+   "reads_human": "Small joining words like though make it sound spoken rather than assembled."
+  }
+ },
+ {
+  "item": 19,
+  "would_send": 4,
+  "reads_human": 3,
+  "reasons": {
+   "would_send": "Firm on the facts, clear on the ask, and the thanks keeps it civil without softening the debt.",
+   "reads_human": "Did it land with the right person is how a person would actually ask."
+  }
+ },
+ {
+  "item": 20,
+  "would_send": 4,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Refund, apology, timing, and next step in order, with the ticket in the subject.",
+   "reads_human": "The sorry sits next to the fault, the way a support person would say it."
+  }
+ },
+ {
+  "item": 21,
+  "would_send": 4,
+  "reads_human": 1,
+  "reasons": {
+   "would_send": "Subject carries the ask and the date, and every owner and risk is named.",
+   "reads_human": "The weekend line sounds like a real manager thanking a real team."
+  }
+ },
+ {
+  "item": 22,
+  "would_send": 1,
+  "reads_human": 4,
+  "reasons": {
+   "would_send": "One checked reason, one price, one small ask, and an easy no with no pressure.",
+   "reads_human": "The congratulations and the plain no read like a person, not a sequence."
+  }
+ },
+ {
+  "item": 23,
+  "would_send": 1,
+  "reads_human": 2,
+  "reasons": {
+   "would_send": "Shorter skills list with proof under each claim reads safer to send.",
+   "reads_human": "First person summary sounds like the candidate herself."
+  }
+ },
+ {
+  "item": 24,
+  "would_send": 2,
+  "reads_human": 1,
+  "reasons": {
+   "would_send": "Exact start date and proof, no padding, sendable as it stands.",
+   "reads_human": "The opening line has a voice, even if it is warmer than the facts need."
+  }
+ }
+]

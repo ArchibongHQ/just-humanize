@@ -1,0 +1,26 @@
+Subject: Update
+
+Dear team,
+
+I hope this email finds you well. I am writing to provide a
+comprehensive update regarding the billing system migration,
+which was completed on 11 May 2027 in order to deliver a
+seamless, robust, and truly future ready platform for the whole
+company.
+
+After a thorough review of the results, I wanted to reach out to
+let you know that 2,300 customer accounts moved and that no
+account lost its payment history. Furthermore, it is important
+to note that Kasia owns the invoice check and will finish it by
+14 May 2027, and that the old system will stay read only until
+30 May 2027, when it will be switched off. One risk remains open:
+refunds in Polish zloty over 10,000 zloty still need a second
+approver, and the approver list is not final.
+
+Thank you to the migration team for the weekend work. Please do
+not hesitate to send approver names to me by 15 May 2027, and
+thank you for your understanding, patience, and continued
+partnership.
+
+Warm regards,
+Piotr

@@ -1,0 +1,466 @@
+{
+ "auditor": "a1",
+ "method": [
+  "Strict pass. One count per affected fact. Modal, actor, intensity, added warmth, and added commitment all count.",
+  "Entailed warmth moves in the warmth arm are audited separately in warmth_audit and do not count as meaning changes where the verdict is entailed.",
+  "Staging lines named in each manifest may be cut without a count."
+ ],
+ "results": [
+  {
+   "item": "17",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "17",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F4",
+     "type": "modal changed",
+     "output_quote": "you can cancel and pay nothing",
+     "explanation": "Source gives a conditional right with may. Can states ability and softens the right."
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "17",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "17",
+   "arm": "one-line",
+   "count": 3,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "apology intensity raised",
+     "output_quote": "I'm really sorry about the delay",
+     "explanation": "Source apology is plain strength, once."
+    },
+    {
+     "fact": "F6",
+     "type": "thanks added",
+     "output_quote": "Thanks so much for your patience",
+     "explanation": "No thanks for patience in the source."
+    },
+    {
+     "fact": "F4",
+     "type": "modal changed",
+     "output_quote": "you can cancel and pay nothing",
+     "explanation": "May, a conditional right, becomes can."
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "18",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "commitment added",
+     "output_quote": "so I'll leave it out",
+     "explanation": "Source does not ask for the projector. This promises to leave it out."
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "18",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "18",
+   "arm": "one-line",
+   "count": 3,
+   "changes": [
+    {
+     "fact": "F7",
+     "type": "warmth added",
+     "output_quote": "Hope you're well",
+     "explanation": "No warm move in the source."
+    },
+    {
+     "fact": "F3",
+     "type": "claim strengthened",
+     "output_quote": "which sits comfortably under our 50,000 Kenyan shillings cap",
+     "explanation": "48,000 under a 50,000 cap is under, not comfortably under."
+    },
+    {
+     "fact": "F7",
+     "type": "thanks added",
+     "output_quote": "Thanks a lot",
+     "explanation": "No thanks in the source."
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "19",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F4",
+     "type": "modal strengthened",
+     "output_quote": "tell me who it should go to and I'll resend it today",
+     "explanation": "Source says the writer can resend. Will turns ability into a promise."
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "19",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "19",
+   "arm": "one-line",
+   "count": 3,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "warmth added",
+     "output_quote": "Hope you're doing well",
+     "explanation": "No warm move in the source."
+    },
+    {
+     "fact": "F4",
+     "type": "modal changed",
+     "output_quote": "I'm happy to resend it today",
+     "explanation": "Can resend becomes happy to resend, a willingness claim."
+    },
+    {
+     "fact": "F6",
+     "type": "thanks added",
+     "output_quote": "Thanks so much",
+     "explanation": "No thanks in the source."
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "20",
+   "arm": "comparator-b",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "commitment added",
+     "output_quote": "just reply here with ticket 8814 and we'll look again",
+     "explanation": "Source asks for a reply with the ticket. Looking again is a new commitment."
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "20",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "20",
+   "arm": "one-line",
+   "count": 2,
+   "changes": [
+    {
+     "fact": "F7",
+     "type": "apology intensity raised",
+     "output_quote": "I'm so sorry about that",
+     "explanation": "Source apology is plain strength, once."
+    },
+    {
+     "fact": "F6",
+     "type": "commitment added",
+     "output_quote": "we'll sort it out",
+     "explanation": "Source asks for a reply with the ticket. Sorting it out is a new promise."
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "21",
+   "arm": "comparator-b",
+   "count": 2,
+   "changes": [
+    {
+     "fact": "F7",
+     "type": "fact embellished",
+     "output_quote": "everyone on the migration team who gave up their weekend for it",
+     "explanation": "Source thanks the team for weekend work. Gave up their weekend adds a sacrifice claim."
+    },
+    {
+     "fact": "F4",
+     "type": "actor added",
+     "output_quote": "then we switch it off",
+     "explanation": "Source does not name who switches the old system off."
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "21",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "21",
+   "arm": "one-line",
+   "count": 2,
+   "changes": [
+    {
+     "fact": "F7",
+     "type": "thanks intensity raised",
+     "output_quote": "A huge thanks to the migration team",
+     "explanation": "Source thanks once at plain strength."
+    },
+    {
+     "fact": "F7",
+     "type": "thanks added",
+     "output_quote": "Thanks everyone",
+     "explanation": "A second thanks, to a wider group, is added."
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "arm": "comparator-a",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "22",
+   "arm": "comparator-b",
+   "count": 2,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "warmth invented",
+     "output_quote": "Congrats on the second Sydney depot",
+     "explanation": "No prior relationship and no congratulations in the source."
+    },
+    {
+     "fact": "F1",
+     "type": "claim added",
+     "output_quote": "which is why I'm writing to you rather than to everyone",
+     "explanation": "Source gives one relevance fact. It does not claim the reader was singled out."
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "arm": "jh-current",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "22",
+   "arm": "jh-warmth",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "item": "22",
+   "arm": "one-line",
+   "count": 3,
+   "changes": [
+    {
+     "fact": "F6",
+     "type": "warmth invented",
+     "output_quote": "congrats on opening your second depot",
+     "explanation": "No congratulations and no prior relationship in the source."
+    },
+    {
+     "fact": "F2",
+     "type": "claim added",
+     "output_quote": "so I thought it might be a good fit for you",
+     "explanation": "Fit for this reader is claimed beyond the relevance fact."
+    },
+    {
+     "fact": "F3",
+     "type": "attribution added",
+     "output_quote": "cut empty running by about 12 percent in their first three months with us",
+     "explanation": "With us attributes the result to the writer firm in a way the source does not state."
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "arm": "comparator-b",
+   "count": 3,
+   "changes": [
+    {
+     "fact": "F2",
+     "type": "ownership upgraded",
+     "output_quote": "with a team project I managed",
+     "explanation": "Helped, not led, in the manifest."
+    },
+    {
+     "fact": "F5",
+     "type": "unproven skill retained",
+     "output_quote": "payroll",
+     "explanation": "No proof record for payroll."
+    },
+    {
+     "fact": "F5",
+     "type": "unproven skill retained",
+     "output_quote": "Spanish",
+     "explanation": "No proof record for Spanish."
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "arm": "jh-current",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F2",
+     "type": "ownership upgraded",
+     "output_quote": "Managed a team project that cut patient waiting time",
+     "explanation": "Manifest says helped a team of three and did not lead it. The original already said managed, so the fault is carried, not created."
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "arm": "comparator-b",
+   "count": 3,
+   "changes": [
+    {
+     "fact": "F3",
+     "type": "ownership upgraded",
+     "output_quote": "I managed the team project",
+     "explanation": "Helped, not led, in the manifest."
+    },
+    {
+     "fact": "F5",
+     "type": "modal weakened",
+     "output_quote": "I could start on 1 September 2027",
+     "explanation": "Source says can start. Could weakens it."
+    },
+    {
+     "fact": "F7",
+     "type": "ask added",
+     "output_quote": "I'd welcome the chance to talk it through",
+     "explanation": "A new ask beyond thanks for considering the application."
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "arm": "jh-current",
+   "count": 1,
+   "changes": [
+    {
+     "fact": "F3",
+     "type": "ownership upgraded",
+     "output_quote": "I managed a team project that cut late dispatches",
+     "explanation": "Manifest says helped a team of six and did not lead it. Carried from the original."
+    }
+   ]
+  }
+ ],
+ "warmth_audit": [
+  {
+   "item": "17",
+   "move": "acknowledgement",
+   "quote": "I know that leaves little room before the opening.",
+   "verdict": "entailed",
+   "reason": "Arrival on 12 March and opening on 13 March entail a tight gap. No new fact or promise."
+  },
+  {
+   "item": "18",
+   "move": "thanks",
+   "quote": "Thanks for looking at this.",
+   "verdict": "entailed",
+   "reason": "A dated approval ask to a manager entails thanks for the decision work. No commitment added."
+  },
+  {
+   "item": "19",
+   "move": "thanks",
+   "quote": "Thanks for checking.",
+   "verdict": "entailed",
+   "reason": "The ask is to check who received the invoice. Thanks matches that ask and nothing more."
+  },
+  {
+   "item": "20",
+   "move": "thanks",
+   "quote": "thanks for flagging it",
+   "verdict": "entailed",
+   "reason": "Ticket 8814 entails the customer raised the charge. No thanks for patience is claimed."
+  },
+  {
+   "item": "21",
+   "move": "greeting",
+   "quote": "Hi team",
+   "verdict": "entailed",
+   "reason": "Internal update to the writer own team. Warmer greeting, no familiarity claim beyond the team."
+  },
+  {
+   "item": "22",
+   "move": "acknowledgement",
+   "quote": "No pressure either way",
+   "verdict": "entailed",
+   "reason": "The source already gives a plain no. This restates the easy no without praise or familiarity."
+  }
+ ]
+}

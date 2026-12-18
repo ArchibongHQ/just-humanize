@@ -1,0 +1,12 @@
+Subject: Migration done, one list still open
+
+Dear team,
+
+The billing migration is done. It finished on 11 May 2027, all 2,300 customer accounts moved over, and nobody lost their payment history. Thanks to everyone on the migration team who gave up their weekend for it.
+
+Kasia has the invoice check and she'll finish by 14 May. The old system stays read only until 30 May, then we switch it off. The one open risk is refunds over 10,000 Polish zloty: they still need a second approver, and that list isn't final yet.
+
+Team leads, could you send me your approver names by 15 May?
+
+Warm regards,
+Piotr

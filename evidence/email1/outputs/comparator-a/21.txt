@@ -1,0 +1,12 @@
+Subject: Billing migration finished on 11 May
+
+Dear team,
+
+The billing system migration finished on 11 May 2027. All 2,300 customer accounts moved, and no account lost its payment history. Thank you to the migration team for the weekend work.
+
+Kasia owns the invoice check and will finish it by 14 May. The old system stays read only until 30 May, when it will be switched off. One risk remains open: refunds over 10,000 Polish zloty still need a second approver, and the approver list is not final.
+
+Team leads, please send me approver names by 15 May.
+
+Warm regards,
+Piotr
