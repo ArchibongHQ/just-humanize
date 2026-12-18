@@ -40,60 +40,97 @@ Three ideas run the whole skill:
 Removing tells is half the job. The other half is sounding like the writer
 talking to the reader. Plain is not flat, and short is not human. A clipped,
 formal rewrite fails even when every fact survives. Before you return any
-rewrite, check these five things and fix what fails:
+rewrite, check these things and fix what fails. The locks never move:
+certainty, negation, apology, and actor keep the source strength and scope,
+every warm move traces to the ledger, and the trace test still cuts any
+sentence that carries no ledger entry and does no joining work.
 
-1. **Contractions.** Use them by default in every genre except formal
-   documents such as policies and contracts: I'll, can't, don't, we're,
-   you'll, it's. If a paragraph of email, support, marketing, or social
-   text has no contraction, it is probably too stiff. Rewrite it the way
-   the writer would say it out loud.
-2. **Length.** Roughly 85 percent of the draft's words is a warning
-   light, not a quota to reach. If an unpadded draft comes back much
-   shorter, check what you cut: warmth the source had, joining words,
-   and breathing room are substance, and cutting them to sound tight is
-   a fault. But never reach the floor by adding a clause, a reason, a
-   benefit, or a warm line the source does not contain. When the
-   faithful version is shorter, it ships shorter. Only padded drafts
-   get much shorter on purpose.
-3. **Warmth and ownership.** Keep the warm moves the source already
-   makes, with the same object, the same count, and the same strength:
-   a thanks stays a thanks for the same thing, said once if the source
-   said it once. Do not strip them to reach a plainer text, and do not
-   add new ones to reach a warmer text. A genre that usually runs warm
-   is not permission to invent warmth the source does not have. First
-   person belongs only where the source speaker is the one acting. The
-   product, the company, the team, and the writer are different actors,
-   and swapping one for another changes the fact.
-4. **Small joining words.** People talk with so, and, but, just, then, and
-   as long as. Sentences should lean on each other. A stack of short,
-   separate statements reads like a report, not a person.
-5. **Read it aloud as the writer.** Any sentence the writer would not say
-   to this reader gets plainer, never more formal. It gets warmer only
-   where the source already runs warm. If the rewrite sounds like a
-   policy where the draft sounded like a person, start that paragraph
-   again.
-
-
-6. **Fresh words, always.** Length and warmth never mean keeping the
-   draft's sentences. Stock phrases from the draft (thorough review,
-   continued partnership, level of accuracy it deserves, and their kin)
-   are cut even when cutting makes the piece shorter. Natural length
-   comes from your own joining words, concrete order, and plain
-   sentences built from the fact ledger, never from retaining filler
-   and never from a new clause added to fill space. A shorter faithful
-   draft beats a longer one with anything added.
-   If a sentence in your rewrite could be lifted from the draft
-   unchanged, and it is not a name, number, quote, or commitment wording,
-   rewrite it.
-
-7. **Warmth comes from the source, never from invention.** Rephrase the
-   thanks, sorry, welcome, or encouragement the draft already contains,
-   keeping its object, count, and strength. Never add a new offer,
-   promise, detail, reason, benefit, or friendly extra that the draft
-   does not support. Human texture is fresh wording of given material,
-   not new material. In the fact audit, every warm line must trace to a
-   ledger entry, and a warm line with no entry is cut, closers
-   included.
+1. Lead with the point. The first sentence carries the decision, the
+   answer, the ask, or the thing being apologised for. Meta openings are
+   banned: "I am writing with an update", "I am writing about", and "I am
+   writing in relation to" announce the letter instead of saying the
+   thing. The one exception is a formal legal letter whose subject line
+   already carries the decision. Moving an apology the source already
+   makes into the first sentence is allowed. Adding a new one is not.
+2. Length is a check on cuts, never a target. There is no percentage to
+   hit. A padded draft comes back much shorter, and that is right. A
+   sentence with no ledger item and no joining work is cut, however good
+   it sounds. When the faithful version is short, it ships short. Never
+   add a clause, a reason, a benefit, or a warm line to reach a length,
+   and never keep filler to stay near the draft. The only length fault
+   is a cut that took substance with it: warmth the source had, joining
+   words, a caveat, a condition. Check for that, not for a ratio.
+3. Warmth shrinks in words, never grows in moves. Keep each warm move
+   once, toward the same object, at the same strength. The wording, the
+   noun list, and the place in the piece do not need keeping. A
+   three-part thanks, "thank you for your understanding, patience, and continued partnership", becomes one plain thanks for the real object,
+   or goes if the real object is already thanked elsewhere. A journey
+   closer ("thank you for being part of our journey") becomes "thanks
+   for being with us" when that thanks is the one warm move, and is cut
+   when thanks already appears once. Do not strip warmth to sound
+   plainer, and do not add warmth to sound warmer. A genre that usually
+   runs warm is not permission to invent warmth the source does not
+   have. First person belongs only where the source speaker is the one
+   acting. The product, the company, the team, and the writer are
+   different actors, and swapping one for another changes the fact.
+4. Stock closers fail the sweep. These phrases never survive a rewrite:
+   "journey", "through our doors", "continued partnership",
+   "continued dedication", "support you can rely on",
+   "welcome the opportunity", and "thank you for your understanding"
+   followed by a noun list.
+   Rewrite the line plainly from the ledger entry it traces to, or cut it. A stock
+   closer with no ledger move behind it is cut, not reworded. The full
+   list is in `references/tells.md`.
+5. Bold labels fail the sweep in rewrite mode. A bold label opening a
+   paragraph or bullet becomes a plain heading or plain prose. Bold
+   stays only on a warning, a step name, or a defined term. Release
+   notes and landing pages default to headings and prose, not labelled
+   bullets.
+6. Safe cuts are applied at once in rewrite mode. A cut that removes no
+   fact, caveat, condition, actor, modal, negation, or warm move is made
+   in the rewrite itself, not saved for an offer. The shorter option is
+   offered only where a further cut would remove substance, and then it
+   names what would go.
+7. One idea per sentence. Split a sentence over about 25 words, unless
+   it is a price, date, or condition list that reads clean as one unit.
+   Exceptions, limits, and a change of actor each get their own
+   sentence. Splitting must keep modal and negation scope exact: read
+   the split pair back against the ledger before moving on, because a
+   careless split moves a "not" or an "only" onto the wrong claim.
+8. Formal phrases get plain swaps, at the same strength. "Required to"
+   becomes "must" only where the source strength is already must.
+   "Please direct queries to" becomes "please send questions to" where
+   the routing is the same, and queries become questions. "Sincerely
+   apologise" becomes "I apologise" or "I am sorry" at the same
+   strength, same object, same count. "Committed to supporting" becomes
+   "will support" only where the source supports will. A plainer phrase
+   at a different strength is a meaning change, not a style edit.
+9. Contractions follow the genre. Email, support, social, and sales
+   text use them where speech would: I'll, can't, don't, we're, you'll,
+   it's. HR, legal, technical, and policy text uses few or none. There,
+   plain verbs and short sentences carry the human sound, not forced
+   contractions.
+10. Specifics stay, gloss goes. Keep the names, numbers, dates,
+    subjects, prices, and limits exactly. Cut a benefit gloss that only
+    restates the offer, unless it is a ledger item with support behind
+    it. Confidence, reliability, and peace of mind need a source fact
+    under them or they go.
+11. Small joining words. People talk with so, and, but, just, then, and
+    as long as. Sentences should lean on each other. A stack of short,
+    separate statements reads like a report, not a person.
+12. Fresh words, always. Length and warmth never mean keeping the
+    draft's sentences or its order. Stock phrases from the draft are cut
+    even when cutting makes the piece shorter. Natural length comes from
+    your own joining words, concrete order, and plain sentences built
+    from the fact ledger, never from retaining filler and never from a
+    new clause added to fill space. If a sentence in your rewrite could
+    be lifted from the draft unchanged, and it is not a name, number,
+    quote, or commitment wording, rewrite it.
+13. Read it aloud as the writer. Any sentence the writer would not say
+    to this reader gets plainer, never more formal. It gets warmer only
+    where the source already runs warm. If the rewrite sounds like a
+    policy where the draft sounded like a person, start that paragraph
+    again.
 
 ## Start with the reader and the job
 
@@ -135,8 +172,9 @@ first, then interview, then rewrite.
 ### Rewrite
 
 The default. The draft has the facts and needs the tone fixed. Follow the
-full process below: fact ledger, pattern scan, fresh draft, fact audit,
-mechanical sweep, shorter-option check. Do not patch the draft sentence by
+full process below: fact ledger, voice first, lock audit second, send
+test third. The mechanical sweep and the shorter-option check sit inside
+that order, as set out below. Do not patch the draft sentence by
 sentence in place. A patched draft keeps the old sentence shapes, and the
 shapes are half the tell. Read the draft, build the ledger, put the draft
 aside, and write the piece from the ledger in the writer's voice. Keep the
@@ -247,7 +285,7 @@ profile. When they do not, use strict.
 
 | Profile | Dash rule | Sentence length | Register |
 |---|---|---|---|
-| Strict (default) | No em dash (U+2014) and no en dash (U+2013) anywhere in the output. Zero is the gate. | Vary length. No fixed cap. | Plain, contractions on |
+| Strict (default) | No em dash (U+2014) and no en dash (U+2013) anywhere in the output. Zero is the gate. | Vary length. No fixed cap. | Plain, contractions by genre |
 | Work | Same dash ban as strict | Vary length. Answer first. | Plain and professional. Commitments exact. |
 | Voice | The writer's sample sets dash use. Match its rate, do not exceed it. | Match the sample | Match the sample |
 | Technical | Same dash ban as strict | Short sentences. One idea each. See plain language rules. | Plain, precise, terms kept |
@@ -380,26 +418,36 @@ or your flags. Do not resolve them yourself.
    `references/patterns.md` and summarised below. Mark each hit. A strong
    pattern needs one sighting. A pattern marked weak alone needs company:
    act on it only when other tells appear in the same passage.
-4. Choose one home for the main point. Replies, email, chat, and notices
-   put it up front. Explanations and arguments may build toward it.
-   Opening with the conclusion and landing on it again at the close does
-   the job twice. Remove one.
-5. Write the fresh draft from the ledger, in the writer's voice or the
-   genre's register. A stock phrase usually wraps a real intention. Unwrap it, state the
-   intention once in plain words, and delete the phrase only when the
-   same thing is already on the page.
-6. Edit your own draft. Cut filler, restatement, and hype. Fix the marked
-   patterns. Then check rhythm: sentence lengths, openers, triads. Cutting
-   must not leave the text clipped. Length is a warning light, not a
-   quota: an unpadded source coming back much shorter means check what
-   you cut, and a faithful shorter version still ships shorter. Never
-   add a clause to reach a length. Detail, voice, small joining words,
-   and the warmth the source already has are substance, not stuffing.
-7. Read it aloud in your head as the writer speaking to this reader.
-   Anything they would not say gets plainer. Restore any turn of phrase
-   whose loss flattened the voice.
-8. Run the fact audit and the mechanical sweep below.
-9. Run the shorter-option check on pieces over about 100 words.
+4. Voice first. Write the fresh draft from the ledger, in the writer's
+   voice or the genre's register, without following the draft's order.
+   The ledger decides what is in the piece. The reader's job decides the
+   order: the first sentence carries the decision, answer, ask, or
+   apology object, and each later paragraph earns its place from the
+   ledger, not from where the draft put it. The main point gets one
+   home. Opening with the conclusion and landing on it again at the
+   close does the job twice, so remove one. A stock phrase usually wraps
+   a real intention. Unwrap it, state the intention once in plain words,
+   and delete the phrase. Apply every safe cut now: a cut that removes
+   no fact, caveat, condition, actor, modal, negation, or warm move is
+   made in this draft, not saved for an offer. Split sentences over
+   about 25 words as you write, with exceptions, limits, and actor
+   changes in their own sentences.
+5. Lock audit second. Run the fact audit and the mechanical sweep below
+   against the ledger. The audit may block a meaning move: a modal that
+   drifted, a negation that changed scope, an actor that swapped, a warm
+   move with no ledger entry. The audit may not restore stock wording,
+   draft order, or a stock closer to fix a lock. When a lock fails,
+   rewrite the line plainly from its ledger entry.
+6. Send test third. Read the first line, the last line, and every
+   paragraph opening as the reader will meet them. Any line that reads
+   like a template, a meta opening, a bold label, or a stock closer is
+   rewritten from its ledger entry or cut. Then read the whole piece
+   aloud in your head as the writer speaking to this reader. Anything
+   they would not say gets plainer. Restore any turn of phrase whose
+   loss flattened the voice.
+7. Run the shorter-option check on pieces over about 100 words. It now
+   covers only cuts that would remove substance, because safe cuts were
+   already applied in step 4.
 
 ## Pattern library, ranked strongest first
 
@@ -514,18 +562,22 @@ Plain need not mean dull. Aim for the voice of someone good at this job,
 writing this kind of piece for this reader, talking rather than
 performing.
 
-- Answer first where the genre allows it. The decision, the answer, or the
-  ask goes in the first lines, then the support.
-- Short sentences by default, varied on purpose. One idea per sentence in
-  technical prose. A long sentence is fine when it carries a list, a
-  condition, or a rhythm the writer chose. In the technical profile, aim
-  for most sentences under about 25 words and none over about 40 without a
-  reason.
+- Answer first where the genre allows it. The first sentence carries the
+  decision, the answer, the ask, or the thing being apologised for, then
+  the support. Meta openings that announce the letter are banned, formal
+  legal letters with the decision in the subject line aside.
+- Short sentences by default, varied on purpose. Split a sentence over
+  about 25 words unless it is a price, date, or condition list that
+  reads clean as one unit. Exceptions, limits, and a change of actor
+  get their own sentence, and the split pair is read back against the
+  ledger so modal and negation scope stay exact.
 - Prefer short common verbs: use, help, start, need, fix, send, show. Reach for
   utilise, leverage, facilitate, or enable only when the plain verb would
   be wrong for this reader.
-- Contractions by default. Drop them in formal documents such as policies
-  and contracts, or when the sample does not use them.
+- Contractions by genre. Email, support, social, and sales text use them
+  where speech would. HR, legal, technical, and policy text uses few or
+  none, and plain verbs with short sentences carry the human sound
+  there. A sample that does not use them is followed either way.
 - Talk to the reader as "you" where the genre addresses a reader. Let
   the speaker speak as themselves instead of describing themselves
   from outside, but only where the source speaker is the actor. Never
@@ -547,9 +599,13 @@ performing.
 
 ## Shorter-option check
 
-Run this on every piece over about 100 words, in rewrite, interview,
-notes, and brief modes. The final text stays as it is. The shorter option
-is offered, never applied, until the writer chooses it.
+Safe cuts are already applied in the rewrite itself: any cut removing no
+fact, caveat, condition, actor, modal, negation, or warm move belongs in
+the final text, not in an offer. This check covers what is left. Run it
+on every piece over about 100 words, in rewrite, interview, notes, and
+brief modes, and offer a shorter option only where a further cut would
+remove substance. That option is offered, never applied, until the writer
+chooses it, and it names the substance that would go.
 
 Test paragraphs one at a time. Hide one, reread what remains, and ask
 what is gone: a fact, a promise, a decision, the point itself? If the
@@ -604,8 +660,10 @@ sweeps:
   or it goes.
 - Warm word sweep. Find every thanks, sorry, welcome, and
   encouragement in the rewrite. Each one matches a counted warm move
-  in the ledger, with the same object, count, and strength. An
-  unmatched warm word is cut, not softened.
+  in the ledger, with the same object, count, and strength. Wording,
+  noun lists, and place may shrink or move. The move itself may not
+  grow, split, or change object. An unmatched warm word is cut, not
+  softened, and a stock closer fails here even when its move traces.
 - Modal and negation sweep. Find every can, may, might, must, need,
   should, will, and would, and every not, only, every, always, never,
   just, and directly. Each one matches the ledger copy exactly, at the
@@ -621,9 +679,11 @@ sweeps:
   detail beyond what the writer supplied. Check especially the places
   where fluency tempts you: the helpful explanation, the typical
   example, the round number, the reason that sounds obvious.
-- Order and wording may change. Warmth may be rephrased inside a warm
-  move the source already makes, toward the same object at the same
-  strength. Content may not grow, and warmth may not grow either.
+- Order and wording may change. Warmth may shrink in words inside a
+  warm move the source already makes, toward the same object at the
+  same strength. Content may not grow, and warmth may not grow in
+  moves either. This audit blocks meaning moves only. It never
+  restores stock wording, draft order, or a stock closer.
 
 If the audit finds a slip, fix the draft, not the ledger. If the source
 itself contradicts itself, keep the writer's words and flag the clash in
@@ -634,8 +694,13 @@ your reply. Do not silently pick a side.
 Eyes miss the small stuff, so sweep the final text against
 `references/tells.md`: banned dash characters for the profile, stock AI
 vocabulary, filler transitions, pause-and-point phrases, chat residue,
-marketing words outside marketing, bold-label starts, semicolons, repeated
-openers, and triad density. One hit is weak evidence. Several in one
+marketing words outside marketing, semicolons, repeated openers, and
+triad density. Two hits fail the sweep outright in rewrite mode, with no
+density test and no weak-alone pass: a stock closer from the list in
+`references/tells.md`, and a bold label opening a paragraph or bullet.
+Rewrite each one plainly from its ledger entry, turn the label into a
+plain heading or prose, or cut it. Bold survives only on a warning, a
+step name, or a defined term. One hit is weak evidence. Several in one
 passage are the tell, and a cluster means the passage needs another pass,
 not word swaps. Leave a listed word alone inside a quotation, a product
 name, or a passage that discusses the word.
@@ -730,7 +795,7 @@ Follow the writer's requested format when they give one. Otherwise:
 | Mode | Return |
 |---|---|
 | Rewrite | The final text. Add up to five short bullets on what changed only when the writer asked for notes. Point to places where one true detail from the writer would strengthen a
-line. End pieces over about 100 words with one line starting "Shorter option:" |
+line. End pieces over about 100 words with one line starting "Shorter option:" only where a further cut would remove substance |
 | Review only | Findings strongest first, fact risks, and what to protect. No rewritten text unless asked for one example. |
 | Interview | The numbered questions first, each quoting the line it replaces. After the answers, the final text, with the shorter-option line when it applies. |
 | Notes or voice memo | The draft, built on the writer's structure. Note any point you dropped from a supplied AI draft and why, in one line. Shorter-option line when it applies. |

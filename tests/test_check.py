@@ -161,6 +161,35 @@ class StagingTests(unittest.TestCase):
                 self.assertTrue(residue)
                 self.assertEqual(residue[0]["severity"], "error")
 
+    def test_stock_closer_phrase_flagged(self):
+        text = "Thank you for your continued partnership with us."
+        self.assertIn("stock-closer", checks(text))
+
+    def test_stock_closer_journey_flagged(self):
+        text = "Thank you for being part of our journey so far."
+        self.assertIn("stock-closer", checks(text))
+
+    def test_stock_closer_thanks_noun_list_flagged(self):
+        text = ("Thank you for your understanding, patience, and "
+                "support during the move.")
+        self.assertIn("stock-closer", checks(text))
+
+    def test_plain_thanks_quiet(self):
+        text = "Thanks for sending the invoice on Tuesday."
+        self.assertNotIn("stock-closer", checks(text))
+
+    def test_stock_closer_in_quotes_ignored(self):
+        text = 'The draft ended with "continued partnership" again.'
+        self.assertNotIn("stock-closer", checks(text))
+
+    def test_meta_opening_flagged(self):
+        text = "I am writing with an update about the report."
+        self.assertIn("meta-opening", checks(text))
+
+    def test_lead_with_decision_quiet(self):
+        text = "The report will not be ready on Friday."
+        self.assertNotIn("meta-opening", checks(text))
+
     def test_bold_label_start_flagged(self):
         self.assertIn("bold-label-start",
                       checks("**Speed:** The team ships weekly."))

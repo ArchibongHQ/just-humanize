@@ -243,6 +243,22 @@ number, name, or mechanism follows.
 - `significant` (with no number behind it)
 - `significantly` (with no number behind it)
 
+## Stock closers
+
+Hard sweep fail in rewrite mode. One hit is enough, with no density test.
+Rewrite the line plainly from the ledger entry it traces to, or cut it. A
+stock closer with no ledger move behind it is cut, not reworded. The
+thank-you entry matches when a noun list follows it, as in a thanks for
+understanding, patience, and partnership in one breath.
+
+- `journey` (as a closer for a product, service, or membership)
+- `through our doors`
+- `continued partnership`
+- `continued dedication`
+- `support you can rely on`
+- `welcome the opportunity`
+- `thank you for your understanding` (followed by a noun list)
+
 ## Restating and engagement closers
 
 Endings that repeat the point or beg for a reaction. End on the last
@@ -304,7 +320,9 @@ Not word lists. Recorded here so the skill text and the checker agree on
 what the sweep covers.
 
 - Bold-label starts: a paragraph or bullet opening with bold text followed
-  by a colon or a full stop, repeated across a passage.
+  by a colon or a full stop. In rewrite mode one hit fails the sweep.
+  Convert it to a plain heading or prose. Bold stays only on a warning,
+  a step name, or a defined term.
 - Sentence length band: the share of sentences within five words of the
   median length. A high share means uniform rhythm.
 - Repeated openers: consecutive sentences opening with the same word,
