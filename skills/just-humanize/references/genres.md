@@ -6,6 +6,13 @@ before drafting. When a piece mixes genres, follow the pack for the job
 the reader came for, and borrow register from the other only where it
 helps.
 
+Contractions follow the pack. Email, support, social, and sales text use
+them where speech would. HR and legal, technical, and policy text uses
+few or none, with plain verbs and short sentences carrying the human
+sound. Bold labels opening paragraphs or bullets fail the sweep in
+rewrite mode in every pack. Release notes and landing pages default to
+headings and prose.
+
 Two rules hold in every pack. Genre conventions are not tells: a list in
 release notes, a sign-off in a letter, and fragments in chat are normal
 and stay. And no pack licenses a new fact. No pack licenses a warm move
@@ -140,7 +147,8 @@ Job: tell users what changed, whether it affects them, and what to do.
   links. Past tense for what shipped, future tense only for what is
   genuinely planned, and a plan is never written as a promise.
 - Traps: marketing register, inflated significance for small fixes, bold
-  labels that repeat their items, and grouping that hides a removal.
+  labels opening items (a sweep fail in rewrite mode; headings and prose
+  are the default), and grouping that hides a removal.
 
 ## Docs and technical prose
 
@@ -183,8 +191,9 @@ Job: one defined reader, one outcome, one action, understood in seconds.
   Cut empower, unlock, seamless, and elevate unless the next words say
   what actually happens.
 - Traps: the imagined scene, aphorism stacks as section headings,
-  engagement bait, and a call to action that promises more than the
-  offer behind it.
+  engagement bait, bold labels opening sections or bullets (headings and
+  prose are the default), benefit gloss restating the offer, and a call
+  to action that promises more than the offer behind it.
 
 ## Social post
 

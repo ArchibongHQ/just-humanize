@@ -86,6 +86,23 @@ RESTATING_CLOSERS = (
     "overall,", "taken together",
 )
 
+# Stock closers fail the rewrite sweep in SKILL.md. The checker flags
+# them as warnings, like bold labels, because it cannot see the ledger
+# a closer might trace to. Phrases match whole; patterns cover the
+# journey closer and a thank-you followed by a noun list.
+STOCK_CLOSERS = (
+    "through our doors", "continued partnership", "continued dedication",
+    "support you can rely on", "welcome the opportunity",
+)
+STOCK_CLOSER_PATTERNS = (
+    r"thank(?:s| you) for being part of (?:our|this) journey",
+    r"your journey with us",
+    r"thank you for your understanding\s*,\s*\w+(?:\s+\w+)?\s*,?\s+and\s+\w+",
+)
+META_OPENINGS = (
+    r"(?im)^[ \t]*i am writing (?:with an update|about|in relation to)\b",
+)
+
 CHAT_RESIDUE = (
     "as an ai", "as a language model", "i cannot browse",
     "i can't browse", "my training data", "my knowledge cutoff",
@@ -288,6 +305,29 @@ def check_text(text, profile="strict"):
             add("chat-residue", line_of(vocab, at),
                 "chat residue left in the text: %s" % phrase, at)
             start = at + len(phrase)
+
+    # Stock closers and meta openings.
+    for phrase in STOCK_CLOSERS:
+        start = 0
+        while True:
+            at = low.find(phrase, start)
+            if at < 0:
+                break
+            add("stock-closer", line_of(vocab, at),
+                "stock closer: %s; rewrite it plainly from its ledger "
+                "entry or cut it" % phrase, at)
+            start = at + len(phrase)
+    for pattern in STOCK_CLOSER_PATTERNS:
+        for match in re.finditer(pattern, vocab, flags=re.I):
+            add("stock-closer", line_of(vocab, match.start()),
+                "stock closer: %s; rewrite it plainly from its ledger "
+                "entry or cut it"
+                % " ".join(match.group(0).split())[:60], match.start())
+    for pattern in META_OPENINGS:
+        for match in re.finditer(pattern, vocab):
+            add("meta-opening", line_of(vocab, match.start()),
+                "meta opening announces the letter; lead with the "
+                "decision, answer, ask, or apology object", match.start())
 
     # Bold-label starts and decorative emoji headings (structure, so
     # quotes are not masked here, but code still is).

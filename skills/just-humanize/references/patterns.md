@@ -488,9 +488,8 @@ for a light pause. Never a semicolon, and never a colon that sets up a
 reveal. Write numeric ranges with "to". Keep hyphens and dashes inside
 quotations, code, commands, paths, URLs, and data.
 
-Before (example quote, dash characters shown on purpose): "The new
-timetable — published with no notice — cuts the evening buses — and it
-starts on Monday, with services every 20–25 minutes until then."
+Before (example quote, dash characters named in brackets so this file
+itself stays dash free): "The new timetable [em dash] published with no notice [em dash] cuts the evening buses [em dash] and it starts on Monday, with services every 20[en dash]25 minutes until then."
 
 After: "The new timetable was published with no notice. It cuts the
 evening buses, starts on Monday, and runs every 20 to 25 minutes until
@@ -520,17 +519,20 @@ semicolons are the writer's own habit rather than an edit artefact.
 ### 30. Bold labels and bold as decoration
 
 Spot: bold opening labels on every paragraph, bold sprinkled on ordinary
-nouns, or a labelled list where the label repeats the item. Turn those
-into prose. Keep bold for definitions a newcomer needs, warnings, steps,
-and labels that help a reader compare options side by side.
+nouns, or a labelled list where the label repeats the item. In rewrite
+mode a bold label opening a paragraph or bullet fails the sweep outright,
+one hit is enough. Turn it into a plain heading or prose. Bold stays only
+on a warning, a step name, or a defined term. Release notes and landing
+pages default to headings and prose.
 
 Before: a list reading "Search: search now checks invoice numbers" and
 "Exports: exports now include refunds", each label in bold.
 
 After: "Search now checks invoice numbers. Exports include refunds too."
 
-Keep: reference pages, specifications, and option comparisons, where the
-reader scans by label and comes back later.
+Keep: a warning, a step name, or a defined term in bold. In review mode,
+labels on reference pages, specifications, and option comparisons may be
+noted rather than rewritten, since review mode changes nothing.
 
 ### 31. Decorative headings; a heading repeated in the first sentence
 
@@ -606,8 +608,7 @@ sign-offs stranded in standalone writing: "Great question", "Certainly", "I hope
 "Want me to go deeper", "Here is a revised version". Remove the wrapper,
 keep the content. The full list is in `references/tells.md`.
 
-Before: "Great question! In short, the workshop moves to Saturday. Happy
-to expand on any of this if useful."
+Before: "Great question! In short, the workshop moves to Saturday. Happy to expand on any of this if useful."
 
 After: "The workshop moves to Saturday."
 
