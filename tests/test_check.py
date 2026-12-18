@@ -235,6 +235,46 @@ class RhythmTests(unittest.TestCase):
         self.assertNotIn("stacked-hedges", checks(text, "work"))
 
 
+class ResearchFlagTests(unittest.TestCase):
+    def test_stock_enthusiasm_opener_flagged(self):
+        text = ("Dear Hiring Manager,\n\nI am thrilled to apply for the "
+                "coordinator role at your company.")
+        self.assertIn("stock-enthusiasm-opener", checks(text, "work"))
+
+    def test_plain_application_opener_quiet(self):
+        text = ("Dear Hiring Manager,\n\nI am applying for the "
+                "coordinator role because I run the rota for 18 staff.")
+        self.assertNotIn("stock-enthusiasm-opener", checks(text, "work"))
+
+    def test_trait_cluster_without_evidence_flagged(self):
+        text = ("I am a dedicated, passionate, hardworking and "
+                "detail-oriented team player who thrives under pressure.")
+        self.assertIn("trait-without-evidence", checks(text, "work"))
+
+    def test_trait_cluster_with_number_nearby_quiet(self):
+        text = ("I am dedicated, organised and calm under pressure, and "
+                "I trained 6 new reception staff last year.")
+        self.assertNotIn("trait-without-evidence", checks(text, "work"))
+
+    def test_single_trait_quiet(self):
+        text = "I am organised and I keep the rota where everyone can see it."
+        self.assertNotIn("trait-without-evidence", checks(text, "work"))
+
+    def test_uniform_paragraphs_flagged(self):
+        para = ("The team met on Monday to review the rota for the week "
+                "ahead and agree who would cover the front desk each day.")
+        text = "\n\n".join([para] * 4)
+        self.assertIn("paragraph-uniformity", checks(text))
+
+    def test_varied_paragraphs_quiet(self):
+        text = (FIXTURES / "clean-human.txt").read_text(encoding="utf-8")
+        self.assertNotIn("paragraph-uniformity", checks(text))
+
+    def test_short_text_paragraphs_quiet(self):
+        text = "One short note.\n\nAnother short note here."
+        self.assertNotIn("paragraph-uniformity", checks(text))
+
+
 class TechnicalTests(unittest.TestCase):
     def test_long_instruction_is_error(self):
         text = ("Open the settings panel and select the network option "

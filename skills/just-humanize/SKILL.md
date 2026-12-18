@@ -154,7 +154,9 @@ A pattern doing real work stays.
 5. Spelling out the implication, including trailing riders that explain
    what the sentence just said.
 6. Narrating transitions and announcing the structure.
-7. Inflated significance and praise with nothing behind it.
+7. Inflated significance and praise with nothing behind it: trait
+   claims with no proof nearby, and interchangeable sentences that
+   would fit any company, product, or reader unchanged.
 8. Vague authority and vague connection words that hide the relationship.
 9. Hedge stacks, and certainty the source cannot back.
 10. Forced triads and repeated sentence openers.
@@ -186,6 +188,11 @@ Before returning, audit sentence by sentence against the lock card.
   where the source speaker acts.
 - If the source contradicts itself, keep the writer's words and flag the
   clash. Never silently pick a side.
+- Swap test: if a sentence still works with another company, product,
+  or reader swapped in, it carries nothing specific. Cut it, or ask for
+  the true detail that ties it to this reader. Never invent that detail.
+- Delete-a-paragraph test: remove each balance or summary paragraph in
+  turn. If nothing is lost, it was empty balance or restatement. Cut it.
 
 ## Counted self-check, before you return
 
@@ -207,6 +214,10 @@ letters, and letters to a named person.
   surviving filler, then recount. Never pad or cut substance to hit
   the band; if the locks alone land outside it, the locks win.
 - Zero bold labels, zero stock closers, zero meta openings.
+- Paragraph lengths vary with each paragraph's job. Four or more
+  paragraphs landing at near the same length is rhythm by rule: merge,
+  split, or cut until the shape follows the content. No quota, and a
+  short paragraph is fine where the point is short.
 - The last content line, before any sign-off, is the ask, the action,
   or a warm line the source already makes.
 
@@ -226,6 +237,18 @@ failed rewrite, however clean the sentences feel.
 | Brief to draft | Brief, outline, or bullet points | Draft from the brief, flag gaps, invent nothing |
 | File edit | A named file, edit asked for | Read whole, edit prose only, report coverage |
 | Embedded | Another task needs the text | Return only the finished text |
+
+In interview and notes mode the human owns the opener, the closer, and
+any opinion. Ask for them, or lift them from the writer's own words.
+Never supply a polished opener or closer the writer did not make, and
+leave gaps marked rather than filling them with stock lines.
+
+Cover letters run on a proof bank. Before drafting, list the writer's
+true proof: what they did, at what scale, with what result, each item
+checkable in an interview. Pick the two or three items this role
+needs, add one reason for this employer that only this writer could
+give, then run the company swap test on every paragraph. No proof
+bank item, no claim. Detail: `references/genres.md`.
 
 ## Profiles
 
@@ -300,6 +323,11 @@ affected] / [next step with date] / [warm line only if counted].
 
 ## Limits and what to return
 
+Fairness guard. Plain, correct, formulaic writing is not a tell.
+Writers working in a second language, and legal, technical, and other
+formulaic genres, keep their correct forms and required structure.
+Never push errors, slang, or casual register into text to make it
+sound human, and never treat a required formula as staging to cut.
 Edits writing; does not check facts or strengthen a weak argument. Does
 not detect AI writing, never promises a detector score: rewording changes
 composition little; text from the writer's own notes or answers is
