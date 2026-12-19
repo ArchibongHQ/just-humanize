@@ -13,7 +13,7 @@
 
 **Status:** v0.2.0 · **Licence:** MIT · **Checker:** Python 3, standard library only
 
-[Try it](#try-it) · [What changes](#what-changes) · [Install](#install) · [Usage](#usage-every-mode-with-the-exact-ask) · [How it works](#how-it-works) · [Pattern library](#the-pattern-library-38-patterns) · [Evidence and limits](#evidence-and-limits) · [Detector truth](#detector-truth)
+[Try it](#try-it) · [What changes](#what-changes) · [Install](#install) · [Usage](#usage-every-mode-with-the-exact-ask) · [How it works](#how-it-works) · [The model and its sources](#the-model-and-its-sources) · [Pattern library](#the-pattern-library-38-patterns) · [Evidence and limits](#evidence-and-limits) · [Detector truth](#detector-truth)
 
 </div>
 
@@ -39,7 +39,7 @@ Last verified: 19 December 2026, against v0.2.0.
 
 | Area | State | Notes |
 | --- | --- | --- |
-| Skill text and references | Shipped in v0.2.0 | Seven modes, 38 patterns, 13 genre packs, four profiles |
+| Skill text and references | v0.2.0, plus unreleased guide model | Seven modes, 38 patterns, 15 genre packs, four profiles, five-teacher model layer |
 | Mechanical checker | Shipped in v0.2.0 | `check.py`, standard library only, unit tests in `tests/` |
 | Evidence runs | Blind judging results published | 12-item corpus, four arms, blind judging. See [Evidence and limits](#evidence-and-limits) |
 | Install paths | Documented below | Each path names its verification step. Report a path that fails as an issue |
@@ -348,7 +348,7 @@ python3 skills/just-humanize/check.py --help
 - Repeated sentence openers and a uniform sentence length band.
 - Genre flags, warn only in every profile: ceremonial email openers, vague subject lines where a Subject line is present, repeated sorries, wind-up official openers, a salutation and close that do not pair, a bare numeric date that reads two ways across borders, duty-label resume bullets, repeated bullet opening verbs in one list, and trait stacks in a summary. Form varies by country and house style, so the writer decides. No detector, readability, or keyword match score is produced.
 - Negated warm moves, only where you pass them in: `--forbid-warm thanks`, `apology`, `greeting`, or `well-wish`, repeated per kind. A hit is an error in every profile, because entailed warmth never overrides a lock that says no thanks or no apology. Without the flag, ordinary thanks or sorry stays quiet.
-- In the technical profile, sentence length limits: instructions at 20 words, descriptions at 25 words. A sentence counts as an instruction when it is a list item or opens with an imperative verb.
+- In the technical profile only, ASD-STE100 style limits, warn only: an instruction over 20 words, a description over 25 words, a passive, and a paragraph over six sentences. A sentence counts as an instruction when it is a list item or opens with an imperative verb. These flags never fire under work, voice, or strict, so email and official writing are never charged with them. Synonym rotation is not checked, for the reason under [Checker limits](#checker-limits-stated-plainly).
 
 ### Checker profiles
 
@@ -357,7 +357,7 @@ python3 skills/just-humanize/check.py --help
 | `strict` (opt-in) | Banned dashes are errors. Zero is the gate | Density thresholds at their lowest | Only where a zero-count dash rule is your own house style, named by you |
 | `work` (default) | No dash ban. Density warns | Style findings are warnings. One filler transition or one hedge is never flagged. Only chat residue and a negated warm move you pass in are errors | Work email, support replies, HR and legal letters, official writing, job applications, resumes and CVs. A check must never pressure a writer to soften a date, price, or promise to pass |
 | `voice` | No dash ban. Density warns, sample rate guides | Other checks still apply | Personal essays and informal text where the writer's own sample sets the register |
-| `technical` | No dash ban. Density warns | Sentence length limits on top of the shared checks | Docs, release notes, and technical prose |
+| `technical` | No dash ban. Density warns | ASD-STE100 style flags, warn only, on top of the shared checks | Technical writing only: manuals, setup steps, runbooks, API and code docs, error text, specs, test steps, safety instructions |
 
 The checker profile and the skill profile share names and rules. The skill profile also sets register and sentence habits during the rewrite. The checker profile sets severity after the rewrite. See [Profiles](#profiles) for the skill side.
 
@@ -382,6 +382,7 @@ Wire it into CI the way this repository does:
 - Double-quoted spans are ignored by vocabulary checks, so a quoted tell is not charged to the writer. Single quotes are not treated as quotation, because apostrophes make them unreliable.
 - Triads are counted only in the Oxford form, "a, b, and c".
 - Sentence splitting is mechanical and can misread abbreviations.
+- Technical ASD-STE100 style flags are borrowed limits, not official ASD-STE100 compliance and not its approved dictionary. Checking synonym rotation is skipped: one word, one meaning is a rule for the writer, and a script cannot tell two words for one thing from two defined terms without guessing, so it would flag correct text. The passive check is a be verb plus a participle, so a plain state can warn and a get passive can pass.
 - One hit is weak evidence. Several hits in one passage are the tell, and a cluster means the passage needs another pass, not word swaps.
 - A listed word inside a quotation, a product name, or a passage that discusses the word stays. The checker cannot always tell. Read its findings before acting on them.
 
@@ -500,6 +501,28 @@ When you choose the shorter option, that version is written in full and the fact
 
 Judgement stays with the agent for the reader, the genre, the voice, and every pattern call. Deterministic work runs in the checker: character counts, word lists, density measures, and exit codes. That split is the design. The script proves the mechanical floor. The agent answers for meaning.
 
+## The model and its sources
+
+The skill writes to one distilled guide, in one line: say one true thing, in the shortest words that carry it, in an order the reader can follow. The guide is user-agnostic. Personal or house rules, such as a dash ban, live in the opt-in strict profile and apply only where the writer names them. Five public teachers set the rules. The skill takes their methods, never their voices.
+
+| Teacher | Rule it sets | Source |
+| --- | --- | --- |
+| Orwell | Clear language keeps you honest. Meaning chooses the word, short words beat long ones, cut every word you can, active beats passive, everyday words beat jargon, and dead metaphors and euphemism hide hard truths | George Orwell, "Politics and the English Language", 1946, https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/ |
+| Paul Graham | Simple writing respects the reader. Ordinary words, simple sentences, draft fast then edit, and most editing is cutting. Fancy language is for effect, never by accident | "Write Simply", 2021, https://paulgraham.com/simply.html |
+| The Marginalian | Start concrete, from a scene, an object, or a question. Weave fields only where the connection is real and shown. Quote fairly with the source named. Leave a genuine open question open | Maria Popova, The Marginalian, https://www.themarginalian.org/ |
+| Harvard Writing Center | Give the piece a shape. A claim a thoughtful reader could disagree with, motive early, one point per paragraph as claim, evidence, analysis, the strongest counterargument faced fairly, and an ending of what, so what, now what | Harvard College Writing Center, Strategies for Essay Writing, and Gordon Harvey, "Elements of the Academic Essay", https://writingcenter.fas.harvard.edu/pages/brief-guides-writing-disciplines |
+| ASD-STE100 | Countable limits for technical prose only, borrowed, not official compliance and not the approved dictionary. The federal plain language guidelines agree on active voice, short sentences, common words, and logical order | ASD-STE100 Simplified Technical English, Issue 9, 2025, https://www.asd-ste100.org/ and https://www.plainlanguage.gov/ |
+
+Registers follow from the model:
+
+- Chat: answer first, one idea per message, short sentences, no filler praise, uncertainty in one plain sentence. Past about 150 words it is a report.
+- Report and brief: claim first with motive early, then evidence with numbers, dates, and named sources, then analysis, the strongest counterargument faced, gaps on their own lines, and what, so what, now what to close. No "in conclusion".
+- Long document: open concrete, never a funnel or a dictionary definition. Thesis and motive early, one point per section, cut any beautiful sentence that does no work, and end with what, so what, now what and any honest open question.
+- Email and official writing: answer first inside the form, with bounded warmth. Official writing takes at most one courtesy move the form and the facts entail, beyond the greeting and close. It never softens the decision and never admits a liability the source does not accept. No ASD-STE100 limits apply here.
+- Technical writing: manuals, install and setup steps, runbooks, API and code documentation, error and troubleshooting text, specifications, test steps, and safety instructions. A reader follows it to do or verify a task, and a wrong reading breaks something. One instruction per sentence at most 20 words, one topic per descriptive sentence at most 25, active voice, one word one meaning with no synonym rotation, at most six sentences per paragraph, and a verb for an action. Accuracy wins: no fact, condition, or number is cut to hit a word count.
+
+In every register: facts stay exact, gaps are owned in plain words, jargon is explained in one line where the reader may not know it, and the draft is cut, then read aloud. Any sentence you stumble on gets rewritten.
+
 ## The pattern library: 38 patterns
 
 Full detail for each pattern, with a before, an after, and a keep case where the pattern is deliberate, lives in [`skills/just-humanize/references/patterns.md`](skills/just-humanize/references/patterns.md). Word and phrase lists for the mechanical sweep live in [`skills/just-humanize/references/tells.md`](skills/just-humanize/references/tells.md).
@@ -590,6 +613,8 @@ Two rules hold across all packs. Normal genre furniture is not a tell: lists bel
 | Sales and marketing | Help a defined reader see a concrete outcome and take one next step | The concrete outcome, early | Work | Offer terms: price, limits, conditions, deadlines |
 | HR and legal letters | State a decision and its effect so the reader knows where they stand | The decision and its effect, plainly, early | Work | Names, dates, amounts, notice periods, conditions, and quoted policy or law |
 | Official writing | State a decision, instruction, or ask in the form the system expects | Decision or ask in the first paragraph | Work | Reference, subject, dates, amounts, obligation strength, and the form itself |
+| Report and brief | Give a claim, the evidence under it, and the honest limits | Claim first, then evidence, analysis, so what | Work | Named sources, gaps stated plainly, the strongest counterargument faced |
+| Long document | Hold a reader through a long piece without padding it | Concrete open, thesis and motive early | Work, or voice with a sample | Real connections only, fair quotes, an honest open question |
 | Release notes | Say what changed, who it affects, and what to do | What changed, who it affects, what to do | Technical | Version numbers, dates, feature names, breaking changes, and caveats |
 | Docs and technical prose | Help the reader do a task or settle a fact, fast | The task or fact the reader came for | Technical | Code, commands, paths, values, and link targets, exactly |
 | Landing page | One defined reader, one outcome, one action, understood in seconds | The outcome and how it happens, above the fold | Work | Proof that is real, offer terms, and what the product does not do |
@@ -620,14 +645,15 @@ A profile sets how hard the mechanical rules bite. Name one in your ask, or the 
 | Strict (opt-in) | No long dash and no medium dash anywhere in the output. Zero is the gate | Vary length. No fixed cap | Plain, contractions on |
 | Work (default) | No dash ban. Density guidance only | Vary length. Answer first | Plain and professional. Commitments exact |
 | Voice | Your sample sets dash use. Match its rate, do not exceed it | Match the sample | Match the sample |
-| Technical | No dash ban. Density guidance only | Short sentences. One idea each | Plain, precise, terms kept |
+| Technical | No dash ban. Density guidance only | Instructions at most 20 words, descriptions at most 25, paragraphs at most six sentences | Plain, precise, active, one word one meaning, terms kept |
 
 Profile notes that matter:
 
 - No profile relaxes strict fact mode. A voice sample sets dash use in voice, and ordinary dash use stands in work and technical. Only strict, named by you, bans dashes, and there a sample does not override the ban. Dashes are never rerouted into semicolons. A semicolon where a dash was is its own tell.
 - Hyphens stay where they belong: compound words that need them, code, commands, paths, URLs, and established notation. A numeric range in strict output is written with "to", for example "20 to 25", unless the range sits inside a direct quote, code, or data that must not be touched.
 - Direct quotations are copied exactly in every profile, punctuation and quote marks included. No style rule applies inside a quote.
-- Plain language rules apply in every profile: answer first where the genre allows it, short common verbs, contractions by default, jargon explained once in one plain line, the same word for the same thing every time, and the actor named when responsibility matters. In the technical profile, most sentences run under about 25 words and none over about 40 without a reason.
+- Plain language rules apply in every profile: answer first where the genre allows it, short common verbs, contractions by default, jargon explained once in one plain line, the same word for the same thing every time, and the actor named when responsibility matters.
+- ASD-STE100 style limits apply to technical writing only. Technical writing makes a system, tool, or procedure usable or checkable: manuals, install and setup steps, runbooks, API and code documentation, error and troubleshooting text, specifications, test steps, and safety instructions. A reader follows it to do or verify a task, and a wrong reading breaks something. Email, official writing, cover letters, resumes, reports to people, and public copy take no ASD-STE100 limits, however technical the topic. An email about a server outage is official writing, with bounded warmth inside the form. The runbook for fixing the outage is technical writing. The limits are borrowed style, not official ASD-STE100 compliance and not its approved dictionary, and accuracy wins over every word count.
 
 ## Worked example: a commitment-heavy work email
 
@@ -1165,7 +1191,7 @@ Sources that informed the design:
 
 - Wikipedia, "Signs of AI writing", the community-maintained catalogue of model writing habits. The pattern library's staging, inflation, and formatting groups owe their shape to the habits catalogued there, restated here in fresh words with fresh examples.
 - Published evidence practice from prior humanizer tests: blind judging on separate reads-human and would-send questions, meaning audits against a fact list, and raw data published with caveats. The protocol in `evidence/METHOD.md` follows that practice and states where it differs.
-- Plain language practice: answer first, short sentences, everyday words, jargon explained once. The technical profile's sentence limits follow the same tradition as technical writing standards that cap instruction length.
+- The five teachers in [The model and its sources](#the-model-and-its-sources): Orwell, Paul Graham, The Marginalian, the Harvard Writing Center, and ASD-STE100, with the United States federal plain language guidelines at https://www.plainlanguage.gov/ . Orwell in full: https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/
 
 Where this project disagrees with earlier approaches, it says so in the open: strict fact mode is the default, no fact is ever added by default, detector promises are refused, and the checker can fail a build through its exit codes.
 

@@ -335,3 +335,11 @@ what the sweep covers.
   where dashes were removed.
 - Exclamation count: more than one in a piece is a flag outside personal
   and informal writing.
+- Technical limits, technical profile only, warn only. ASD-STE100
+  style borrowed, not official compliance: an instruction over 20
+  words, a description over 25, a passive, a paragraph over six
+  sentences. These flags never fire on work, voice, or strict text,
+  so email and official writing take none of them. Synonym rotation
+  is not checked: a script cannot tell two words for one thing from
+  two defined terms without guessing, so one word, one meaning
+  stays the writer's judgement.

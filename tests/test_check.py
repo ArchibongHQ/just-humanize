@@ -285,32 +285,111 @@ class ResearchFlagTests(unittest.TestCase):
 
 
 class TechnicalTests(unittest.TestCase):
-    def test_long_instruction_is_error(self):
+    # ASD-STE100 style limits, borrowed for technical writing only.
+    # Every technical flag warns. None errors, because accuracy can
+    # need a longer sentence and the checker cannot see the reason.
+    ASD_CHECKS = {"technical-sentence-length", "technical-passive",
+                  "technical-paragraph-length"}
+
+    def test_long_instruction_warns_not_errors(self):
         text = ("Open the settings panel and select the network option "
                 "that matches the name printed on the label beside the "
                 "router in the hall today.")
         found = findings(text, "technical")
-        length = [f for f in found if f["check"] == "sentence-length"]
+        length = [f for f in found
+                  if f["check"] == "technical-sentence-length"]
         self.assertTrue(length)
-        self.assertEqual(length[0]["severity"], "error")
+        self.assertEqual(length[0]["severity"], "warning")
         self.assertIn("20", length[0]["message"])
+        self.assertIn("instruction", length[0]["message"])
+
+    def test_instruction_at_20_words_quiet_over_20_warns(self):
+        words = ("Open the panel and select the network name that "
+                 "matches the label beside the router in the hall "
+                 "during setup").split()
+        self.assertEqual(len(words), 20)
+        self.assertNotIn("technical-sentence-length",
+                         checks(" ".join(words) + ".", "technical"))
+        self.assertIn("technical-sentence-length",
+                      checks(" ".join(words + ["today"]) + ".",
+                             "technical"))
 
     def test_description_limit_is_25(self):
-        text = ("The panel shows the current network name and the signal "
-                "strength for every room in the building during the whole "
-                "working day today.")
-        self.assertNotIn("sentence-length", checks(text, "technical"))
+        words = ("The panel shows the current network name and the "
+                 "signal strength for every room in the building "
+                 "during the whole working day for staff "
+                 "today").split()
+        self.assertEqual(len(words), 25)
+        text = " ".join(words) + "."
+        self.assertNotIn("technical-sentence-length",
+                         checks(text, "technical"))
+        over = " ".join(words + ["again"]) + "."
+        found = [f for f in findings(over, "technical")
+                 if f["check"] == "technical-sentence-length"]
+        self.assertTrue(found)
+        self.assertIn("25", found[0]["message"])
+        self.assertIn("description", found[0]["message"])
+        self.assertEqual(found[0]["severity"], "warning")
 
     def test_same_length_instruction_fails_where_description_passes(self):
         text = ("Open the panel and select the network name that matches "
                 "the label printed beside the router in the hall during "
                 "setup today now.")
-        self.assertIn("sentence-length", checks(text, "technical"))
+        self.assertIn("technical-sentence-length",
+                      checks(text, "technical"))
 
     def test_list_item_counts_as_instruction(self):
         text = ("- Attach the cable to the port marked with the blue dot "
                 "on the back panel of the unit near the wall socket today.")
-        self.assertIn("sentence-length", checks(text, "technical"))
+        self.assertIn("technical-sentence-length",
+                      checks(text, "technical"))
+
+    def test_passive_warns_in_technical_only(self):
+        text = ("The file is saved by the tool after each edit. "
+                "The result is shown on the panel.")
+        found = [f for f in findings(text, "technical")
+                 if f["check"] == "technical-passive"]
+        self.assertEqual(len(found), 2)
+        self.assertTrue(all(f["severity"] == "warning" for f in found))
+        for profile in ("work", "voice", "strict"):
+            self.assertNotIn("technical-passive",
+                             checks(text, profile), profile)
+
+    def test_active_and_plain_state_quiet_in_technical(self):
+        text = ("Save the file after each edit. The panel is ready "
+                "and the light is green. The tool shows the result.")
+        self.assertNotIn("technical-passive", checks(text, "technical"))
+
+    def test_paragraph_over_six_sentences_warns_in_technical(self):
+        sent = "The panel shows one value."
+        seven = " ".join([sent] * 7)
+        six = " ".join([sent] * 6)
+        found = [f for f in findings(seven, "technical")
+                 if f["check"] == "technical-paragraph-length"]
+        self.assertTrue(found)
+        self.assertEqual(found[0]["severity"], "warning")
+        self.assertIn("7 sentences", found[0]["message"])
+        self.assertNotIn("technical-paragraph-length",
+                         checks(six, "technical"))
+
+    def test_asd_flags_never_fire_on_official_or_work_text(self):
+        # An email about an outage is official writing, not technical
+        # writing, even though the topic is technical. It runs under
+        # the work profile, and no ASD flag may fire there. The same
+        # text under technical does fire, which proves the scope.
+        para = " ".join(
+            ["The server was restarted by the team during the night "
+             "and the service is checked by the tool every hour "
+             "until the fault clears for every office in the region "
+             "today."] * 7)
+        official = ("Subject: Server outage and next update time\n\n"
+                    "Dear Ms Patel,\n\n" + para +
+                    "\n\nKind regards,\nAna")
+        for profile in ("work", "voice", "strict"):
+            present = self.ASD_CHECKS & set(checks(official, profile))
+            self.assertEqual(present, set(), profile)
+        present = self.ASD_CHECKS & set(checks(official, "technical"))
+        self.assertEqual(present, self.ASD_CHECKS)
 
     def test_long_sentence_only_warning_outside_technical(self):
         text = " ".join(["word"] * 55) + "."
@@ -404,7 +483,8 @@ class CliTests(unittest.TestCase):
         result = run_cli(["--help"])
         self.assertEqual(result.returncode, 0)
         for word in ("strict", "work", "voice", "technical", "Limits",
-                     "Exit codes"):
+                     "Exit codes", "ASD-STE100", "not official",
+                     "synonym"):
             self.assertIn(word, result.stdout)
 
     def test_bad_profile_rejected_by_cli(self):

@@ -245,6 +245,19 @@ IMPERATIVES = frozenset(
     "confirm review send submit download upload enable disable".split()
 )
 
+# Passive voice, technical profile only. A be verb plus a past
+# participle is a prompt to name the actor, not proof of a fault:
+# the actor may be unknown, and some hits are plain states. The
+# participle must run to four letters or more, so "is red" stays
+# quiet, and irregular participles are listed because they do not
+# end in ed. Get passives and reduced clauses are not caught.
+PASSIVE_RE = re.compile(
+    r"\b(?:am|is|are|was|were|be|been|being)\s+"
+    r"(?:not\s+|never\s+|also\s+|then\s+|\w+ly\s+)?"
+    r"(?:[a-z]{2,}ed|shown|given|taken|written|broken|chosen|driven|"
+    r"hidden|known|seen|done|made|sent|built|kept|held|found|"
+    r"brought|thought|taught|caught|sold|told|paid|fed)\b", re.I)
+
 EMOJI_RE = re.compile(
     "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]"
 )
@@ -303,8 +316,10 @@ def sentences(masked):
 def severity_for(check, profile):
     # Fairness guard, enforced here and not only in prose: correct,
     # formulaic writing, including patterns common for writers in a
-    # second language, is a warning at most. Only chat residue, the
-    # opt-in strict dash ban, and technical sentence limits error.
+    # second language, is a warning at most. Only chat residue, a
+    # negated warm move, and the opt-in strict dash ban error. The
+    # technical ASD-STE100 style flags warn only: accuracy can need
+    # a longer sentence, and the checker cannot see the reason.
     if check in ("chat-residue", "negated-warmth"):
         return "error"
     if check == "banned-dash":
@@ -312,8 +327,6 @@ def severity_for(check, profile):
         # dash density is guidance, never an error, so a writer whose
         # house style or language uses dashes is not failed for it.
         return "error" if profile == "strict" else "warning"
-    if check == "sentence-length":
-        return "error" if profile == "technical" else "warning"
     return "warning"
 
 
@@ -494,7 +507,12 @@ def check_text(text, profile=DEFAULT_PROFILE, forbidden_warm=()):
             add("emoji-heading", number,
                 "decorative emoji in a heading; drop it or keep it in body text")
 
-    # Sentence length: band uniformity everywhere, hard limits in technical.
+    # Sentence length. The technical profile borrows ASD-STE100
+    # style limits: one instruction per sentence at 20 words, one
+    # topic per descriptive sentence at 25. Warn only, and only in
+    # technical. Official writing and email about a technical topic
+    # run under work and never take these flags. Other profiles keep
+    # one generic guard against a runaway sentence.
     lengths = [len(WORD_RE.findall(sent)) for _, sent, _ in sents]
     if profile == "technical":
         for (line, sent, is_list), length in zip(sents, lengths):
@@ -503,9 +521,38 @@ def check_text(text, profile=DEFAULT_PROFILE, forbidden_warm=()):
             limit = 20 if instruction else 25
             if length > limit:
                 kind = "instruction" if instruction else "description"
-                add("sentence-length", line,
-                    "%s sentence is %d words; limit is %d"
+                add("technical-sentence-length", line,
+                    "%s sentence is %d words; technical limit is %d. "
+                    "Split it, unless accuracy needs the length"
                     % (kind, length, limit))
+        for match in PASSIVE_RE.finditer(vocab):
+            add("technical-passive", line_of(vocab, match.start()),
+                "passive voice: %s; name the actor where the reader "
+                "must know who acts, keep it where the actor is "
+                "unknown" % " ".join(match.group(0).split()),
+                match.start())
+        # One topic per paragraph, at most six sentences. Headings,
+        # tables, and list blocks are structure, not paragraphs.
+        block, block_line = [], 1
+        for number, raw_line in enumerate(
+                vocab.split("\n") + [""], start=1):
+            if raw_line.strip():
+                if not block:
+                    block_line = number
+                block.append(raw_line)
+                continue
+            if block:
+                text_block = "\n".join(block).strip()
+                if not text_block.startswith(("#", "|")) and not all(
+                        re.match(r"\s*(?:[-*+]|\d+[.)])\s", item)
+                        for item in block):
+                    count = len(sentences(text_block))
+                    if count > 6:
+                        add("technical-paragraph-length", block_line,
+                            "paragraph has %d sentences; technical "
+                            "limit is 6, one topic per paragraph"
+                            % count)
+                block = []
     else:
         for (line, sent, _), length in zip(sents, lengths):
             if length > 50:
@@ -906,10 +953,19 @@ Profiles:
   voice      For writers whose own sample sets the register. Dash
              density warns; ordinary dash use is quiet. Other checks
              still apply.
-  technical  Sentence length limits: instructions 20 words,
-             descriptions 25 words. A sentence counts as an
-             instruction when it is a list item or opens with an
-             imperative verb. Dash density warns.
+  technical  Technical writing only: manuals, setup steps,
+             runbooks, API and code docs, error text, specs, test
+             steps, and safety instructions, where a reader follows
+             the text to do or verify a task. ASD-STE100 style
+             limits, borrowed, not official ASD-STE100 compliance
+             and not its approved dictionary. Warn only: an
+             instruction over 20 words, a description over 25, a
+             passive, a paragraph over six sentences. A sentence
+             counts as an instruction when it is a list item or
+             opens with an imperative verb. An email about an
+             outage is official writing and takes the work profile.
+             The runbook for the outage takes this one. Dash
+             density warns.
   strict     Opt-in. Banned dash characters are errors (zero-count
              gate, ranges written with "to") and density thresholds
              are lowest. Pick it only where a zero-count rule is
@@ -927,7 +983,15 @@ Limits, stated plainly:
   a move was negated, so ordinary thanks or sorry stays quiet.
   Email and official shape flags (coldness, stock warmth, core
   length over the band, greeting and sign-off register) warn in
-  every profile and never error.
+  every profile and never error. Technical ASD-STE100 style flags
+  fire in the technical profile only, never on work, voice, or
+  strict text, so official writing and email are never charged
+  with them. Checking synonym rotation is skipped: one word, one
+  meaning is a rule for the writer, and a script cannot tell two
+  words for one thing from two defined terms without guessing, so
+  it would flag correct text. The passive check is a be verb plus
+  a participle, so a plain state can warn and a get passive can
+  pass. Both are prompts to look, never verdicts.
   Density checks (semicolons, triads, exclamations) need repeat hits,
   so one natural instance stays quiet. Triads are counted only in the
   Oxford form (a, b, and c). Sentence splitting is mechanical and can
