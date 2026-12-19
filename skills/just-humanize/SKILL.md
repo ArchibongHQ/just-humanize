@@ -67,7 +67,7 @@ never their voices, and credit them where sources are named.
   what, never a restatement. No funnel openings and no dictionary
   definitions as openings. Harvard College Writing Center,
   Strategies for Essay Writing, and Gordon Harvey, "Elements of
-  the Academic Essay": https://writingcenter.fas.harvard.edu/
+  the Academic Essay": https://writingcenter.fas.harvard.edu/pages/brief-guides-writing-disciplines
 - ASD-STE100, countable limits for technical prose only. Borrow
   its limits, not its approved dictionary, and never claim
   official ASD-STE100 compliance. Scope and limits are set out
