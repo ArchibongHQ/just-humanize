@@ -315,12 +315,15 @@ class TechnicalTests(unittest.TestCase):
                              "technical"))
 
     def test_description_limit_is_25(self):
-        text = ("The panel shows the current network name and the signal "
-                "strength for every room in the building during the whole "
-                "working day today.")
+        words = ("The panel shows the current network name and the "
+                 "signal strength for every room in the building "
+                 "during the whole working day for staff on site "
+                 "today").split()
+        self.assertEqual(len(words), 25)
+        text = " ".join(words) + "."
         self.assertNotIn("technical-sentence-length",
                          checks(text, "technical"))
-        over = text[:-1] + " again."
+        over = " ".join(words + ["again"]) + "."
         found = [f for f in findings(over, "technical")
                  if f["check"] == "technical-sentence-length"]
         self.assertTrue(found)
