@@ -317,7 +317,7 @@ class TechnicalTests(unittest.TestCase):
     def test_description_limit_is_25(self):
         words = ("The panel shows the current network name and the "
                  "signal strength for every room in the building "
-                 "during the whole working day for staff on site "
+                 "during the whole working day for staff "
                  "today").split()
         self.assertEqual(len(words), 25)
         text = " ".join(words) + "."
