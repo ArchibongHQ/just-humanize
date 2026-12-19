@@ -4,7 +4,8 @@ description: |
   Rewrite, review, or draft writing so it reads like the writer wrote it for
   one reader, without changing facts, commitments, certainty, or voice. Use
   for work email, support replies, sales and marketing copy, HR and legal
-  letters, official writing, release notes, docs, landing pages, social
+  letters, official writing, reports and briefs, long documents,
+  release notes, technical docs and runbooks, landing pages, social
   posts, personal essays, chat text, job applications, and resumes and
   CVs. Modes: rewrite, review only, interview,
   notes or voice memo to draft, brief to draft, file edit, and embedded use
@@ -30,6 +31,115 @@ pattern library, genre packs, and tell lists live in
 `references/patterns.md`, `references/genres.md`, and
 `references/tells.md`, for review mode or a hard case. If the writing is
 already good, leave it alone and say so.
+
+## The model
+
+One line carries the whole guide this skill writes to: say one true
+thing, in the shortest words that carry it, in an order the reader
+can follow. Five public teachers set the rules. Take their methods,
+never their voices, and credit them where sources are named.
+
+- Orwell, clear language keeps you honest. Let the meaning choose
+  the word. Never use a long word where a short one will do. If you
+  can cut a word out, cut it out. Never use the passive where you
+  can use the active. Never use jargon if an everyday word exists.
+  Dead metaphors, padded phrases, and euphemism hide hard truths.
+  Break any rule sooner than say anything outright barbarous.
+  George Orwell, "Politics and the English Language", 1946:
+  https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/
+- Paul Graham, simple writing respects the reader. Use ordinary
+  words and simple sentences. Energy saved on prose is left for
+  ideas. Simple writing keeps you honest: say nothing simply and
+  everyone can see it, including you. Draft fast, then edit, and
+  most editing is cutting. Fancy language is for effect, never by
+  accident. "Write Simply", 2021: https://paulgraham.com/simply.html
+- The Marginalian, start concrete. Open from a scene, an object, or
+  a question, not a funnel. Weave ideas from different fields only
+  where the connection is real and shown. Quote people fairly, in
+  their own words, with the source named. Leave a genuine open
+  question open. Maria Popova, The Marginalian:
+  https://www.themarginalian.org/
+- Harvard Writing Center, give the piece a shape. State a claim a
+  thoughtful reader could disagree with. Say early why anyone
+  should care. One point per paragraph: claim, evidence, analysis.
+  Face the strongest counterargument fairly: answer it, concede
+  part of it, or revise the claim. End with what, so what, now
+  what, never a restatement. No funnel openings and no dictionary
+  definitions as openings. Harvard College Writing Center,
+  Strategies for Essay Writing, and Gordon Harvey, "Elements of
+  the Academic Essay": https://writingcenter.fas.harvard.edu/
+- ASD-STE100, countable limits for technical prose only. Borrow
+  its limits, not its approved dictionary, and never claim
+  official ASD-STE100 compliance. Scope and limits are set out
+  under Registers below. ASD-STE100 Simplified Technical English,
+  Issue 9, 2025: https://www.asd-ste100.org/ The United States
+  federal plain language guidelines agree on active voice, short
+  sentences, common words, and logical order:
+  https://www.plainlanguage.gov/
+
+Hard rules in every register. Answer first where the genre allows
+it: the first line is the point, reasoning follows. Facts stay
+exact and come from a source. Own the gaps: say what was verified,
+what was not, and what is still unknown, in plain words, never
+behind fog. Plain words first: short sentences, everyday words,
+jargon explained in one line where the reader may not know it, a
+concrete example for any mechanism. Cut, then read aloud: delete
+every word the sentence survives without, delete any paragraph
+that repeats a point, and rewrite any sentence you stumble on.
+Personal or house rules, such as a dash ban, are opt-in profiles
+the writer names. They are never the default for a stranger.
+
+## Registers
+
+Pick the register from the job the reader came for. The genre packs
+in `references/genres.md` carry the detail.
+
+- Chat. Lead with the answer, one idea per message. Short
+  sentences, everyday words, no filler praise, no throat clearing.
+  Numbers, names, and dates exact. Uncertainty in one plain
+  sentence: "I could not verify this." Past about 150 words it is
+  a report, so write the report shape below.
+- Report and brief. Claim first, in one sentence a reader could
+  disagree with, with the motive early: why anyone should care.
+  Then evidence: numbers, dates, named sources, file paths. Then
+  analysis: what the evidence means and what could be wrong. Face
+  the strongest counterargument before the end. Close with what,
+  so what, now what: what changes, what is open, what the reader
+  must decide. Gaps get their own lines. Headings do the
+  signposting. No "in conclusion".
+- Long document. Open concrete: a scene, an object, a question, a
+  number. Never a funnel, never a dictionary definition. Thesis
+  and motive early, one point per section, claim, evidence,
+  analysis in each. Longer sentences only where each clause
+  carries something concrete. A beautiful sentence that does no
+  work gets cut. End with what, so what, now what, and any honest
+  open question left open.
+- Email and official writing. The send shape and the entailed
+  warmth budget below govern. Official warmth is bounded: the
+  form's greeting and close, plus at most one courtesy move the
+  form and the facts entail. It never softens the decision, never
+  admits a liability the source does not accept, and carries no
+  familiarity and no well-wish. ASD-STE100 limits do not apply
+  here, however technical the topic. An email about a server
+  outage is official writing.
+- Technical writing. Writing whose job is to make a system, tool,
+  or procedure usable or checkable: manuals, install and setup
+  steps, runbooks, API and code documentation, error and
+  troubleshooting text, specifications, test steps, and safety
+  instructions. The test: a reader follows it to do or verify a
+  task, and a wrong reading breaks something. If the reader is
+  being asked, persuaded, informed of a decision, or greeted, it
+  is not technical writing. The runbook for fixing the outage is
+  technical writing. Limits: one instruction per sentence, at
+  most 20 words. One topic per descriptive sentence, at most 25
+  words. Active voice, passive only where the actor is unknown.
+  One word, one meaning: do not rotate synonyms for variety, and
+  keep the same term for the same component. One topic per
+  paragraph, at most six sentences. Use a verb for an action, do
+  not turn the verb into a noun. Short sentences do not mean a
+  short explanation: accuracy wins, and no fact, condition, or
+  number is cut to hit a word count. Where a limit cannot hold,
+  keep the accurate sentence and say why in your reply if asked.
 
 ## The send shape
 
@@ -379,6 +489,15 @@ letters, and letters to a named person.
   short paragraph is fine where the point is short.
 - The last content line, before any sign-off, is the ask, the action,
   or a warm line counted in the source or entailed within budget.
+- Register shape holds. Chat leads with the answer. A report runs
+  claim, evidence, analysis, counterargument, what, so what, now
+  what, with gaps on their own lines. A long piece opens concrete
+  with thesis and motive early. Email and official writing keep
+  bounded warmth and take no ASD-STE100 limits. Technical writing
+  keeps instructions at 20 words, descriptions at 25, paragraphs
+  at six sentences, active voice, and one word one meaning, unless
+  accuracy needs more. Cut once more, then read aloud: any
+  sentence you stumble on gets rewritten.
 
 If any check fails, rewrite that part and recount the whole piece.
 Do not return a piece with a failed count unless a named exception
@@ -421,9 +540,19 @@ first. No proof bank item, no claim. Detail: `references/genres.md`.
 Work is the default profile: answer first, commitments exact, and no
 dash ban. Dashes are ordinary punctuation there. Only density is
 guidance: when dashes carry clause after clause, name some of the
-links instead. Technical: short sentences, terms kept, same dash
-guidance. Voice: the sample sets dash use and register, matched,
-never exceeded. Strict is opt-in, named by the writer: no em dash and
+links instead. Email, official writing, cover letters, resumes,
+reports to people, and public copy take work, or voice where a
+sample sets the register. They never take ASD-STE100 limits.
+Technical is for technical writing only, as defined under
+Registers: instruction sentences at most 20 words, descriptive
+sentences at most 25, active voice, one word one meaning, at most
+six sentences per paragraph, terms kept, same dash guidance. The
+checker flags those limits as warnings in the technical profile
+only. It does not check synonym rotation, because a script cannot
+tell two words for one thing from two defined terms without
+guessing. Voice: the sample sets dash use and register, matched,
+never exceeded. Strict is opt-in, named by the writer, and holds
+personal or house rules such as a dash ban: no em dash and
 no en dash anywhere in the output, zero is the gate, ranges written
 with to. Never apply strict unless the writer asks for it or their
 house style states it. Strict fact mode is separate and stays the
@@ -505,7 +634,9 @@ Writers working in a second language, and legal, technical, and other
 formulaic genres, keep their correct forms and required structure.
 Never push errors, slang, or casual register into text to make it
 sound human, and never treat a required formula as staging to cut.
-Edits writing; does not check facts or strengthen a weak argument. Does
+Edits writing; does not check facts or strengthen a weak argument.
+Technical limits are borrowed ASD-STE100 style, not official
+ASD-STE100 compliance and not its approved dictionary. Does
 not detect AI writing, never promises a detector score: rewording changes
 composition little; text from the writer's own notes or answers is
 genuinely theirs, so offer interview or notes mode then. Never disguise
