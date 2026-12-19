@@ -1,6 +1,6 @@
 {
   "name": "just-humanize",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Remove AI tone from work writing without changing facts, commitments, or voice, with a fact audit, interview mode, and a mechanical checker.",
   "author": {
     "name": "Peter Archibong (ArchibongHQ)",

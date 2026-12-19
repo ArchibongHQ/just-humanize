@@ -11,7 +11,7 @@ description: |
   inside another task. Strict fact mode is the default: no fact is ever
   added. A lock card comes before the edit and a lock check after it.
 license: MIT
-version: "0.1.0"
+version: "0.2.0"
 ---
 
 # Just-Humanize

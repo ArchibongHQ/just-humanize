@@ -8,10 +8,10 @@
 
 [![Licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/ArchibongHQ/just-humanize)](https://github.com/ArchibongHQ/just-humanize/releases)
-[![Status](https://img.shields.io/badge/status-v0.1.0-brightgreen)](#current-status)
+[![Status](https://img.shields.io/badge/status-v0.2.0-brightgreen)](#current-status)
 [![Skill](https://img.shields.io/badge/agent-skill-blue)](#install)
 
-**Status:** v0.1.0, first release · **Licence:** MIT · **Checker:** Python 3, standard library only
+**Status:** v0.2.0 · **Licence:** MIT · **Checker:** Python 3, standard library only
 
 [Try it](#try-it) · [What changes](#what-changes) · [Install](#install) · [Usage](#usage-every-mode-with-the-exact-ask) · [How it works](#how-it-works) · [Pattern library](#the-pattern-library-38-patterns) · [Evidence and limits](#evidence-and-limits) · [Detector truth](#detector-truth)
 
@@ -35,12 +35,12 @@ Nothing gets added. A fact that is not in your draft, your notes, or your answer
 
 ## Current status
 
-Last verified: 18 December 2026, against v0.1.0.
+Last verified: 19 December 2026, against v0.2.0.
 
 | Area | State | Notes |
 | --- | --- | --- |
-| Skill text and references | Shipped in v0.1.0 | Seven modes, 38 patterns, 13 genre packs, four profiles |
-| Mechanical checker | Shipped in v0.1.0 | `check.py`, standard library only, unit tests in `tests/` |
+| Skill text and references | Shipped in v0.2.0 | Seven modes, 38 patterns, 13 genre packs, four profiles |
+| Mechanical checker | Shipped in v0.2.0 | `check.py`, standard library only, unit tests in `tests/` |
 | Evidence runs | Blind judging results published | 12-item corpus, four arms, blind judging. See [Evidence and limits](#evidence-and-limits) |
 | Install paths | Documented below | Each path names its verification step. Report a path that fails as an issue |
 | Languages other than English | Unproven | Fact rules and structural patterns carry over. Word lists are tuned for English |
@@ -945,6 +945,58 @@ percent AI Text, shown as No AI Content Found, against both
 comparator rewrites at 100 percent AI on the same run. An individual
 dated result, small sample, not a promise about any future score.
 
+The email round of 18 December 2026, the same round where blind
+judges gave Just-Humanize 11 of 18 would-send picks and 18 of 18
+reads-human picks on six fresh emails, also went to three free
+detector platforms. The individual wins are shown below, each one
+text on one platform on one day. On Scribbr the Just-Humanize email
+scored more human than both comparator rewrites on 3 of the 6 items.
+On ZeroGPT it did so on item 35, the event invitation. These are
+individual dated results from a small sample. They are not a claim
+of an overall win over any other tool, and they support no promise
+about any future score. The full table for all 54 planned tests,
+including every score, tie, and the free scan limit that stopped one
+platform, is in
+[`evidence/email3/DETECTOR-RESULTS.md`](evidence/email3/DETECTOR-RESULTS.md).
+
+![Scribbr result page for the Just-Humanize meeting reschedule
+email, showing 23 percent of text is likely AI](assets/evidence/scribbr-email-32-meeting-reschedule.png)
+
+Scribbr, Just-Humanize meeting reschedule email, 18 December 2026:
+23 percent of text is likely AI, 77 percent human-written, against
+comparator-a at 100 percent likely AI and comparator-b at 93 on the
+same run. An individual dated result, small sample, not a promise
+about any future score.
+
+![Scribbr result page for the Just-Humanize event invitation email,
+showing 36 percent of text is likely AI](assets/evidence/scribbr-email-35-event-invitation.png)
+
+Scribbr, Just-Humanize event invitation email, 18 December 2026: 36
+percent of text is likely AI, 64 percent human-written, against
+comparator-a at 41 percent likely AI and comparator-b at 42 on the
+same run. An individual dated result, small sample, not a promise
+about any future score.
+
+![Scribbr result page for the Just-Humanize onboarding welcome
+email, showing 29 percent of text is likely AI](assets/evidence/scribbr-email-36-onboarding-welcome.png)
+
+Scribbr, Just-Humanize onboarding welcome email, 18 December 2026:
+29 percent of text is likely AI, 71 percent human-written, against
+comparator-a at 56 percent likely AI and comparator-b at 47 on the
+same run. An individual dated result, small sample, not a promise
+about any future score.
+
+![ZeroGPT result page for the Just-Humanize event invitation email,
+showing the ZeroGPT name, the email text, and a score of 46.3
+percent AI GPT with the verdict Your Text is Most Likely Human
+written](assets/evidence/zerogpt-email-35-event-invitation.png)
+
+ZeroGPT, Just-Humanize event invitation email, 18 December 2026:
+46.3 percent AI GPT, shown as Your Text is Most Likely Human
+written, against both comparator rewrites at 100 percent AI on the
+same run. An individual dated result, small sample, not a promise
+about any future score.
+
 ### Limits of the evidence
 
 - Twelve items is a small corpus. One genre, one draft each. A result here does not settle how any tool handles a 40-page report or a contract.
@@ -1121,6 +1173,7 @@ Where this project disagrees with earlier approaches, it says so in the open: st
 
 | Version | Date | What shipped |
 | --- | --- | --- |
+| 0.2.0 | 19 December 2026 | Email ethos with bounded warmth: a greeting, thanks, apology, or well-wish the relationship already implies is kept or restored, and warmth the writer never gave is not invented. Negated warmth lock: where the source rules a warm move out, the lock card records it with a budget of zero and the checker errors on a hit. Official and resume genre packs, warn-only genre flags in the checker. Work is the default profile everywhere and the dash ban lives only in the opt-in strict profile. Examples and fixtures vary names, places, currencies, and date styles. Published blind evidence rounds for genres and email, and the full email detector record with individual win screenshots and honest limits. No detector promise. |
 | 0.1.0 | 18 December 2026 | First release. Seven modes: rewrite, review only, interview, notes or voice memo, brief to draft, file edit, embedded. Fact ledger and two-direction fact audit. Merged pattern library of 38 patterns with keep cases. Eleven genre packs. Strict, work, voice, and technical profiles. Mechanical checker with profiles, exit codes, and unit tests. Frozen blind evidence protocol with a 12-item corpus. Install paths for skills CLI, Claude Code, Codex, Cursor, GitHub CLI, Claude.ai and Desktop zip, and manual copy. |
 
 The full record lives in [CHANGELOG.md](CHANGELOG.md). A version entry is added when a release ships, never before. Unreleased work is described as unreleased wherever it is mentioned.

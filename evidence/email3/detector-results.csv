@@ -1,0 +1,55 @@
+platform,item,genre,arm,percent_ai,percent_human,status,note,run_date_wat,run_window_wat
+Scribbr,31,payment reminder,just-humanize,48,52,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,31,payment reminder,comparator-a,44,56,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,31,payment reminder,comparator-b,100,0,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,32,meeting reschedule,just-humanize,23,77,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,32,meeting reschedule,comparator-a,100,0,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,32,meeting reschedule,comparator-b,93,7,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,33,price increase,just-humanize,32,68,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,33,price increase,comparator-a,85,15,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,33,price increase,comparator-b,31,69,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,34,refund confirmation,just-humanize,100,0,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,34,refund confirmation,comparator-a,97,3,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,34,refund confirmation,comparator-b,97,3,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,35,event invitation,just-humanize,36,64,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,35,event invitation,comparator-a,41,59,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,35,event invitation,comparator-b,42,58,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,36,onboarding welcome,just-humanize,29,71,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,36,onboarding welcome,comparator-a,56,44,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Scribbr,36,onboarding welcome,comparator-b,47,53,completed,,2026-12-18,approx 23:27 to 23:37 WAT
+Copyleaks,31,payment reminder,just-humanize,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,31,payment reminder,comparator-a,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,31,payment reminder,comparator-b,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,32,meeting reschedule,just-humanize,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,32,meeting reschedule,comparator-a,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,32,meeting reschedule,comparator-b,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,33,price increase,just-humanize,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,33,price increase,comparator-a,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,33,price increase,comparator-b,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,34,refund confirmation,just-humanize,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,34,refund confirmation,comparator-a,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,34,refund confirmation,comparator-b,,,capped,"free scan limit reached at about 23:49 WAT, no score shown",2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,35,event invitation,just-humanize,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,35,event invitation,comparator-a,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,35,event invitation,comparator-b,,,not submitted,not submitted after the free scan limit was reached,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,36,onboarding welcome,just-humanize,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,36,onboarding welcome,comparator-a,100,0,completed,,2026-12-18,approx 23:42 to 23:49 WAT
+Copyleaks,36,onboarding welcome,comparator-b,,,not submitted,not submitted after the free scan limit was reached,2026-12-18,approx 23:42 to 23:49 WAT
+ZeroGPT,31,payment reminder,just-humanize,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,31,payment reminder,comparator-a,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,31,payment reminder,comparator-b,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,32,meeting reschedule,just-humanize,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,32,meeting reschedule,comparator-a,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,32,meeting reschedule,comparator-b,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,33,price increase,just-humanize,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,33,price increase,comparator-a,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,33,price increase,comparator-b,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,34,refund confirmation,just-humanize,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,34,refund confirmation,comparator-a,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,34,refund confirmation,comparator-b,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,35,event invitation,just-humanize,46.3,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,35,event invitation,comparator-a,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,35,event invitation,comparator-b,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,36,onboarding welcome,just-humanize,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,36,onboarding welcome,comparator-a,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
+ZeroGPT,36,onboarding welcome,comparator-b,100,,completed,,2026-12-18,approx 23:21 to 23:25 WAT
