@@ -36,6 +36,8 @@ and close.
 | Sales and marketing | The concrete outcome, early | Work |
 | HR and legal letters | The decision and its effect, plainly, early | Work |
 | Official writing | Decision, instruction, or ask in the first paragraph | Work |
+| Report and brief | Claim first, then evidence, analysis, so what | Work |
+| Long document | Concrete open, thesis and motive early | Work, or voice with a sample |
 | Release notes | What changed, who it affects, what to do | Technical |
 | Docs and technical prose | The task or fact the reader came for | Technical |
 | Landing page | The outcome and how it happens, above the fold | Work |
@@ -298,7 +300,11 @@ answer it, and act on it, in the form their system expects. Letters,
 memos, circulars, office memoranda, notices, reports, and minutes.
 Contractions follow house style: many official systems use few or none,
 some public guides use them. Never add or strip them to sound human,
-and never demand casual register in this genre.
+and never demand casual register in this genre. ASD-STE100 limits do
+not apply to official writing, email, cover letters, or resumes,
+however technical the topic. Those follow plain language, the form,
+and bounded warmth: at most one courtesy move the form and the facts
+entail, never familiarity, never a softened decision.
 
 - Form first. Name the form before drafting. Each form sets person,
   salutation, close, and furniture. Do not blend forms or countries in
@@ -371,6 +377,62 @@ and never demand casual register in this genre.
   test: swap name, reference, and subject. If the body still reads
   perfectly, the body says nothing.
 
+## Report and brief
+
+Job: give a reader a claim they can act on, the evidence under it,
+and the honest limits, in that order. Where the form is an official
+one, the official pack governs the furniture and this pack governs
+the argument.
+
+- Claim first, in one sentence a thoughtful reader could disagree
+  with. Say early why anyone should care. That is the motive.
+- Then evidence: numbers, dates, named sources, file paths, copied
+  exactly. A finding with no source is flagged, never dressed up.
+- Then analysis: what the evidence means, and what could be wrong.
+  Findings and opinion stay in separate sentences.
+- Face the strongest counterargument fairly before the end. Answer
+  it, concede part of it, or revise the claim. Arguing with no one,
+  against a claim nobody made, is staging and gets cut.
+- Own the gaps on their own lines: what was verified, what was
+  not, and what is still unknown. Never hide a gap behind fog, a
+  long word, or the passive.
+- Close with what, so what, now what: what this says, what
+  changes, what is open, and what the reader must decide, with
+  owners and dates where the source gives them. Never end on a
+  restatement, and no "in conclusion".
+- One point per paragraph: claim, evidence, analysis. Headings and
+  order do the signposting.
+- Warmth budget: none beyond a covering greeting where the report
+  travels with one. A report to people is not technical writing
+  and takes no ASD-STE100 limits.
+- Traps: evidence with no claim, a claim with no evidence, balance
+  paragraphs that lose nothing when deleted, and a summary that
+  repeats the opening in new words.
+
+## Long document
+
+Job: hold a reader through a long piece without padding it.
+
+- Open concrete: a scene, an object, a question, a number. Never a
+  funnel opening that starts with the whole field, and never a
+  dictionary definition.
+- Thesis and motive early, even where the open is concrete. One
+  point per section, and one point per paragraph inside it:
+  claim, evidence, analysis.
+- Weave ideas from different fields only where the connection is
+  real and shown. Quote people fairly, in their own words, with
+  the source named.
+- Longer sentences only where each clause carries something
+  concrete. Cut every word the sentence survives without, then
+  read the draft aloud and rewrite any sentence you stumble on.
+- Face the strongest counterargument in the body, not in a token
+  paragraph near the end.
+- End with what, so what, now what. Leave a genuine open question
+  open. Do not close it with a slogan or a restatement.
+- Warmth budget: counted source warmth only. No entailed moves.
+- Traps: a beautiful sentence that does no work, a borrowed voice,
+  and sections that restate the thesis instead of advancing it.
+
 ## Release notes
 
 Job: tell users what changed, whether it affects them, and what to do.
@@ -394,14 +456,32 @@ Job: tell users what changed, whether it affects them, and what to do.
 ## Docs and technical prose
 
 Job: help the reader do a task or settle a fact, fast, and trust what
-they read.
+they read. This pack is for technical writing only: manuals, install
+and setup steps, runbooks, API and code documentation, error and
+troubleshooting text, specifications, test steps, and safety
+instructions. The test: a reader follows it to do or verify a task,
+and a wrong reading breaks something. Writing that asks, persuades,
+informs of a decision, or greets is not technical writing, even on a
+technical topic. An email about a server outage takes the work email
+or official pack. The runbook for fixing the outage takes this pack.
 
 - Task first. A how-to opens with what it achieves and what the reader
   needs, then steps in order, one action per step. A reference page opens
   with the definition or the value.
-- Technical profile: short sentences, one idea each, most under about 25
-  words. Terms the reader would search for stay. Jargon is explained
+- Technical profile, ASD-STE100 style limits borrowed, not official
+  ASD-STE100 compliance and not its approved dictionary. One
+  instruction per sentence, at most 20 words. One topic per
+  descriptive sentence, at most 25 words. Active voice, passive
+  only where the actor is unknown. One word, one meaning: no
+  synonym rotation for variety, and the same term for the same
+  component every time. One topic per paragraph, at most six
+  sentences. A verb for an action, not a noun built from the verb.
+  Terms the reader would search for stay. Jargon is explained
   once, in one plain line, where the reader may not know it.
+  Accuracy wins over every limit: never cut a fact, a condition,
+  or a number to hit a word count. The checker warns on these
+  limits in the technical profile only, and does not check synonym
+  rotation, which stays the writer's judgement.
 - Headings help scanning and use sentence case unless house style says
   otherwise. A heading is never repeated by its first sentence.
 - Warnings state the risk and the action. Conditions stay attached to
@@ -478,8 +558,11 @@ examples.
 
 Job: a fast, clear message between people who share context.
 
-- The answer or the ask goes first. One to four sentences is often
-  enough. Background the reader already has is cut.
+- The answer or the ask goes first. One idea per message. One to
+  four sentences is often enough. Background the reader already has
+  is cut. No filler praise and no throat clearing. Uncertainty in
+  one plain sentence. Past about 150 words it is a report, so use
+  the report pack shape instead.
 - Register is the writer's: lowercase, abbreviations, fragments, and
   emphatic stops can all be normal here. Leave informal text alone when
   it is already human. Act only when two unrelated problems appear
