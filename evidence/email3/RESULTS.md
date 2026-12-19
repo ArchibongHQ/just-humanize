@@ -6,7 +6,7 @@ Would-send of 18: just-humanize 11, comparator-b 5, comparator-a 2, one-line 0.
 Reads-human of 18: just-humanize 18.
 Meaning: auditor 1 just-humanize 1, comparator-a 0, comparator-b 6, one-line 23. Auditor 2 just-humanize 5, comparator-a 0, comparator-b 3, one-line 27. Auditor 2 counted thanks added where manifests negated thanks.
 
-Verdict: would-send and reads-human bar met, meaning lowest bar not met. Cap reached, no further round in this loop. Detector verdict pending parent browser run.
+Verdict: would-send and reads-human bar met, meaning lowest bar not met. Cap reached, no further round in this loop. Detector run completed 18 December 2026 WAT: Scribbr wins on 3 of 6 items, ZeroGPT win on item 35, Copyleaks 0 wins with the free scan limit reached. Full table in DETECTOR-RESULTS.md in this folder.
 
 ## Negated-warmth fix, 18 December 2026
 
